@@ -12,14 +12,16 @@
   <script defer src="assets/leaflet/leaflet.js"></script>
   <script defer src="data/map_config.js"></script>
   <script defer src="data/tram_routes.js"></script>
+  <script defer src="data/tram_history.js"></script>
   <script defer src="assets/bilinear-tiles.js"></script>
+  <script defer src="assets/timeline.js"></script>
   <script defer src="assets/map.js"></script>
 </head>
 <body>
   <main id="map" aria-label="Carte interactive des tramways historiques de Lausanne"></main>
   <aside class="map-panel" id="map-panel" aria-label="Calques et lignes de tramway">
     <header class="panel-header">
-      <div class="atlas-name">LAUSANNE <span class="year">1925</span></div>
+      <div class="atlas-name">LAUSANNE <span class="year" title="Date du catalogue ; datation du plan incertaine">1925*</span></div>
       <h1>Tramways</h1>
       <button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-content" aria-label="Réduire les contrôles">−</button>
     </header>
@@ -31,13 +33,21 @@
         </div>
       </section>
       <section class="routes-section" aria-labelledby="routes-heading">
-        <h2 id="routes-heading">Lignes</h2>
+        <h2 id="routes-heading">Tracés</h2>
         <div id="route-buttons" class="route-grid" role="group" aria-label="Visibilité des lignes de tramway"></div>
-        <div class="route-actions"><button id="all-routes" type="button">Toutes</button><span aria-hidden="true">/</span><button id="no-routes" type="button">Aucune</button><span id="route-count" aria-live="polite">16 lignes</span></div>
+        <div class="route-actions"><button id="all-routes" type="button">Toutes</button><span aria-hidden="true">/</span><button id="no-routes" type="button">Aucune</button><span id="route-count" aria-live="polite"></span></div>
       </section>
-      <details class="about"><summary>Sources et précision</summary><p><cite>Lausanne-Ouchy Plage</cite> (1925), Société des transports de Lausanne. Lithographie « Simplon ». <a href="https://gallica.bnf.fr/ark:/12148/btv1b8460221k">BnF, Cartes et plans, GE D-9918 — Gallica</a>.</p><p>Tracés du projet QGIS. Précision du géoréférencement et des tracés non documentée. Lignes décalées pour la lisibilité.</p><a href="data/tram_routes_original.geojson" download>Tracés GeoJSON <span aria-hidden="true">↗</span></a></details>
+      <details class="about"><summary>Sources et précision</summary><p><cite>Lausanne-Ouchy Plage</cite>, Société des transports de Lausanne. Lithographie « Simplon ». <a href="https://gallica.bnf.fr/ark:/12148/btv1b8460221k">BnF, Cartes et plans, GE D-9918 — Gallica</a>.</p><p>*Le catalogue indique 1925, mais la numérotation visible correspond à celle introduite en 1930. La datation du plan reste à vérifier.</p><p>Le curseur filtre les tronçons vectorisés ; le fond historique reste fixe. Les numéros servent de repères stables ; leur histoire figure dans les fiches. Les prolongements non vectorisés et la ligne 22 vers Moudon ne sont pas dessinés. Les limites de certains anciens tronçons sont approximatives. Les pointillés signalent une incertitude ou un service restreint.</p><p>Pas d’arrêts intermédiaires ajoutés : les inventaires consultés ne constituent pas un relevé exhaustif, daté et géolocalisé.</p><p>Précision du géoréférencement et des tracés non documentée. Lignes décalées pour la lisibilité.</p><ul id="history-source-links"></ul><a href="data/tram_history.json" download>Chronologie et sources <span aria-hidden="true">↗</span></a><br><a href="data/tram_routes_original.geojson" download>Tracés GeoJSON <span aria-hidden="true">↗</span></a></details>
     </div>
   </aside>
+  <section id="timeline" class="timeline" aria-label="Évolution des tramways de 1896 à 1964">
+    <div class="timeline-toolbar">
+      <button id="timeline-play" class="timeline-play" type="button" aria-label="Lancer l’animation" aria-pressed="false" data-playing="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="play-symbol" d="M6 3L17 10 6 17Z"/><path class="pause-symbol" d="M5 3H8V17H5ZM12 3H15V17H12Z"/></svg></button>
+      <time id="timeline-date" class="timeline-date"></time>
+      <span id="timeline-status" class="timeline-status" aria-live="polite"></span>
+    </div>
+    <div class="timeline-scale"><input id="timeline-slider" type="range" aria-label="Date du réseau"><div id="timeline-ticks" class="timeline-ticks" aria-hidden="true"></div></div>
+  </section>
   <noscript><p class="no-script">Activez JavaScript pour explorer la carte.</p></noscript>
 </body>
 </html>

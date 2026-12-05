@@ -3,6 +3,7 @@
   'use strict';
   const meta = window.MAP_CONFIG;
   const cfg = meta.config;
+  const history = window.TRAM_HISTORY;
   const features = [...window.TRAM_ROUTES.features].sort((a, b) => a.properties.number - b.properties.number);
   const byId = id => document.getElementById(id);
   const bboxToBounds = b => L.latLngBounds([b[1], b[0]], [b[3], b[2]]);
@@ -41,24 +42,49 @@
   const badges = L.layerGroup().addTo(map);
   let selected = null;
   let queued = false;
+  let currentDay = TramTimeline.dayNumber(history.timeline.initial);
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+  }
+
+  function sourceLinks(ids) {
+    return [...new Set(ids)].map(id => {
+      const source = history.sources[id];
+      return `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener">${escapeHtml(source.short_title || source.title)}</a>`;
+    }).join(' · ');
+  }
 
   function routePopup(number, location) {
     const route = routeStore.get(number);
+    if (window.innerWidth <= 700) setPanelExpanded(false);
     selected = number;
     applyEmphasis();
-    L.popup({maxWidth: 230, closeButton: true})
+    const active = route.timeState.periods;
+    const service = active.length ? [...new Set(active.map(period => period.service))].join(' · ') : 'Hors service à cette date';
+    const dates = route.history.events.map(event => `<li><b>${escapeHtml(event.date_label)}</b> — ${escapeHtml(event.description)}<br><span class="history-note">${sourceLinks(event.sources)}</span></li>`).join('');
+    const restriction = active.map(period => period.service_note).filter(Boolean).join(' ');
+    const uncertainty = route.timeState.uncertain ? 'Limites temporelles ou spatiales incertaines : voir les notes.' : '';
+    const panelBox = byId('map-panel').getBoundingClientRect();
+    const timelineBox = byId('timeline').getBoundingClientRect();
+    L.popup({maxWidth: Math.min(320, window.innerWidth - 80), closeButton: true,
+      autoPanPaddingTopLeft: window.innerWidth <= 700 ? [12, panelBox.bottom + 12] : [panelBox.right + 20, 24],
+      autoPanPaddingBottomRight: [20, window.innerHeight - timelineBox.top + 20]})
       .setLatLng(location)
-      .setContent(`<strong>Ligne ${number}</strong>`)
+      .setContent(`<div class="route-history-popup"><h3>${escapeHtml(route.history.name)}</h3><p class="current-service">${escapeHtml(service)}${restriction ? `<br>${escapeHtml(restriction)}` : ''}</p><p>${escapeHtml(route.history.numbering.text)}<br><span class="history-note">${sourceLinks(route.history.numbering.sources)}</span></p>${uncertainty ? `<p class="history-note">${uncertainty}</p>` : ''}<ul>${dates}</ul><p class="history-note">${escapeHtml(route.history.geometry_note)}</p></div>`)
       .openOn(map);
   }
 
   function applyEmphasis() {
     for (const route of routeStore.values()) {
       const strong = selected === null || selected === route.number;
+      const uncertain = route.timeState.uncertain || route.timeState.restricted;
       route.stroke.setStyle({opacity: strong ? 1 : 0.38,
-        weight: selected === route.number ? cfg.route_width_px + 1.25 : cfg.route_width_px});
+        weight: selected === route.number ? cfg.route_width_px + 1.25 : cfg.route_width_px,
+        dashArray: uncertain ? '5 4' : null});
       route.casing.setStyle({opacity: strong ? 1 : 0.55,
-        weight: selected === route.number ? cfg.route_casing_px + 1.25 : cfg.route_casing_px});
+        weight: selected === route.number ? cfg.route_casing_px + 1.25 : cfg.route_casing_px,
+        dashArray: uncertain ? '5 4' : null});
     }
   }
 
@@ -78,7 +104,10 @@
       interactive: true, className: `tram-hit hit-${number}`});
     hit.on('click', event => routePopup(number, event.latlng));
     const group = L.featureGroup([casing, geojson, hit]).addTo(map);
-    routeStore.set(number, {number, color, feature, casing, stroke, hit, group, points: []});
+    const routeHistory = history.routes[String(number)];
+    const timeState = TramTimeline.routeState(routeHistory, currentDay);
+    routeStore.set(number, {number, color, feature, history: routeHistory, timeState,
+      casing, stroke, hit, group, points: [], paths: []});
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'route-button';
@@ -89,6 +118,10 @@
     button.title = `Ligne ${number}`;
     button.innerHTML = `<span>${number}</span>`;
     button.addEventListener('click', () => {
+      if (!routeStore.get(number).timeState.active) {
+        routePopup(number, map.getCenter());
+        return;
+      }
       if (enabled.has(number)) enabled.delete(number);
       else enabled.add(number);
       updateVisibility();
@@ -98,22 +131,36 @@
 
   function updateVisibility() {
     for (const route of routeStore.values()) {
-      const visible = enabled.has(route.number);
+      const visible = enabled.has(route.number) && route.timeState.active;
       if (visible && !map.hasLayer(route.group)) route.group.addTo(map);
       if (!visible && map.hasLayer(route.group)) map.removeLayer(route.group);
       const button = document.querySelector(`[data-route="${route.number}"]`);
-      button.setAttribute('aria-pressed', String(enabled.has(route.number)));
+      if (route.timeState.active) {
+        button.setAttribute('aria-pressed', String(enabled.has(route.number)));
+        button.removeAttribute('aria-haspopup');
+        button.setAttribute('aria-label', `Afficher ${route.history.name}`);
+      } else {
+        button.removeAttribute('aria-pressed');
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.setAttribute('aria-label', `Historique de ${route.history.name}, hors service à cette date`);
+      }
+      button.dataset.available = String(route.timeState.active);
+      button.title = `${route.history.name}${route.timeState.active ? '' : ' — hors service à cette date'}`;
     }
-    const count = enabled.size;
-    byId('route-count').textContent = `${count} ligne${count === 1 ? '' : 's'}`;
-    if (selected !== null && !enabled.has(selected)) map.closePopup();
+    const visible = [...routeStore.values()].filter(route => enabled.has(route.number) && route.timeState.active);
+    const count = visible.length;
+    byId('route-count').textContent = `${count} tracé${count === 1 ? '' : 's'}`;
+    byId('timeline-status').textContent = visible.some(route => route.timeState.uncertain || route.timeState.restricted) ? 'Pointillés : limites incertaines' : 'Tronçons cartographiés';
+    if (selected !== null && (!enabled.has(selected) || !routeStore.get(selected).timeState.active)) map.closePopup();
+    applyEmphasis();
     refreshGeometry();
   }
 
-  function displacedPoints(route, zoom) {
+  function displacedPoints(route, zoom, start, end) {
     const coordinates = route.feature.geometry.coordinates;
     const offsets = route.feature.properties.lane_offsets_px;
-    return coordinates.map((coordinate, i) => {
+    return coordinates.slice(start, end + 1).map((coordinate, j) => {
+      const i = start + j;
       const p = map.project([coordinate[1], coordinate[0]], zoom);
       p.x += offsets[i][0];
       p.y += offsets[i][1];
@@ -123,12 +170,14 @@
 
   function badgeCandidates(route) {
     const size = map.getSize();
-    const points = route.points.map(point => map.latLngToContainerPoint(point));
     const box = byId('map-panel').getBoundingClientRect();
+    const timelineBox = byId('timeline').getBoundingClientRect();
     const candidates = [];
     let total = 0;
     let next = 0;
-    for (let i = 1; i < points.length; i++) {
+    for (const path of route.paths) {
+      const points = path.map(point => map.latLngToContainerPoint(point));
+      for (let i = 1; i < points.length; i++) {
       const a = points[i - 1];
       const b = points[i];
       const length = a.distanceTo(b);
@@ -138,10 +187,12 @@
         const point = L.point(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
         const inMap = point.x > 22 && point.y > 22 && point.x < size.x - 22 && point.y < size.y - 28;
         const inPanel = point.x >= box.left - 15 && point.x <= box.right + 15 && point.y >= box.top - 15 && point.y <= box.bottom + 15;
-        if (inMap && !inPanel) candidates.push({point, distance: next});
+        const inTimeline = point.x >= timelineBox.left - 15 && point.x <= timelineBox.right + 15 && point.y >= timelineBox.top - 15;
+        if (inMap && !inPanel && !inTimeline) candidates.push({point, distance: next});
         next += 20;
       }
       total += length;
+      }
     }
     return candidates;
   }
@@ -149,7 +200,7 @@
   function refreshBadges() {
     badges.clearLayers();
     const occupied = [];
-    const routes = [...routeStore.values()].filter(r => enabled.has(r.number))
+    const routes = [...routeStore.values()].filter(r => enabled.has(r.number) && r.timeState.active)
       .map(route => ({route, candidates: badgeCandidates(route), placed: []}))
       .filter(record => record.candidates.length)
       .sort((a, b) => a.candidates.length - b.candidates.length);
@@ -182,10 +233,13 @@
   function refreshGeometry() {
     const zoom = map.getZoom();
     for (const route of routeStore.values()) {
-      route.points = displacedPoints(route, zoom);
-      route.casing.setLatLngs(route.points);
-      route.stroke.setLatLngs(route.points);
-      route.hit.setLatLngs(route.points);
+      const ranges = route.timeState.periods.flatMap(period => period.ranges);
+      route.paths = ranges.map(([start, end]) => displacedPoints(route, zoom, start, end));
+      route.points = route.paths.flat();
+      const geometry = route.paths.length === 1 ? route.paths[0] : route.paths;
+      route.casing.setLatLngs(geometry);
+      route.stroke.setLatLngs(geometry);
+      route.hit.setLatLngs(geometry);
     }
     refreshBadges();
   }
@@ -212,25 +266,38 @@
     updateVisibility();
   });
   byId('no-routes').addEventListener('click', () => {enabled.clear(); updateVisibility();});
-  byId('panel-toggle').addEventListener('click', () => {
+  function setPanelExpanded(expanded) {
     const content = byId('panel-content');
-    content.hidden = !content.hidden;
+    content.hidden = !expanded;
     byId('panel-toggle').textContent = content.hidden ? '+' : '−';
     byId('panel-toggle').setAttribute('aria-expanded', String(!content.hidden));
     byId('panel-toggle').setAttribute('aria-label', content.hidden ? 'Développer les contrôles' : 'Réduire les contrôles');
     queueRefresh();
-  });
+  }
+  byId('panel-toggle').addEventListener('click', () => setPanelExpanded(byId('panel-content').hidden));
   if (window.innerWidth <= 700) {
-    byId('panel-content').hidden = true;
-    byId('panel-toggle').textContent = '+';
-    byId('panel-toggle').setAttribute('aria-expanded', 'false');
-    byId('panel-toggle').setAttribute('aria-label', 'Développer les contrôles');
+    setPanelExpanded(false);
   }
   map.on('zoomend moveend resize', queueRefresh);
   map.on('popupclose', () => {selected = null; applyEmphasis();});
+  const timeline = TramTimeline.createTimeline(history, day => {
+    currentDay = day;
+    let changed = false;
+    for (const route of routeStore.values()) {
+      const state = TramTimeline.routeState(route.history, day);
+      if (state.key !== route.timeState.key) changed = true;
+      route.timeState = state;
+    }
+    if (changed) {map.closePopup(); updateVisibility();}
+  });
+  for (const id of history.featured_sources) {
+    const item = document.createElement('li');
+    item.innerHTML = sourceLinks([id]);
+    byId('history-source-links').appendChild(item);
+  }
   resetView();
-  refreshGeometry();
+  updateVisibility();
   // Read-only handles support repeatable interaction and export verification.
-  window.__tramMap = {map, historical, basemap, routes: routeStore, badges, enabled, meta, resetView};
+  window.__tramMap = {map, historical, basemap, routes: routeStore, badges, enabled, meta, history, timeline, resetView};
   window.dispatchEvent(new Event('tram-map-ready'));
 })();

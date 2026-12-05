@@ -2,15 +2,30 @@
 
 ## assets/map.js
 
-- `routePopup` displays the selected line number and emphasizes its route.
+- `escapeHtml` escapes data inserted in the history popups.
+- `sourceLinks` builds source links from the chronology's provenance registry.
+- `routePopup` shows the selected corridor's dated changes, renumberings and evidence while keeping its popup clear of map controls.
 - `applyEmphasis` updates route width and opacity to distinguish the selected line.
-- `updateVisibility` shows the enabled routes, updates the route count and closes a hidden route's popup.
-- `displacedPoints` applies constant screen-pixel lane offsets at the current zoom.
+- `updateVisibility` combines manual selection with dated operating periods, marks uncertainty and updates the visible fragment count.
+- `displacedPoints` slices an existing corridor by vertex range and applies its original constant-pixel lane offsets.
 - `badgeCandidates` finds badge positions inside the viewport and clear of the control panel.
 - `refreshBadges` places route numbers without overlapping nearby badges.
-- `refreshGeometry` redraws route geometry and badges for the current view.
+- `refreshGeometry` redraws only the historical portions active on the selected date and then refreshes their badges.
 - `queueRefresh` batches map redraws into an animation frame.
 - `resetView` fits the initial extent when the map starts.
+- `setPanelExpanded` updates the panel's visible state and accessible label.
+
+## assets/timeline.js
+
+- `dayNumber` converts an ISO calendar date to a UTC day index.
+- `isoDate` converts a UTC day index to an ISO calendar date.
+- `periodState` evaluates possible operation, uncertain boundaries and restricted service for one dated period.
+- `routeState` combines a mapped corridor's active periods without treating its reference number as an immutable service identity.
+- `createTimeline` initializes the graduated date slider, accessible date label and playback controls.
+- `setDate` clamps the selected day and updates the map when the date changes.
+- `pause` cancels playback and restores the play button state.
+- `advance` moves the animation clock at a fixed rate and stops at the end of the timeline.
+- `play` starts playback from the current date or restarts at the beginning after the timeline ends.
 
 ## assets/bilinear-tiles.js
 

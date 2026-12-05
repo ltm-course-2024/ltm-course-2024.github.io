@@ -29,7 +29,7 @@
     6390
   ],
   "historical_native_pixel_m": 0.8175197705158542,
-  "historical_attribution": "<a href=\"https://gallica.bnf.fr/ark:/12148/btv1b8460221k\">Plan de 1925 · BnF / Gallica</a>",
+  "historical_attribution": "<a href=\"https://gallica.bnf.fr/ark:/12148/btv1b8460221k\">Plan (catalogue 1925) · BnF / Gallica</a>",
   "source_project": "exercise.qgz",
   "raster_source_name": "1925_SocieteDesTransports_modified.tif",
   "source_positional_accuracy_m": null,
@@ -69,6 +69,8 @@
     "repository": "Bibliothèque nationale de France, département Cartes et plans",
     "call_number": "GE D-9918",
     "url": "https://gallica.bnf.fr/ark:/12148/btv1b8460221k",
-    "metadata_reference": "https://commons.wikimedia.org/wiki/File:Lausanne-Ouchy_Plage_-_btv1b8460221k.jpg"
-  }
+    "metadata_reference": "https://commons.wikimedia.org/wiki/File:Lausanne-Ouchy_Plage_-_btv1b8460221k.jpg",
+    "dating_note": "Catalogue attribution 1925; visible numbering matches the scheme introduced in June 1930. Exact edition date unresolved."
+  },
+  "temporal_data": "data/tram_history.json"
 }
