@@ -5,17 +5,31 @@
 - `escapeHtml` escapes data inserted in the history popups.
 - `sourceLinks` builds source links from the chronology's provenance registry.
 - `routePopup` shows the selected corridor's dated changes, renumberings and evidence while keeping its popup clear of map controls.
-- `applyEmphasis` updates route width and opacity to distinguish the selected line.
+- `applyEmphasis` updates width and opacity and raises the selected line with its casing.
 - `updateVisibility` combines manual selection with dated operating periods, marks uncertainty and updates the visible fragment count.
-- `displacedPoints` slices an existing corridor by vertex range and applies its original constant-pixel lane offsets.
+- `activePathSources` combines overlapping source ranges without changing the operating periods or connecting disjoint sections.
 - `badgeCandidates` finds badge positions inside the viewport and clear of the control panel.
-- `refreshBadges` places route numbers without overlapping nearby badges.
-- `refreshGeometry` redraws only the historical portions active on the selected date and then refreshes their badges.
+- `refreshBadges` places route numbers clear of neighboring lines, other badges and controls, with short leaders where needed.
+- `place` tests a badge position and adds its optional leader without obscuring another route.
+- `refreshGeometry` packs active source corridors into smooth parallel lanes and rebuilds the label and interaction index.
+- `nearestRoute` finds the closest visible rendered line for unambiguous click selection.
 - `updateHistoricalVisibility` shows the historical raster between the openings of routes 8 and 4, disables its opacity control outside that interval and preserves the chosen opacity.
 - `fitRoute` frames the entire active route while keeping it clear of the controls and timeline.
 - `queueRefresh` batches map redraws into an animation frame.
 - `resetView` fits the initial extent when the map starts.
 - `setPanelExpanded` updates the panel's visible state and accessible label.
+
+## assets/route-layout.js
+
+- `project` converts an original geographic coordinate into a normalized Web Mercator display point.
+- `pointAt` interpolates a display point at an original source-index position.
+- `lowerBound` finds the first display-mesh vertex within an operating range.
+- `smoothOffsets` smooths lane transitions in screen distance while retaining the source path.
+- `create` prepares the shared-corridor model and caches source-coordinate projections.
+- `layout` packs only active, enabled routes into ordered lanes and caches the result for the current zoom and ranges.
+- `pointSegment` returns the nearest point and distance on one displayed segment.
+- `createIndex` indexes visible rendered segments for route hits and label clearance.
+- `nearest` returns the closest indexed segment within a screen-space search radius.
 
 ## assets/timeline.js
 

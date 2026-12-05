@@ -6,6 +6,8 @@ Les anciens tramways, les funiculaires Lausanne–Ouchy et Vallon–Signal, le M
 
 Réglez l'opacité du plan et choisissez les lignes à afficher. Le fond Esri Light Gray Canvas donne des repères sans surcharger la carte.
 
+Les lignes qui suivent le même corridor occupent des voies parallèles, espacées selon les services visibles. Les raccordements sont lissés ; les numéros se placent à l’écart des autres lignes, avec un petit trait de rappel si nécessaire. Cliquer près d’un faisceau sélectionne la ligne la plus proche.
+
 Le curseur gradué **1873–2026** affiche les tronçons de l’année choisie. La lecture avance de **quinze ans par seconde** ; déplacer le curseur la met en pause. Cliquez sur un tracé ou son numéro pour consulter les ouvertures, changements, fermetures et sources. La fiche permet aussi de cadrer un parcours entier, notamment le LEB jusqu’à Bercher.
 
 La carte s’ouvre au **1er janvier 1925**. Le plan historique apparaît automatiquement du **31 janvier 1912**, ouverture de la ligne 8, au **31 mai 1930**, veille de l’ouverture de la ligne 4. En dehors de cette période, le plan est masqué et son curseur d’opacité est désactivé. Le réglage choisi est conservé lorsqu’on revient dans cette période.
@@ -25,16 +27,19 @@ La version de l'interface provient de `lausanne_tram_leaflet_v2`, ouverte locale
 ## Données de la carte
 
 - `tiles/historical_1925/{z}/{x}/{y}.png` : 1 333 tuiles PNG transparentes au format XYZ, EPSG:3857, de 256 × 256 pixels, aux niveaux de zoom 12 à 17.
-- `data/tram_routes.geojson` : 16 lignes, avec des décalages cartographiques constants en pixels pour distinguer les itinéraires partagés.
+- `data/tram_routes.geojson` : géométries des 16 anciens tracés, avec leurs décalages d’export conservés.
 - `data/tram_routes_original.geojson` : géométries géographiques sans déplacement visuel, téléchargeables depuis l'interface.
 - `data/map_config.json` : vue initiale, emprise et paramètres de la carte.
 - `data/tram_history.json` : périodes d'exploitation, découpes des tracés, conflits de dates et sources.
 - `data/rail_routes.geojson` : 14 géométries pour les six ajouts ferroviaires, dont neuf états successifs du LEB ; les coordonnées et identifiants de voie sources sont conservés.
 - `data/rail_stops.json` : 75 positions d’arrêts dans des inventaires datés, conservées pour la recherche ; elles ne sont pas affichées sur la carte.
+- `data/route_layout.json` : correspondances entre les corridors, références aux sommets sources et paramètres de mise en page ; le navigateur calcule les voies parallèles pour la date, le zoom et la sélection courants.
 - `data/stop_inventory_candidates.json` : inventaire de recherche des arrêts, sans coordonnées ni dates de validité inventées ; ces candidats ne sont pas dessinés.
 - `assets/leaflet` : Leaflet 1.9.4 et sa licence, distribués localement.
 
 Les données déjà présentes dans le dépôt restent accessibles à leurs chemins existants.
+
+Le modèle de mise en page conserve les coordonnées sources et les limites temporelles. Ses déplacements sont calculés à l’écran ; les fichiers géographiques d’origine restent inchangés.
 
 ## Sources et précision
 

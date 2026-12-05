@@ -1,8 +1,8 @@
-/* Native QGIS GeoJSON + paper-unit lane vectors, displayed with Leaflet 1.9.4. */
+/* Source route geometry and shared screen-space lanes, displayed with Leaflet 1.9.4. */
 (() => {
   'use strict';
   const meta = window.MAP_CONFIG;
-  const cfg = meta.config;
+  const cfg = {...meta.config, ...window.ROUTE_LAYOUT.settings};
   const surfaceColor = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
   const history = window.TRAM_HISTORY;
   const datasets = window.TRAM_ROUTES.features.map(feature => ({feature, geometries: {base: feature}}));
@@ -15,6 +15,7 @@
   datasets.push(...railGroups.values());
   datasets.sort((a, b) => a.feature.properties.number - b.feature.properties.number);
   const features = datasets.map(dataset => dataset.feature);
+  const laneEngine = TramLaneLayout.create(window.ROUTE_LAYOUT, datasets.flatMap(dataset => Object.values(dataset.geometries)));
   const routeColors = new Map(features.map(feature => [feature.properties.number, feature.properties.color]));
   const byId = id => document.getElementById(id);
   const bboxToBounds = b => L.latLngBounds([b[1], b[0]], [b[3], b[2]]);
@@ -30,11 +31,9 @@
   map.getPane('historical').style.pointerEvents = 'none';
   map.createPane('tramways');
   map.getPane('tramways').style.zIndex = 450;
-  map.createPane('tramCasings');
-  map.getPane('tramCasings').style.zIndex = 440;
-  map.getPane('tramCasings').style.pointerEvents = 'none';
-  map.createPane('tramHits');
-  map.getPane('tramHits').style.zIndex = 460;
+  map.createPane('tramBadgeLeaders');
+  map.getPane('tramBadgeLeaders').style.zIndex = 430;
+  map.getPane('tramBadgeLeaders').style.pointerEvents = 'none';
   map.createPane('tramBadges');
   map.getPane('tramBadges').style.zIndex = 620;
 
@@ -57,6 +56,8 @@
   let queued = false;
   let currentDay = TramTimeline.dayNumber(history.timeline.initial);
   let historicalTimeVisible = null;
+  let laneResult = null, routeIndex = null;
+  document.documentElement.style.setProperty('--badge-size', `${cfg.badge_diameter_px}px`);
 
   function updateHistoricalVisibility() {
     const period = history.historical_map_period;
@@ -83,7 +84,7 @@
   function routePopup(number, location) {
     const route = routeStore.get(number);
     if (window.innerWidth <= 700) setPanelExpanded(false);
-    selected = number;
+    selected = route.timeState.active && enabled.has(number) ? number : null;
     applyEmphasis();
     const active = route.timeState.periods;
     const service = active.length ? [...new Set(active.map(period => period.service))].join(' · ') : 'Hors service à cette date';
@@ -115,30 +116,28 @@
         weight: selected === route.number ? cfg.route_casing_px + 1.25 : cfg.route_casing_px,
         dashArray: uncertain ? '5 4' : null});
     }
+    if (selected !== null) {
+      const route = routeStore.get(selected);
+      route.casing.bringToFront(); route.stroke.bringToFront();
+    }
   }
 
   for (const dataset of datasets) {
     const feature = dataset.feature;
     const number = feature.properties.number;
     const color = routeColors.get(history.route_color_pairs[String(number)] || number);
-    const casing = L.polyline([], {pane: 'tramCasings', color: surfaceColor,
+    const casing = L.polyline([], {pane: 'tramways', color: surfaceColor,
       weight: cfg.route_casing_px, opacity: 1, lineCap: 'round', lineJoin: 'round',
       smoothFactor: 0.15, interactive: false, className: 'tram-casing'});
-    const geojson = L.geoJSON(feature, {pane: 'tramways',
-      style: {pane: 'tramways', color, weight: cfg.route_width_px, opacity: 1,
+    const stroke = L.polyline([], {pane: 'tramways', color, weight: cfg.route_width_px, opacity: 1,
         lineCap: 'round', lineJoin: 'round', smoothFactor: 0.15,
-        interactive: false, className: `tram-route route-${number}`}});
-    const stroke = geojson.getLayers()[0];
-    const hit = L.polyline([], {pane: 'tramHits', color, opacity: 0,
-      weight: Math.max(12, cfg.route_width_px + 8), smoothFactor: 0.15,
-      interactive: true, className: `tram-hit hit-${number}`});
-    hit.on('click', event => routePopup(number, event.latlng));
-    const group = L.featureGroup([casing, geojson, hit]).addTo(map);
+        interactive: false, className: `tram-route route-${number}`});
+    const group = L.featureGroup([casing, stroke]).addTo(map);
     const routeHistory = history.routes[String(number)];
     const timeState = TramTimeline.routeState(routeHistory, currentDay);
     const label = feature.properties.label || String(number);
     routeStore.set(number, {number, label, color, feature, geometries: dataset.geometries, history: routeHistory, timeState,
-      casing, stroke, hit, group, points: [], paths: [], pathSources: []});
+      casing, stroke, group, points: [], paths: [], pathSources: [], rendered: []});
     const button = document.createElement('button');
     button.type = 'button';
     button.className = `route-button${label.length > 2 ? ' long-label' : ''}`;
@@ -187,16 +186,25 @@
     refreshGeometry();
   }
 
-  function displacedPoints(feature, zoom, start, end) {
-    const coordinates = feature.geometry.coordinates;
-    const offsets = feature.properties.lane_offsets_px;
-    return coordinates.slice(start, end + 1).map((coordinate, j) => {
-      const i = start + j;
-      const p = map.project([coordinate[1], coordinate[0]], zoom);
-      p.x += offsets[i][0];
-      p.y += offsets[i][1];
-      return map.unproject(p, zoom);
-    });
+  function activePathSources(route) {
+    const variants = new Map();
+    for (const period of route.timeState.periods) {
+      const variant = period.variant || 'base';
+      if (!variants.has(variant)) variants.set(variant, []);
+      variants.get(variant).push(...period.ranges.map(range => range.slice()));
+    }
+    const parts = [];
+    for (const [variant, ranges] of variants) {
+      ranges.sort((a, b) => a[0] - b[0]);
+      const merged = [];
+      for (const range of ranges) {
+        if (merged.length && range[0] <= merged.at(-1)[1]) merged.at(-1)[1] = Math.max(merged.at(-1)[1], range[1]);
+        else merged.push(range);
+      }
+      for (const range of merged) parts.push({number: route.number, variant, range,
+        key: variant === 'base' ? `tram:${route.number}` : `rail:${variant}`, feature: route.geometries[variant]});
+    }
+    return parts;
   }
 
   function badgeCandidates(route) {
@@ -219,7 +227,11 @@
         const inMap = point.x > 22 && point.y > 22 && point.x < size.x - 22 && point.y < size.y - 28;
         const inPanel = point.x >= box.left - 15 && point.x <= box.right + 15 && point.y >= box.top - 15 && point.y <= box.bottom + 15;
         const inTimeline = point.x >= timelineBox.left - 15 && point.x <= timelineBox.right + 15 && point.y >= timelineBox.top - 15;
-        if (inMap && !inPanel && !inTimeline) candidates.push({point, distance: next});
+        if (inMap && !inPanel && !inTimeline) {
+          const nearby = routeIndex.nearest([point.x, point.y], 50, route.number);
+          candidates.push({point, distance: next, normal: L.point(-(b.y - a.y) / length, (b.x - a.x) / length),
+            clearance: nearby ? nearby.distance : 50});
+        }
         next += 20;
       }
       total += length;
@@ -235,24 +247,46 @@
       .map(route => ({route, candidates: badgeCandidates(route), placed: []}))
       .filter(record => record.candidates.length)
       .sort((a, b) => a.candidates.length - b.candidates.length);
-    function place(record, candidate) {
-      if (occupied.some(point => point.distanceTo(candidate.point) < cfg.badge_diameter_px + 8)) return false;
+    const radius = cfg.badge_diameter_px / 2;
+    const controls = ['#map-panel', '#timeline', '.leaflet-control-zoom', '.leaflet-control-scale', '.leaflet-control-attribution']
+      .map(selector => document.querySelector(selector)?.getBoundingClientRect()).filter(Boolean);
+    function place(record, candidate, offset = 0) {
+      const point = candidate.point.add(candidate.normal.multiplyBy(offset));
+      if (point.x < radius + 8 || point.y < radius + 8 || point.x > map.getSize().x - radius - 8 || point.y > map.getSize().y - radius - 8) return false;
+      if (controls.some(box => point.x > box.left - radius - 5 && point.x < box.right + radius + 5 &&
+        point.y > box.top - radius - 5 && point.y < box.bottom + radius + 5)) return false;
+      if (occupied.some(other => other.distanceTo(point) < cfg.badge_diameter_px + 8)) return false;
       const route = record.route;
+      if (routeIndex.nearest([point.x, point.y], radius + cfg.route_casing_px / 2 + cfg.badge_line_clearance_px, route.number)) return false;
+      if (offset && occupied.some(other => TramLaneLayout.pointSegment([other.x, other.y],
+        [candidate.point.x, candidate.point.y], [point.x, point.y]).distance < radius + 4)) return false;
       const icon = L.divIcon({className: 'route-marker', iconSize: [cfg.badge_diameter_px, cfg.badge_diameter_px],
         iconAnchor: [cfg.badge_diameter_px / 2, cfg.badge_diameter_px / 2],
-        html: `<button type="button" class="route-badge${route.label.length > 2 ? ' long-label' : ''}" style="--route-color:${route.color}" aria-label="${escapeHtml(route.history.name)}">${escapeHtml(route.label)}</button>`});
-      const position = map.containerPointToLatLng(candidate.point);
+        html: `<button type="button" class="route-badge${route.label.length > 2 ? ' long-label' : ''}" data-route-label="${route.number}" style="--route-color:${route.color}" aria-label="${escapeHtml(route.history.name)}">${escapeHtml(route.label)}</button>`});
+      const position = map.containerPointToLatLng(point);
+      if (offset) {
+        const length = Math.abs(offset), end = point.add(candidate.point.subtract(point).multiplyBy((radius + 1) / length));
+        L.polyline([map.containerPointToLatLng(candidate.point), map.containerPointToLatLng(end)],
+          {pane: 'tramBadgeLeaders', color: route.color, weight: 1.1, opacity: .75, interactive: false,
+            className: 'route-label-leader'}).addTo(badges);
+      }
       L.marker(position, {icon, pane: 'tramBadges', keyboard: false, riseOnHover: true})
         .on('click', () => routePopup(route.number, position)).addTo(badges);
-      occupied.push(candidate.point);
+      occupied.push(point);
       record.placed.push(candidate.distance);
       return true;
     }
     // Give short routes a label before adding repeat badges to longer routes.
     for (const record of routes) {
       const midpoint = record.candidates[Math.floor(record.candidates.length / 2)].distance;
-      const prioritized = [...record.candidates].sort((a, b) => Math.abs(a.distance - midpoint) - Math.abs(b.distance - midpoint));
+      const score = candidate => Math.min(40, candidate.clearance) * 2 - Math.abs(candidate.distance - midpoint) * .015;
+      const prioritized = [...record.candidates].sort((a, b) => score(b) - score(a));
       for (const candidate of prioritized) if (place(record, candidate)) break;
+      if (!record.placed.length) {
+        for (const offset of cfg.badge_offset_steps_px.slice(1)) {
+          if (prioritized.some(candidate => place(record, candidate, offset))) break;
+        }
+      }
     }
     for (const record of routes) {
       for (const candidate of record.candidates) {
@@ -263,18 +297,35 @@
 
   function refreshGeometry() {
     const zoom = map.getZoom();
+    const parts = [...routeStore.values()].filter(route => enabled.has(route.number) && route.timeState.active).flatMap(activePathSources);
+    laneResult = laneEngine.layout(parts, zoom);
     for (const route of routeStore.values()) {
-      route.pathSources = route.timeState.periods.flatMap(period => period.ranges.map(range => ({range,
-        variant: period.variant || 'base', feature: route.geometries[period.variant || 'base']})));
-      route.paths = route.pathSources.map(({range, feature}) => displacedPoints(feature, zoom, range[0], range[1]));
+      route.rendered = laneResult.paths.filter(path => path.number === route.number);
+      route.pathSources = route.rendered;
+      route.paths = route.rendered.map(path => path.points.map(point => map.unproject(L.point(point), zoom)));
       route.points = route.paths.flat();
       const geometry = route.paths.length === 1 ? route.paths[0] : route.paths;
       route.casing.setLatLngs(geometry);
       route.stroke.setLatLngs(geometry);
-      route.hit.setLatLngs(geometry);
+      route.casing.bringToFront(); route.stroke.bringToFront();
     }
+    applyEmphasis();
+    const origin = map.project(map.containerPointToLatLng([0, 0]), zoom), size = map.getSize();
+    routeIndex = TramLaneLayout.createIndex(laneResult.paths, [origin.x, origin.y], [size.x, size.y], cfg.spatial_cell_px);
     refreshBadges();
   }
+
+  function nearestRoute(location) {
+    if (!routeIndex) return null;
+    const point = map.latLngToContainerPoint(location);
+    return routeIndex.nearest([point.x, point.y], cfg.hit_radius_px);
+  }
+
+  map.on('click', event => {
+    const closest = nearestRoute(event.latlng);
+    if (closest) routePopup(closest.number, event.latlng);
+  });
+  map.on('mousemove', event => {map.getContainer().style.cursor = nearestRoute(event.latlng) ? 'pointer' : '';});
 
   function queueRefresh() {
     if (queued) return;
@@ -342,6 +393,8 @@
   resetView();
   updateVisibility();
   // Read-only handles support repeatable interaction and export verification.
-  window.__tramMap = {map, historical, basemap, routes: routeStore, badges, enabled, meta, history, timeline, resetView, fitRoute};
+  window.__tramMap = {map, historical, basemap, routes: routeStore, badges, enabled, meta, history, timeline, resetView, fitRoute,
+    openRoute: number => routePopup(number, map.getCenter()), nearestRoute, refreshGeometry,
+    get layout() {return laneResult;}, get routeIndex() {return routeIndex;}, display: cfg};
   window.dispatchEvent(new Event('tram-map-ready'));
 })();
