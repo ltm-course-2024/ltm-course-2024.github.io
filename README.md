@@ -1,10 +1,10 @@
 # Lausanne — Tramways historiques
 
-Explorez les tramways historiques de Lausanne avec le plan de 1925 et le fond OpenStreetMap actuel.
+Les 16 lignes de tramway de Lausanne sur le plan de 1925.
 
 **Carte en ligne : <https://ltm-course-2024.github.io/>**
 
-La carte permet de comparer les deux fonds, de régler l'opacité du plan historique, de choisir parmi 16 lignes de tramway et de consulter leurs numéros sur la carte. Les contrôles s'adaptent aux écrans mobiles.
+Réglez l'opacité du plan et choisissez les lignes à afficher. Le fond Esri Light Gray Canvas donne des repères sans surcharger la carte.
 
 ## Publication
 
@@ -24,6 +24,8 @@ Les données déjà présentes dans le dépôt restent accessibles à leurs chem
 
 ## Sources et précision
 
-Plan de Lausanne de 1925 et tracés fournis dans le projet QGIS du cours. La précision du géoréférencement et des tracés n'est pas documentée. La tolérance de 5 m utilisée pour identifier les tronçons communs est un paramètre cartographique, pas une estimation de précision. Les tuiles historiques couvrent la vue exportée ; au-delà du zoom 17, les tuiles disponibles sont agrandies.
+Plan de Lausanne de 1925 et tracés du projet QGIS du cours. La précision du géoréférencement et des tracés n'est pas documentée. La tolérance de 5 m utilisée pour identifier les tronçons communs est un paramètre cartographique, pas une estimation de précision.
 
-Fond actuel : © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Le chargement de ce fond nécessite une connexion Internet.
+Les tuiles historiques couvrent la vue exportée. Elles sont reprojetées avec une interpolation bilinéaire. Le rendu applique aussi une interpolation bilinéaire lors de l'agrandissement au-delà du zoom 17, avec un pixel de bord partagé entre les tuiles et une interpolation tenant compte de la transparence. L'agrandissement ne fournit aucun détail supplémentaire sur le document d'origine.
+
+Fond [Esri Light Gray Canvas](https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer) : Esri, HERE, Garmin, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), GIS user community. Le service fournit le détail jusqu'au zoom 16 en Europe ; le fond est agrandi au-delà. Une connexion Internet est nécessaire.

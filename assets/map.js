@@ -10,6 +10,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const map = L.map('map', {zoomControl: false, minZoom: 9, maxZoom: cfg.map_max_zoom,
     zoomSnap: 0.25, zoomDelta: 1, preferCanvas: false, zoomAnimation: !reduceMotion});
+  map.attributionControl.setPrefix(false);
   map.createPane('historical');
   map.getPane('historical').style.zIndex = 300;
   map.getPane('historical').style.pointerEvents = 'none';
@@ -23,12 +24,12 @@
   map.createPane('tramBadges');
   map.getPane('tramBadges').style.zIndex = 620;
 
-  const osm = L.tileLayer(cfg.osm_url, {className: 'osm-tiles', maxZoom: cfg.map_max_zoom,
-    maxNativeZoom: 19, noWrap: true,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-  const historical = L.tileLayer('tiles/historical_1925/{z}/{x}/{y}.png', {
+  const basemap = L.tileLayer(cfg.basemap_url, {maxZoom: cfg.map_max_zoom,
+    maxNativeZoom: cfg.basemap_max_native_zoom, noWrap: true,
+    attribution: cfg.basemap_attribution}).addTo(map);
+  const historical = L.bilinearTileLayer('tiles/historical_1925/{z}/{x}/{y}.png', {
     pane: 'historical', bounds: initialBounds, minNativeZoom: cfg.tile_min_zoom,
-    maxNativeZoom: cfg.tile_max_zoom, maxZoom: cfg.map_max_zoom, noWrap: true,
+    sourceMaxZoom: cfg.tile_max_zoom, maxZoom: cfg.map_max_zoom, noWrap: true,
     tileSize: cfg.tile_size, opacity: cfg.historical_opacity, keepBuffer: 1,
     attribution: meta.historical_attribution
   }).addTo(map);
@@ -38,7 +39,6 @@
   const routeStore = new Map();
   const enabled = new Set(features.map(f => f.properties.number));
   const badges = L.layerGroup().addTo(map);
-  let showRoutes = true;
   let selected = null;
   let queued = false;
 
@@ -48,7 +48,7 @@
     applyEmphasis();
     L.popup({maxWidth: 230, closeButton: true})
       .setLatLng(location)
-      .setContent(`<div class="popup-line"><span class="popup-number" style="--route-color:${route.color}">${number}</span><span><strong>Ligne ${number}</strong><small>Tramway historique de Lausanne</small></span></div>`)
+      .setContent(`<strong>Ligne ${number}</strong>`)
       .openOn(map);
   }
 
@@ -84,15 +84,13 @@
     button.className = 'route-button';
     button.dataset.route = number;
     button.style.setProperty('--route-color', color);
-    button.setAttribute('aria-label', `Afficher la ligne ${number}`);
+    button.setAttribute('aria-label', `Ligne ${number}`);
     button.setAttribute('aria-pressed', 'true');
     button.title = `Ligne ${number}`;
     button.innerHTML = `<span>${number}</span>`;
     button.addEventListener('click', () => {
       if (enabled.has(number)) enabled.delete(number);
       else enabled.add(number);
-      showRoutes = true;
-      byId('routes-toggle').checked = true;
       updateVisibility();
     });
     byId('route-buttons').appendChild(button);
@@ -100,15 +98,15 @@
 
   function updateVisibility() {
     for (const route of routeStore.values()) {
-      const visible = showRoutes && enabled.has(route.number);
+      const visible = enabled.has(route.number);
       if (visible && !map.hasLayer(route.group)) route.group.addTo(map);
       if (!visible && map.hasLayer(route.group)) map.removeLayer(route.group);
       const button = document.querySelector(`[data-route="${route.number}"]`);
       button.setAttribute('aria-pressed', String(enabled.has(route.number)));
     }
-    const count = showRoutes ? enabled.size : 0;
+    const count = enabled.size;
     byId('route-count').textContent = `${count} ligne${count === 1 ? '' : 's'}`;
-    if (selected !== null && (!showRoutes || !enabled.has(selected))) map.closePopup();
+    if (selected !== null && !enabled.has(selected)) map.closePopup();
     refreshGeometry();
   }
 
@@ -150,7 +148,6 @@
 
   function refreshBadges() {
     badges.clearLayers();
-    if (!showRoutes) return;
     const occupied = [];
     const routes = [...routeStore.values()].filter(r => enabled.has(r.number))
       .map(route => ({route, candidates: badgeCandidates(route), placed: []}))
@@ -203,13 +200,6 @@
     map.fitBounds(initialBounds, {padding: [0, 0], animate: false});
   }
 
-  byId('osm-toggle').addEventListener('change', event => {
-    if (event.target.checked) osm.addTo(map); else map.removeLayer(osm);
-  });
-  byId('history-toggle').addEventListener('change', event => {
-    if (event.target.checked) historical.addTo(map); else map.removeLayer(historical);
-    byId('history-opacity').disabled = !event.target.checked;
-  });
   byId('history-opacity').value = String(Math.round(cfg.historical_opacity * 100));
   byId('opacity-value').value = `${Math.round(cfg.historical_opacity * 100)} %`;
   byId('history-opacity').addEventListener('input', event => {
@@ -217,15 +207,11 @@
     historical.setOpacity(value / 100);
     byId('opacity-value').value = `${value} %`;
   });
-  byId('routes-toggle').addEventListener('change', event => {showRoutes = event.target.checked; updateVisibility();});
   byId('all-routes').addEventListener('click', () => {
     for (const feature of features) enabled.add(feature.properties.number);
-    showRoutes = true;
-    byId('routes-toggle').checked = true;
     updateVisibility();
   });
   byId('no-routes').addEventListener('click', () => {enabled.clear(); updateVisibility();});
-  byId('reset-view').addEventListener('click', resetView);
   byId('panel-toggle').addEventListener('click', () => {
     const content = byId('panel-content');
     content.hidden = !content.hidden;
@@ -245,6 +231,6 @@
   resetView();
   refreshGeometry();
   // Read-only handles support repeatable interaction and export verification.
-  window.__tramMap = {map, historical, osm, routes: routeStore, badges, enabled, meta, resetView};
+  window.__tramMap = {map, historical, basemap, routes: routeStore, badges, enabled, meta, resetView};
   window.dispatchEvent(new Event('tram-map-ready'));
 })();
