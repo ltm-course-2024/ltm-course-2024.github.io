@@ -128,9 +128,9 @@
     const color = routeColors.get(history.route_color_pairs[String(number)] || number);
     const casing = L.polyline([], {pane: 'tramways', color: surfaceColor,
       weight: cfg.route_casing_px, opacity: 1, lineCap: 'round', lineJoin: 'round',
-      smoothFactor: 0.15, interactive: false, className: 'tram-casing'});
+      smoothFactor: 0, interactive: false, className: 'tram-casing'});
     const stroke = L.polyline([], {pane: 'tramways', color, weight: cfg.route_width_px, opacity: 1,
-        lineCap: 'round', lineJoin: 'round', smoothFactor: 0.15,
+        lineCap: 'round', lineJoin: 'round', smoothFactor: 0,
         interactive: false, className: `tram-route route-${number}`});
     const group = L.featureGroup([casing, stroke]).addTo(map);
     const routeHistory = history.routes[String(number)];

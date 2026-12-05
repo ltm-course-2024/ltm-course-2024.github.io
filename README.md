@@ -8,6 +8,8 @@ Réglez l'opacité du plan et choisissez les lignes à afficher. Le fond Esri Li
 
 Les lignes qui suivent le même corridor occupent des voies parallèles, espacées selon les services visibles. Les raccordements sont lissés ; les numéros se placent à l’écart des autres lignes, avec un petit trait de rappel si nécessaire. Cliquer près d’un faisceau sélectionne la ligne la plus proche.
 
+Une généralisation de **1 pixel à chaque niveau de zoom** atténue les petites ondulations des tracés, en conservant leurs extrémités et leurs raccordements.
+
 Le curseur gradué **1873–2026** affiche les tronçons de l’année choisie. La lecture avance de **quinze ans par seconde** ; déplacer le curseur la met en pause. Cliquez sur un tracé ou son numéro pour consulter les ouvertures, changements, fermetures et sources. La fiche permet aussi de cadrer un parcours entier, notamment le LEB jusqu’à Bercher.
 
 La carte s’ouvre au **1er janvier 1925**. Le plan historique apparaît automatiquement du **31 janvier 1912**, ouverture de la ligne 8, au **31 mai 1930**, veille de l’ouverture de la ligne 4. En dehors de cette période, le plan est masqué et son curseur d’opacité est désactivé. Le réglage choisi est conservé lorsqu’on revient dans cette période.

@@ -25,8 +25,9 @@
 - `pointAt` interpolates a display point at an original source-index position.
 - `lowerBound` finds the first display-mesh vertex within an operating range.
 - `smoothOffsets` smooths lane transitions in screen distance while retaining the source path.
+- `simplifyIndices` removes subpixel wiggles with a bounded Douglas–Peucker tolerance while retaining endpoints and lane-join anchors.
 - `create` prepares the shared-corridor model and caches source-coordinate projections.
-- `layout` packs only active, enabled routes into ordered lanes and caches the result for the current zoom and ranges.
+- `layout` packs active routes into ordered lanes, generalizes them by the configured pixel tolerance and caches the current zoom and ranges.
 - `pointSegment` returns the nearest point and distance on one displayed segment.
 - `createIndex` indexes visible rendered segments for route hits and label clearance.
 - `nearest` returns the closest indexed segment within a screen-space search radius.

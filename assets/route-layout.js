@@ -35,6 +35,30 @@
     return forward.map((point, index) => [(point[0] + backward[index][0]) / 2, (point[1] + backward[index][1]) / 2]);
   }
 
+  function simplifyIndices(points, tolerance, memberships) {
+    if (tolerance <= 0 || points.length < 3) return points.map((_, index) => index);
+    const keep = new Uint8Array(points.length), anchors = [0];
+    keep[0] = keep[points.length - 1] = 1;
+    for (let index = 1; index < points.length; index++) {
+      if (memberships[index] !== memberships[index - 1]) {
+        for (const anchor of [index - 1, index]) if (!keep[anchor]) {keep[anchor] = 1; anchors.push(anchor);}
+      }
+    }
+    anchors.push(points.length - 1);
+    anchors.sort((first, second) => first - second);
+    const pending = anchors.slice(1).map((last, index) => [anchors[index], last]);
+    while (pending.length) {
+      const [first, last] = pending.pop();
+      let maximum = tolerance, selected = -1;
+      for (let index = first + 1; index < last; index++) {
+        const deviation = pointSegment(points[index], points[first], points[last]).distance;
+        if (deviation > maximum) {maximum = deviation; selected = index;}
+      }
+      if (selected >= 0) {keep[selected] = 1; pending.push([first, selected], [selected, last]);}
+    }
+    return points.map((_, index) => index).filter(index => keep[index]);
+  }
+
   function create(model, inputFeatures) {
     const originals = new Map(inputFeatures.map(feature => [feature.properties.variant_id ? `rail:${feature.id}` : `tram:${feature.id}`,
       feature.geometry.coordinates.map(project)]));
@@ -45,7 +69,8 @@
     let previousKey = null, previous = null;
 
     function layout(parts, zoom) {
-      const key = `${zoom}:` + parts.map(part => `${part.key}:${part.range.join('-')}`).join('|');
+      const tolerance = model.settings.route_simplification_px || 0;
+      const key = `${zoom}:${tolerance}:` + parts.map(part => `${part.key}:${part.range.join('-')}`).join('|');
       if (key === previousKey) return previous;
       const started = performance.now(), scale = 2 ** zoom, live = new Map();
       for (const part of parts) {
@@ -89,8 +114,12 @@
             centerY / total - point[1] + source.normals[index][1] * displacement];
         });
         const smoothed = smoothOffsets(base, offsets, model.settings.transition_px);
-        return {...part, positions, base, offsets: smoothed, memberships,
-          points: base.map((point, index) => [point[0] + smoothed[index][0], point[1] + smoothed[index][1]])};
+        const packed = base.map((point, index) => [point[0] + smoothed[index][0], point[1] + smoothed[index][1]]);
+        const indices = simplifyIndices(packed, tolerance, memberships);
+        return {...part, inputVertexCount: packed.length, simplificationPx: tolerance,
+          positions: indices.map(index => positions[index]), base: indices.map(index => base[index]),
+          offsets: indices.map(index => smoothed[index]), memberships: indices.map(index => memberships[index]),
+          points: indices.map(index => packed[index])};
       });
       previousKey = key;
       previous = {paths, linkedVertices, maximumBundle, durationMs: performance.now() - started};
@@ -145,5 +174,5 @@
     return {nearest, segments};
   }
 
-  window.TramLaneLayout = {create, createIndex, pointSegment};
+  window.TramLaneLayout = {create, createIndex, pointSegment, simplifyIndices};
 })();
