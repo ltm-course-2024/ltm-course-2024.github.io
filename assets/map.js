@@ -3,6 +3,7 @@
   'use strict';
   const meta = window.MAP_CONFIG;
   const cfg = meta.config;
+  const surfaceColor = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
   const history = window.TRAM_HISTORY;
   const datasets = window.TRAM_ROUTES.features.map(feature => ({feature, geometries: {base: feature}}));
   const railGroups = new Map();
@@ -66,7 +67,6 @@
     else map.removeLayer(historical);
     byId('history-opacity').disabled = !visible;
     byId('opacity-value').hidden = !visible;
-    byId('opacity-label').textContent = visible ? 'Opacité du plan' : 'Plan : 1912–1930';
   }
 
   function escapeHtml(value) {
@@ -121,7 +121,7 @@
     const feature = dataset.feature;
     const number = feature.properties.number;
     const color = routeColors.get(history.route_color_pairs[String(number)] || number);
-    const casing = L.polyline([], {pane: 'tramCasings', color: '#fffcf3',
+    const casing = L.polyline([], {pane: 'tramCasings', color: surfaceColor,
       weight: cfg.route_casing_px, opacity: 1, lineCap: 'round', lineJoin: 'round',
       smoothFactor: 0.15, interactive: false, className: 'tram-casing'});
     const geojson = L.geoJSON(feature, {pane: 'tramways',

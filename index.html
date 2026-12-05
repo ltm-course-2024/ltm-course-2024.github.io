@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="L’évolution des tramways, métros, funiculaires et du LEB à Lausanne, de 1873 à 2026.">
-  <meta name="theme-color" content="#f7f3e8">
-  <title>Lausanne — Transports sur rails</title>
+  <meta name="theme-color" content="#fcfaf5">
+  <title>Trams et métros lausannois</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/map.css">
@@ -19,17 +19,16 @@
   <script defer src="assets/map.js"></script>
 </head>
 <body>
-  <main id="map" aria-label="Carte interactive des transports sur rails à Lausanne"></main>
+  <main id="map" aria-label="Carte interactive des trams et métros lausannois"></main>
   <aside class="map-panel" id="map-panel" aria-label="Carte et lignes">
     <header class="panel-header">
-      <div class="atlas-name">LAUSANNE <span class="year">1925</span></div>
-      <h1>Transports sur rails</h1>
+      <h1>Trams et métros lausannois</h1>
       <button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-content" aria-label="Réduire les contrôles">−</button>
     </header>
     <div id="panel-content" class="panel-content">
-      <section class="layer-section" aria-label="Opacité du plan de 1925">
+      <section class="layer-section" aria-label="Plan : 1912–1930">
         <div class="opacity-control" title="Le plan s’affiche du 31 janvier 1912 au 31 mai 1930, entre l’ouverture des lignes 8 et 4.">
-          <label for="history-opacity"><span id="opacity-label">Opacité du plan</span><output id="opacity-value" for="history-opacity">70 %</output></label>
+          <label for="history-opacity"><span id="opacity-label">Plan : 1912–1930</span><output id="opacity-value" for="history-opacity">70 %</output></label>
           <input type="range" id="history-opacity" min="0" max="100" step="1" value="70" aria-label="Opacité du plan historique">
         </div>
       </section>
@@ -41,7 +40,7 @@
       <details class="about"><summary>Sources</summary><p>Données : Rémi Petitpierre / EPFL.</p><p><cite>Lausanne-Ouchy Plage</cite>, Société des transports de Lausanne, 1925 (date du catalogue). Lithographie « Simplon ». <a href="https://gallica.bnf.fr/ark:/12148/btv1b8460221k">BnF, Cartes et plans, GE D-9918 — Gallica</a>.</p><p>Le plan s’affiche entre l’ouverture de la ligne 8, le 31 janvier 1912, et celle de la ligne 4, le 1er juin 1930. Cliquez sur une ligne pour consulter son histoire.</p><ul id="history-source-links"></ul><a href="RAIL_RESEARCH.md">Histoire des lignes ↗</a><br><a href="data/tram_history.json" download>Chronologie et sources ↗</a></details>
     </div>
   </aside>
-  <section id="timeline" class="timeline" aria-label="Évolution des transports sur rails de 1873 à 2026">
+  <section id="timeline" class="timeline" aria-label="Évolution des trams et métros lausannois de 1873 à 2026">
     <div class="timeline-toolbar">
       <button id="timeline-play" class="timeline-play" type="button" aria-label="Lancer l’animation" aria-pressed="false" data-playing="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="play-symbol" d="M6 3L17 10 6 17Z"/><path class="pause-symbol" d="M5 3H8V17H5ZM12 3H15V17H12Z"/></svg></button>
       <time id="timeline-date" class="timeline-date"></time>

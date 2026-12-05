@@ -1,4 +1,4 @@
-# Lausanne — Transports sur rails
+# Trams et métros lausannois
 
 Les anciens tramways, les funiculaires Lausanne–Ouchy et Vallon–Signal, le M1, le M2, le LEB et le tram 5 / T1, sur un plan historique de Lausanne.
 
