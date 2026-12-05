@@ -36,7 +36,7 @@ Les données déjà présentes dans le dépôt restent accessibles à leurs chem
 
 Carte : Société des transports de Lausanne, *Lausanne-Ouchy Plage*, 1925. Éditeur indiqué : « S. de Transports, Ste des Hôteliers... » (Lausanne). Lithographie « Simplon », Lausanne. Bibliothèque nationale de France, département Cartes et plans, **GE D-9918**. [Consulter le document sur Gallica](https://gallica.bnf.fr/ark:/12148/btv1b8460221k). [Notice de la reproduction sur Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lausanne-Ouchy_Plage_-_btv1b8460221k.jpg).
 
-Tracés du projet QGIS du cours. La précision du géoréférencement et des tracés n'est pas documentée. La tolérance de 5 m utilisée pour identifier les tronçons communs est un paramètre cartographique, pas une estimation de précision.
+Données : **Rémi Petitpierre / EPFL**.
 
 Les tuiles historiques couvrent la vue exportée. Elles sont reprojetées avec une interpolation bilinéaire. Le rendu applique aussi une interpolation bilinéaire lors de l'agrandissement au-delà du zoom 17, avec un pixel de bord partagé entre les tuiles et une interpolation tenant compte de la transparence. L'agrandissement ne fournit aucun détail supplémentaire sur le document d'origine.
 

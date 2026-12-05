@@ -22,6 +22,7 @@
   const map = L.map('map', {zoomControl: false, minZoom: 9, maxZoom: cfg.map_max_zoom,
     zoomSnap: 0.25, zoomDelta: 1, preferCanvas: false, zoomAnimation: !reduceMotion});
   map.attributionControl.setPrefix(false);
+  map.attributionControl.addAttribution('Données : Rémi Petitpierre / EPFL');
   map.createPane('historical');
   map.getPane('historical').style.zIndex = 300;
   map.getPane('historical').style.pointerEvents = 'none';
