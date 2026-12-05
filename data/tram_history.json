@@ -5,7 +5,7 @@
     "min": "1873-01-01",
     "max": "2026-12-13",
     "initial": "1925-01-01",
-    "days_per_second": 730.5,
+    "days_per_second": 3652.5,
     "ticks": [
       1873,
       1880,

@@ -4,7 +4,7 @@
   const DAY = 86400000;
   const dayNumber = iso => Math.round(Date.parse(`${iso}T00:00:00Z`) / DAY);
   const isoDate = day => new Date(day * DAY).toISOString().slice(0, 10);
-  const dateFormatter = new Intl.DateTimeFormat('fr-CH', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+  const dateFormatter = new Intl.DateTimeFormat('fr-CH', {year: 'numeric', timeZone: 'UTC'});
 
   function periodState(period, day) {
     const start = period.start;
