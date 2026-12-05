@@ -64,6 +64,7 @@
       if (next === current && !force) return;
       current = next;
       slider.value = String(current);
+      slider.style.setProperty('--range-progress', `${100 * (current - minimum) / (maximum - minimum)}%`);
       const label = dateFormatter.format(new Date(current * DAY));
       output.textContent = label;
       output.dateTime = isoDate(current);

@@ -17,7 +17,7 @@
 - `fitRoute` frames the entire active route while keeping it clear of the controls and timeline.
 - `queueRefresh` batches map redraws into an animation frame.
 - `resetView` fits the initial extent when the map starts.
-- `setPanelExpanded` updates the panel's visible state and accessible label.
+- `setPanelExpanded` updates the panel's visible state, glass header treatment and accessible label.
 
 ## assets/route-layout.js
 
@@ -38,7 +38,7 @@
 - `periodState` evaluates possible operation, open-ended phases, uncertain boundaries, restricted service and planned status for one dated period.
 - `routeState` combines a mapped corridor's active periods without treating its reference number as an immutable service identity.
 - `createTimeline` initializes the graduated date slider, accessible date label and playback controls.
-- `setDate` clamps the selected day, displays only its year and updates the map at the precise operating-date boundaries.
+- `setDate` clamps the selected day, displays its year, fills the glass slider rail and updates the map at the precise operating-date boundaries.
 - `pause` cancels playback and restores the play button state.
 - `advance` moves the animation clock at a fixed rate and stops at the end of the timeline.
 - `play` starts playback from the current date or restarts at the beginning after the timeline ends.

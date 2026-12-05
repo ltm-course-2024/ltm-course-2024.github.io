@@ -349,8 +349,10 @@
   }
 
   byId('history-opacity').value = String(Math.round(cfg.historical_opacity * 100));
+  byId('history-opacity').style.setProperty('--range-progress', `${Math.round(cfg.historical_opacity * 100)}%`);
   byId('opacity-value').value = `${Math.round(cfg.historical_opacity * 100)} %`;
   byId('history-opacity').addEventListener('input', event => {
+    event.target.style.setProperty('--range-progress', `${event.target.value}%`);
     const value = Number(event.target.value);
     historical.setOpacity(value / 100);
     byId('opacity-value').value = `${value} %`;
@@ -363,6 +365,7 @@
   function setPanelExpanded(expanded) {
     const content = byId('panel-content');
     content.hidden = !expanded;
+    byId('map-panel').classList.toggle('is-collapsed', !expanded);
     byId('panel-toggle').textContent = content.hidden ? '+' : '−';
     byId('panel-toggle').setAttribute('aria-expanded', String(!content.hidden));
     byId('panel-toggle').setAttribute('aria-label', content.hidden ? 'Développer les contrôles' : 'Réduire les contrôles');
