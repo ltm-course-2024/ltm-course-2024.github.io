@@ -8,7 +8,11 @@ Réglez l'opacité du plan et choisissez les lignes à afficher. Le fond Esri Li
 
 Le curseur gradué **1873–2026** affiche les tronçons disponibles à la date choisie. Le bouton de lecture anime leur évolution ; déplacer le curseur met la lecture en pause. Cliquez sur un tracé ou son numéro pour consulter les ouvertures, changements, fermetures et sources. La fiche permet aussi de cadrer un parcours entier, notamment le LEB jusqu’à Bercher.
 
-La vue initiale montre le **13 décembre 2026**, date annoncée pour l’ouverture commerciale du **tram 5** (projet T1). Cette ligne reste en pointillés avec le statut « annoncé » : au 5 décembre, sa mise en service régulière est encore future. L’inauguration et les parcours de découverte sont annoncés pour le 5 décembre. [Communiqué officiel canton / tl](https://www.vd.ch/fileadmin/user_upload/accueil/Communique_presse/com-261113-Mise_en_exploitation_tram.pdf).
+La carte s’ouvre au **1er janvier 1925**. Le plan historique apparaît automatiquement du **31 janvier 1912**, ouverture de la ligne 8, au **31 mai 1930**, veille de l’ouverture de la ligne 4. En dehors de cette période, le plan est masqué et son curseur d’opacité est désactivé. Le réglage choisi est conservé lorsqu’on revient dans cette période.
+
+Les lignes **6/16, 9/19 et 4/14** partagent chacune une couleur, comme **1/11 et 2/12**. Les arrêts et correspondances ne sont pas affichés.
+
+Le **13 décembre 2026** reste la date annoncée pour l’ouverture commerciale du **tram 5** (projet T1). Cette ligne apparaît alors en pointillés avec le statut « prévu ». L’inauguration et les parcours de découverte sont annoncés pour le 5 décembre. [Communiqué officiel canton / tl](https://www.vd.ch/fileadmin/user_upload/accueil/Communique_presse/com-261113-Mise_en_exploitation_tram.pdf).
 
 Les numéros des anciens trams servent de repères stables pour les géométries fournies. Les fiches distinguent ces repères des numéros de service, qui ont changé. Les pointillés signalent une incertitude de date, de correspondance géographique, de calendrier de circulation ou un service annoncé.
 
@@ -26,7 +30,7 @@ La version de l'interface provient de `lausanne_tram_leaflet_v2`, ouverte locale
 - `data/map_config.json` : vue initiale, emprise et paramètres de la carte.
 - `data/tram_history.json` : périodes d'exploitation, découpes des tracés, conflits de dates et sources.
 - `data/rail_routes.geojson` : 14 géométries pour les six ajouts ferroviaires, dont neuf états successifs du LEB ; les coordonnées et identifiants de voie sources sont conservés.
-- `data/rail_stops.json` : 75 positions d’arrêts dans des inventaires datés, avec coordonnées sources, rattachement au tracé, sources et incertitudes ; 48 sont visibles dans l’état de décembre 2026.
+- `data/rail_stops.json` : 75 positions d’arrêts dans des inventaires datés, conservées pour la recherche ; elles ne sont pas affichées sur la carte.
 - `data/stop_inventory_candidates.json` : inventaire de recherche des arrêts, sans coordonnées ni dates de validité inventées ; ces candidats ne sont pas dessinés.
 - `assets/leaflet` : Leaflet 1.9.4 et sa licence, distribués localement.
 
@@ -48,7 +52,7 @@ L'enquête suit [Wikipédia](https://fr.wikipedia.org/wiki/Ancien_tramway_de_Lau
 
 La carte filtre les **géométries déjà vectorisées**. Les ouvertures régionales successives et plusieurs suppressions partielles sont représentées par des découpes de ces tracés. Les limites anciennes interprétées sur le plan et les repères actuels du Mont et de Cugy restent approximatifs ; aucune de ces découpes ne constitue une mesure de position d'arrêt. Les résidus de l'ajustement des points de contrôle sont stockés comme diagnostic, sans les présenter comme une précision historique.
 
-Les extensions au Parc des Sports, à Bois-de-Vaux et à Vennes sont documentées dans les fiches mais leur alignement manquant n'est pas inventé. La ligne 22 au-delà du Chalet-à-Gobet n'est pas fournie. Le fond historique reste fixe pendant l'animation.
+Les extensions au Parc des Sports, à Bois-de-Vaux et à Vennes sont documentées dans les fiches. La ligne 22 au-delà du Chalet-à-Gobet n’est pas fournie. Le plan historique apparaît seulement entre les ouvertures des lignes 8 et 4.
 
 **Date du document :** le catalogue donne 1925, alors que les numéros visibles correspondent à l'organisation située en 1930 par la chronologie. La référence bibliographique est conservée avec cette incertitude ; le plan n'est pas présenté comme une preuve de l'état exact du réseau en 1925.
 
@@ -66,4 +70,4 @@ Le LO et le LS sont numérisés indépendamment sur les plans anciens. Ils ne re
 
 Les inventaires complets ajoutés comptent **15 arrêts M1, 14 M2 et 19 LEB en 2026**, **20 arrêts LEB au 24 septembre 2021**, **cinq arrêts LO pendant la validité de l’horaire de 1949** et **deux terminus LS pendant son exploitation**. Les positions de 2026 ne sont pas projetées automatiquement dans les années antérieures ; le quai provisoire d’Étagnières n’apparaît donc pas en 1873. Pour le tram 5, les dix noms sont établis, mais seules six positions sur voie ont été vérifiées : l’inventaire géographique incomplet n’est pas affiché.
 
-Les stations apparaissent en cercles clairs bordés de noir ; les correspondances vérifiées relient les positions des différentes voies. Chaque symbole est attaché au tracé dessiné, y compris lorsqu’il est décalé pour la lisibilité. Cette coïncidence visuelle ne mesure pas l’exactitude géographique des sources.
+Les inventaires d’arrêts restent disponibles dans les données de recherche. La vue cartographique affiche uniquement les lignes et leurs numéros.

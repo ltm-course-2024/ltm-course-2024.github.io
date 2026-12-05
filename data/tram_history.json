@@ -4,7 +4,7 @@
   "timeline": {
     "min": "1873-01-01",
     "max": "2026-12-13",
-    "initial": "2026-12-13",
+    "initial": "1925-01-01",
     "days_per_second": 730.5,
     "ticks": [
       1873,
@@ -456,7 +456,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         },
         {
           "id": "1-2",
@@ -483,7 +484,8 @@
             "comte"
           ],
           "uncertain": true,
-          "service_note": "Essai de trolleybus en octobre 1932 ; la date de conversion définitive est aussi donnée comme 1933."
+          "service_note": "Essai de trolleybus en octobre 1932 ; la date de conversion définitive est aussi donnée comme 1933.",
+          "interface_note": "Essai du trolleybus en octobre 1932 ; conversion définitive en 1932 ou 1933 selon les sources."
         },
         {
           "id": "1-3",
@@ -512,7 +514,8 @@
             "old_tl"
           ],
           "uncertain": true,
-          "service_note": "Service temporaire les dimanches et jours fériés ; calendrier exact non reconstitué. Les pointillés indiquent cette possibilité, pas une circulation quotidienne."
+          "service_note": "Service temporaire les dimanches et jours fériés ; calendrier exact non reconstitué. Les pointillés indiquent cette possibilité, pas une circulation quotidienne.",
+          "interface_note": "Service temporaire les dimanches et jours fériés."
         }
       ],
       "events": [
@@ -527,7 +530,8 @@
           "description": "Début : Pontaise.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Pontaise."
         },
         {
           "date_label": "24 septembre 1903",
@@ -540,7 +544,8 @@
           "description": "Début : Grancy – Gare.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Grancy – Gare."
         },
         {
           "date_label": "2 octobre 1932–1933",
@@ -553,7 +558,8 @@
           "description": "Fin ou changement : Grancy – Gare.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Grancy – Gare."
         },
         {
           "date_label": "2 octobre 1932",
@@ -567,7 +573,8 @@
           "sources": [
             "comte",
             "wiki"
-          ]
+          ],
+          "interface_description": "Premiers essais du trolleybus entre la gare et Ouchy."
         },
         {
           "date_label": "24 juin 1933",
@@ -581,7 +588,8 @@
           "sources": [
             "comte",
             "wiki"
-          ]
+          ],
+          "interface_description": "Prolongement de la Pontaise au Parc des Sports."
         },
         {
           "date_label": "13 avril 1939",
@@ -594,7 +602,8 @@
           "description": "Fin ou changement : Pontaise.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Pontaise."
         },
         {
           "date_label": "1944",
@@ -609,7 +618,8 @@
             "comte",
             "wiki",
             "old_tl"
-          ]
+          ],
+          "interface_description": "Ouverture : Pontaise : reprise partielle de guerre."
         },
         {
           "date_label": "octobre 1945",
@@ -624,7 +634,8 @@
             "comte",
             "wiki",
             "old_tl"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Pontaise : reprise partielle de guerre."
         }
       ],
       "geometry_note": "Tracé fourni ; les prolongements hors de ce tracé ne sont pas reconstitués.",
@@ -737,7 +748,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -752,7 +764,8 @@
           "description": "Début : Bergières ; ensuite 2/12.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Bergières ; ensuite 2/12."
         },
         {
           "date_label": "1913",
@@ -766,7 +779,8 @@
           "sources": [
             "comte",
             "wiki"
-          ]
+          ],
+          "interface_description": "Fusion des dessertes de Bergières et de Montoie sous le numéro 2."
         },
         {
           "date_label": "8 octobre 1933",
@@ -780,7 +794,8 @@
           "sources": [
             "comte",
             "wiki"
-          ]
+          ],
+          "interface_description": "Prolongement de Montoie à Bois-de-Vaux."
         },
         {
           "date_label": "13 avril 1939",
@@ -793,7 +808,8 @@
           "description": "Fin ou changement : Bergières ; ensuite 2/12.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Bergières ; ensuite 2/12."
         }
       ],
       "geometry_note": "Tracé fourni ; les prolongements hors de ce tracé ne sont pas reconstitués.",
@@ -863,7 +879,8 @@
             "comte"
           ],
           "uncertain": true,
-          "service_note": "Limite de l’approche urbaine repérée par la bifurcation des vecteurs fournis ; emplacement exact de l’ancien terminus non vérifié."
+          "service_note": "Limite de l’approche urbaine repérée par la bifurcation des vecteurs fournis ; emplacement exact de l’ancien terminus non vérifié.",
+          "interface_note": ""
         },
         {
           "id": "3-2",
@@ -891,7 +908,8 @@
             "tundria1938",
             "tundria1961"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -906,7 +924,8 @@
           "description": "Début : Saint-François – Chauderon / gare LE.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Saint-François – Chauderon / gare LE."
         },
         {
           "date_label": "11 février 1899",
@@ -919,7 +938,8 @@
           "description": "Fin ou changement : Saint-François – Chauderon / gare LE.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Saint-François – Chauderon / gare LE."
         },
         {
           "date_label": "11 février 1899",
@@ -934,7 +954,8 @@
             "comte",
             "tundria1938",
             "tundria1961"
-          ]
+          ],
+          "interface_description": "Ouverture : Prilly : 3, puis 3/13 et 7/17."
         },
         {
           "date_label": "1938–1939",
@@ -949,7 +970,8 @@
             "comte",
             "wiki"
           ],
-          "uncertainty": "Wikipedia line list1938, narrative1939;Tundria1938shows3/13separate,1961shows7/17Prilly–LaRosiaz"
+          "uncertainty": "Wikipedia line list1938, narrative1939;Tundria1938shows3/13separate,1961shows7/17Prilly–LaRosiaz",
+          "interface_description": "Intégration de 3/13 à 7/17 ; les sources divergent entre 1938 et 1939."
         },
         {
           "date_label": "17 janvier 1961",
@@ -964,7 +986,8 @@
             "comte",
             "tundria1938",
             "tundria1961"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Prilly : 3, puis 3/13 et 7/17."
         }
       ],
       "geometry_note": "Tracé fourni ; les prolongements hors de ce tracé ne sont pas reconstitués.",
@@ -1032,7 +1055,8 @@
             "comte"
           ],
           "uncertain": true,
-          "service_note": "Raccordement Rasude–Closelet ; correspondance avec le fragment vectorisé à vérifier."
+          "service_note": "Raccordement Rasude–Closelet ; correspondance avec le fragment vectorisé à vérifier.",
+          "interface_note": ""
         }
       ],
       "events": [
@@ -1048,7 +1072,8 @@
           "sources": [
             "comte",
             "wiki"
-          ]
+          ],
+          "interface_description": "Ouverture du raccordement direct Rasude–Closelet."
         },
         {
           "date_label": "1 juin 1930",
@@ -1061,7 +1086,8 @@
           "description": "Début : Saint-François – Ouchy : 4/14.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Saint-François – Ouchy : 4/14."
         },
         {
           "date_label": "20 juin 1938",
@@ -1074,7 +1100,8 @@
           "description": "Fin ou changement : Saint-François – Ouchy : 4/14.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Saint-François – Ouchy : 4/14."
         }
       ],
       "geometry_note": "Tracé fourni ; les prolongements hors de ce tracé ne sont pas reconstitués.",
@@ -1138,7 +1165,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": true
+          "uncertain": true,
+          "interface_note": ""
         },
         {
           "id": "6-2",
@@ -1164,7 +1192,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": true
+          "uncertain": true,
+          "interface_note": ""
         },
         {
           "id": "6-3",
@@ -1191,7 +1220,8 @@
             "comte",
             "wikisource1906"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         },
         {
           "id": "6-4",
@@ -1219,7 +1249,8 @@
             "wiki",
             "old_tl"
           ],
-          "uncertain": true
+          "uncertain": true,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -1234,7 +1265,8 @@
           "description": "Début : Gare – Tunnel / École de Médecine.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Gare – Tunnel / École de Médecine."
         },
         {
           "date_label": "1 janvier 1899",
@@ -1247,7 +1279,8 @@
           "description": "Fin ou changement : Gare – Tunnel / École de Médecine.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Gare – Tunnel / École de Médecine."
         },
         {
           "date_label": "1 janvier 1899",
@@ -1260,7 +1293,8 @@
           "description": "Début : Gare – Hôpital.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Gare – Hôpital."
         },
         {
           "date_label": "15–16 mai 1902",
@@ -1274,7 +1308,8 @@
           "sources": [
             "comte",
             "wikisource1906"
-          ]
+          ],
+          "interface_description": "Ouverture : Gare – La Sallaz : 6/16."
         },
         {
           "date_label": "16 mai 1902",
@@ -1287,7 +1322,8 @@
           "description": "Fin ou changement : Gare – Hôpital.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Gare – Hôpital."
         },
         {
           "date_label": "15 mai 1939",
@@ -1301,7 +1337,8 @@
           "sources": [
             "comte",
             "wikisource1906"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Gare – La Sallaz : 6/16."
         },
         {
           "date_label": "octobre 1942",
@@ -1316,7 +1353,8 @@
             "comte",
             "wiki",
             "old_tl"
-          ]
+          ],
+          "interface_description": "Ouverture : La Sallaz : reprise temporaire de guerre."
         },
         {
           "date_label": "octobre 1944",
@@ -1329,7 +1367,8 @@
           "description": "Prolongement provisoire de La Sallaz à Vennes, cité dans une source indirecte ; extension non vectorisée.",
           "sources": [
             "old_tl"
-          ]
+          ],
+          "interface_description": "Prolongement provisoire de La Sallaz à Vennes."
         },
         {
           "date_label": "mai–juin 1946",
@@ -1344,7 +1383,8 @@
             "comte",
             "wiki",
             "old_tl"
-          ]
+          ],
+          "interface_description": "Changement de desserte : La Sallaz : reprise temporaire de guerre."
         }
       ],
       "geometry_note": "Découpes anciennes interprétées sur le plan puis raccordées aux sommets du tracé ; localisation historique des terminus approximative. Prolongements hors vecteurs non reconstitués.",
@@ -1441,7 +1481,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": true
+          "uncertain": true,
+          "interface_note": ""
         },
         {
           "id": "7-2",
@@ -1467,7 +1508,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": true
+          "uncertain": true,
+          "interface_note": ""
         },
         {
           "id": "7-3",
@@ -1495,7 +1537,8 @@
             "wikisource1906",
             "tundria1964"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         },
         {
           "id": "7-4",
@@ -1523,7 +1566,8 @@
             "tundria1938",
             "tundria1961"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         },
         {
           "id": "7-5",
@@ -1551,7 +1595,8 @@
             "wiki",
             "old_tl"
           ],
-          "uncertain": true
+          "uncertain": true,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -1566,7 +1611,8 @@
           "description": "Début : Saint-François – École de Médecine.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Saint-François – École de Médecine."
         },
         {
           "date_label": "7 septembre 1896",
@@ -1579,7 +1625,8 @@
           "description": "Fin ou changement : Saint-François – École de Médecine.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Saint-François – École de Médecine."
         },
         {
           "date_label": "7 septembre 1896",
@@ -1592,7 +1639,8 @@
           "description": "Début : Saint-François – Pont de Chailly.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Saint-François – Pont de Chailly."
         },
         {
           "date_label": "30 décembre 1898–1 janvier 1899",
@@ -1607,7 +1655,8 @@
             "comte",
             "wikisource1906",
             "tundria1964"
-          ]
+          ],
+          "interface_description": "Ouverture : Saint-François – La Rosiaz ; dernière ligne 7/9."
         },
         {
           "date_label": "1 janvier 1899",
@@ -1620,7 +1669,8 @@
           "description": "Fin ou changement : Saint-François – Pont de Chailly.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Saint-François – Pont de Chailly."
         },
         {
           "date_label": "20 mai 1906",
@@ -1635,7 +1685,8 @@
             "comte",
             "tundria1938",
             "tundria1961"
-          ]
+          ],
+          "interface_description": "Ouverture : Branche Gare – Cécil – Chauderon."
         },
         {
           "date_label": "15 mai 1939",
@@ -1650,7 +1701,8 @@
             "comte",
             "tundria1938",
             "tundria1961"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Branche Gare – Cécil – Chauderon."
         },
         {
           "date_label": "15 mai 1939",
@@ -1665,7 +1717,8 @@
             "comte",
             "tundria1938",
             "tundria1961"
-          ]
+          ],
+          "interface_description": "Suppression de la branche Gare–Cécil–Chauderon."
         },
         {
           "date_label": "octobre 1942",
@@ -1680,7 +1733,8 @@
             "comte",
             "wiki",
             "old_tl"
-          ]
+          ],
+          "interface_description": "Ouverture : Branche du tour de ville : reprise temporaire."
         },
         {
           "date_label": "mai–juin 1946",
@@ -1695,7 +1749,8 @@
             "comte",
             "wiki",
             "old_tl"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Branche du tour de ville : reprise temporaire."
         },
         {
           "date_label": "janvier 1961",
@@ -1709,7 +1764,8 @@
           "sources": [
             "comte",
             "wiki"
-          ]
+          ],
+          "interface_description": "La Rosiaz et Renens forment la dernière liaison 7/9."
         },
         {
           "date_label": "7 janvier 1964",
@@ -1724,7 +1780,8 @@
             "comte",
             "wikisource1906",
             "tundria1964"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Saint-François – La Rosiaz ; dernière ligne 7/9."
         }
       ],
       "geometry_note": "Découpes anciennes interprétées sur le plan puis raccordées aux sommets du tracé ; localisation historique des terminus approximative. Prolongements hors vecteurs non reconstitués.",
@@ -1815,7 +1872,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -1830,7 +1888,8 @@
           "description": "Début : Port de Pully : 10, puis 8/18.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Port de Pully : 10, puis 8/18."
         },
         {
           "date_label": "20 septembre 1938",
@@ -1843,7 +1902,8 @@
           "description": "Fin ou changement : Port de Pully : 10, puis 8/18.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Port de Pully : 10, puis 8/18."
         }
       ],
       "geometry_note": "Tracé fourni ; les prolongements hors de ce tracé ne sont pas reconstitués.",
@@ -1902,7 +1962,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -1917,7 +1978,8 @@
           "description": "Début : Renens : 11, puis 9/19 et dernière ligne 7/9.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Renens : 11, puis 9/19 et dernière ligne 7/9."
         },
         {
           "date_label": "janvier 1961",
@@ -1931,7 +1993,8 @@
           "sources": [
             "comte",
             "wiki"
-          ]
+          ],
+          "interface_description": "Fermeture de la branche de Lutry ; Renens est relié à La Rosiaz sous 7/9."
         },
         {
           "date_label": "7 janvier 1964",
@@ -1944,7 +2007,8 @@
           "description": "Fin ou changement : Renens : 11, puis 9/19 et dernière ligne 7/9.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Renens : 11, puis 9/19 et dernière ligne 7/9."
         }
       ],
       "geometry_note": "Tracé fourni ; les prolongements hors de ce tracé ne sont pas reconstitués.",
@@ -2017,7 +2081,8 @@
             "comte"
           ],
           "uncertain": true,
-          "service_note": "Essai de trolleybus en octobre 1932, conversion définitive aussi datée de 1933 ; correspondance du fragment occidental à vérifier."
+          "service_note": "Essai de trolleybus en octobre 1932, conversion définitive aussi datée de 1933 ; correspondance du fragment occidental à vérifier.",
+          "interface_note": "Essai du trolleybus en octobre 1932 ; conversion définitive en 1932 ou 1933 selon les sources."
         }
       ],
       "events": [
@@ -2032,7 +2097,8 @@
           "description": "Début : Gare / Grancy – Ouchy.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Gare / Grancy – Ouchy."
         },
         {
           "date_label": "2 octobre 1932–1933",
@@ -2045,7 +2111,8 @@
           "description": "Fin ou changement : Gare / Grancy – Ouchy.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Gare / Grancy – Ouchy."
         },
         {
           "date_label": "2 octobre 1932",
@@ -2059,7 +2126,8 @@
           "sources": [
             "comte",
             "wiki"
-          ]
+          ],
+          "interface_description": "Premiers essais du trolleybus entre la gare et Ouchy."
         }
       ],
       "geometry_note": "Comte labels1903routeGare–BdGrancy–Closelet–Ouchy; western branch correspondence must be verified spatially; trolleytest starts2Oct1932 butWikipedia saysdefinitiveconversion1933",
@@ -2118,7 +2186,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -2133,7 +2202,8 @@
           "description": "Début : Montoie : 2, puis 2/12.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Montoie : 2, puis 2/12."
         },
         {
           "date_label": "8 octobre 1933",
@@ -2147,7 +2217,8 @@
           "sources": [
             "comte",
             "wiki"
-          ]
+          ],
+          "interface_description": "Prolongement de Montoie à Bois-de-Vaux."
         },
         {
           "date_label": "13 avril 1939",
@@ -2160,7 +2231,8 @@
           "description": "Fin ou changement : Montoie : 2, puis 2/12.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Montoie : 2, puis 2/12."
         }
       ],
       "geometry_note": "Tracé fourni ; les prolongements hors de ce tracé ne sont pas reconstitués.",
@@ -2227,7 +2299,8 @@
             "comte"
           ],
           "uncertain": true,
-          "service_note": "Ancien corridor méridional ; correspondance du tracé à vérifier."
+          "service_note": "Ancien corridor méridional ; correspondance du tracé à vérifier.",
+          "interface_note": ""
         }
       ],
       "events": [
@@ -2242,7 +2315,8 @@
           "description": "Début : Closelet – Ouchy ; accès direct 4/14 à partir de 1930.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Closelet – Ouchy ; accès direct 4/14 à partir de 1930."
         },
         {
           "date_label": "1 juin 1930",
@@ -2256,7 +2330,8 @@
           "sources": [
             "comte",
             "wiki"
-          ]
+          ],
+          "interface_description": "Nouvel accès par Rasude–Closelet : liaison directe Saint-François–Ouchy 4/14."
         },
         {
           "date_label": "20 juin 1938",
@@ -2269,7 +2344,8 @@
           "description": "Fin ou changement : Closelet – Ouchy ; accès direct 4/14 à partir de 1930.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Closelet – Ouchy ; accès direct 4/14 à partir de 1930."
         }
       ],
       "geometry_note": "1903date applies olderCloselet–Ouchycorridor; ifrawgeometrycontains1930Rasude–Closeletpiece itneedsseparateclipping; no survey-gradehistoricalalignmentverification",
@@ -2334,7 +2410,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": true
+          "uncertain": true,
+          "interface_note": ""
         },
         {
           "id": "16-2",
@@ -2363,7 +2440,8 @@
             "old_tl"
           ],
           "uncertain": true,
-          "service_note": "Service temporaire les dimanches et jours fériés ; calendrier exact non reconstitué. Les pointillés indiquent cette possibilité, pas une circulation quotidienne."
+          "service_note": "Service temporaire les dimanches et jours fériés ; calendrier exact non reconstitué. Les pointillés indiquent cette possibilité, pas une circulation quotidienne.",
+          "interface_note": "Service temporaire les dimanches et jours fériés."
         }
       ],
       "events": [
@@ -2378,7 +2456,8 @@
           "description": "Début : Gare – Épinettes.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Gare – Épinettes."
         },
         {
           "date_label": "13 avril 1939",
@@ -2391,7 +2470,8 @@
           "description": "Fin ou changement : Gare – Épinettes.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Gare – Épinettes."
         },
         {
           "date_label": "1944",
@@ -2406,7 +2486,8 @@
             "comte",
             "wiki",
             "old_tl"
-          ]
+          ],
+          "interface_description": "Ouverture : Épinettes : reprise partielle de guerre."
         },
         {
           "date_label": "octobre 1945",
@@ -2421,7 +2502,8 @@
             "comte",
             "wiki",
             "old_tl"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Épinettes : reprise partielle de guerre."
         }
       ],
       "geometry_note": "Opening derives Grancy/Montoiecorridor table, exactrawfragment correspondence inferred;wartimeEpinettes–Chemin desOiseaux isSunday/holidayservicenotdaily",
@@ -2495,7 +2577,8 @@
           "sources": [
             "eo17"
           ],
-          "uncertain": true
+          "uncertain": true,
+          "interface_note": ""
         },
         {
           "id": "20-2",
@@ -2521,7 +2604,8 @@
           "sources": [
             "eo17"
           ],
-          "uncertain": true
+          "uncertain": true,
+          "interface_note": ""
         },
         {
           "id": "20-3",
@@ -2548,7 +2632,8 @@
             "eo17",
             "timetable1949"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -2563,7 +2648,8 @@
           "description": "Début : Tunnel – Le Mont.",
           "sources": [
             "eo17"
-          ]
+          ],
+          "interface_description": "Ouverture : Tunnel – Le Mont."
         },
         {
           "date_label": "28 juillet 1906",
@@ -2576,7 +2662,8 @@
           "description": "Ouverture Tunnel–Le Mont.",
           "sources": [
             "eo17"
-          ]
+          ],
+          "interface_description": "Ouverture Tunnel–Le Mont."
         },
         {
           "date_label": "3 octobre 1906",
@@ -2589,7 +2676,8 @@
           "description": "Fin ou changement : Tunnel – Le Mont.",
           "sources": [
             "eo17"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Tunnel – Le Mont."
         },
         {
           "date_label": "3 octobre 1906",
@@ -2602,7 +2690,8 @@
           "description": "Début : Tunnel – Cugy.",
           "sources": [
             "eo17"
-          ]
+          ],
+          "interface_description": "Ouverture : Tunnel – Cugy."
         },
         {
           "date_label": "3 octobre 1906",
@@ -2615,7 +2704,8 @@
           "description": "Prolongement du Mont à Cugy.",
           "sources": [
             "eo17"
-          ]
+          ],
+          "interface_description": "Prolongement du Mont à Cugy."
         },
         {
           "date_label": "13 juillet 1907",
@@ -2628,7 +2718,8 @@
           "description": "Fin ou changement : Tunnel – Cugy.",
           "sources": [
             "eo17"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Tunnel – Cugy."
         },
         {
           "date_label": "13 juillet 1907",
@@ -2642,7 +2733,8 @@
           "sources": [
             "eo17",
             "timetable1949"
-          ]
+          ],
+          "interface_description": "Ouverture : Tunnel – Montheron : 12, puis 20."
         },
         {
           "date_label": "13 juillet 1907",
@@ -2655,7 +2747,8 @@
           "description": "Prolongement de Cugy à Montheron.",
           "sources": [
             "eo17"
-          ]
+          ],
+          "interface_description": "Prolongement de Cugy à Montheron."
         },
         {
           "date_label": "9 avril 1951",
@@ -2669,7 +2762,8 @@
           "sources": [
             "eo17",
             "timetable1949"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Tunnel – Montheron : 12, puis 20."
         }
       ],
       "geometry_note": "Le Mont et Cugy sont des repères de localité actuels, projetés sur le tracé fourni ; la limite exacte des premiers tronçons n’est pas localisée par une source historique.",
@@ -2794,7 +2888,8 @@
             "eingestellte",
             "rail_history"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         },
         {
           "id": "21-2",
@@ -2821,7 +2916,8 @@
             "eingestellte",
             "rail_history"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -2838,7 +2934,8 @@
             "eo17",
             "eingestellte",
             "rail_history"
-          ]
+          ],
+          "interface_description": "Ouverture : La Sallaz – Chalet-à-Gobet."
         },
         {
           "date_label": "1911",
@@ -2852,7 +2949,8 @@
           "sources": [
             "eingestellte",
             "rail_history"
-          ]
+          ],
+          "interface_description": "Ouverture : Prolongement urbain La Sallaz – Tunnel."
         },
         {
           "date_label": "1911",
@@ -2866,7 +2964,8 @@
           "sources": [
             "eingestellte",
             "rail_history"
-          ]
+          ],
+          "interface_description": "Les services du Jorat rejoignent le Tunnel par les voies urbaines."
         },
         {
           "date_label": "3–4 mars 1963",
@@ -2881,7 +2980,8 @@
             "eo17",
             "eingestellte",
             "rail_history"
-          ]
+          ],
+          "interface_description": "Changement de desserte : La Sallaz – Chalet-à-Gobet."
         },
         {
           "date_label": "3–4 mars 1963",
@@ -2895,7 +2995,8 @@
           "sources": [
             "eingestellte",
             "rail_history"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Prolongement urbain La Sallaz – Tunnel."
         },
         {
           "date_label": "3–4 mars 1963",
@@ -2911,7 +3012,8 @@
             "eingestellte",
             "rail_history",
             "savigny2013"
-          ]
+          ],
+          "interface_description": "Fermeture du Jorat les 3 ou 4 mars selon les sources, après les derniers voyages du 2 mars."
         }
       ],
       "geometry_note": "Tracé fourni ; position précise des anciennes plateformes non vérifiée.",
@@ -3017,7 +3119,8 @@
             "eingestellte",
             "rail_history"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         },
         {
           "id": "23-2",
@@ -3044,7 +3147,8 @@
             "eingestellte",
             "rail_history"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -3061,7 +3165,8 @@
             "eo17",
             "eingestellte",
             "rail_history"
-          ]
+          ],
+          "interface_description": "Ouverture : La Sallaz – Savigny."
         },
         {
           "date_label": "1911",
@@ -3075,7 +3180,8 @@
           "sources": [
             "eingestellte",
             "rail_history"
-          ]
+          ],
+          "interface_description": "Ouverture : Prolongement urbain La Sallaz – Tunnel."
         },
         {
           "date_label": "1911",
@@ -3089,7 +3195,8 @@
           "sources": [
             "eingestellte",
             "rail_history"
-          ]
+          ],
+          "interface_description": "Les services du Jorat rejoignent le Tunnel par les voies urbaines."
         },
         {
           "date_label": "3–4 mars 1963",
@@ -3104,7 +3211,8 @@
             "eo17",
             "eingestellte",
             "rail_history"
-          ]
+          ],
+          "interface_description": "Changement de desserte : La Sallaz – Savigny."
         },
         {
           "date_label": "3–4 mars 1963",
@@ -3118,7 +3226,8 @@
           "sources": [
             "eingestellte",
             "rail_history"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Prolongement urbain La Sallaz – Tunnel."
         },
         {
           "date_label": "3–4 mars 1963",
@@ -3134,7 +3243,8 @@
             "eingestellte",
             "rail_history",
             "savigny2013"
-          ]
+          ],
+          "interface_description": "Fermeture du Jorat les 3 ou 4 mars selon les sources, après les derniers voyages du 2 mars."
         }
       ],
       "geometry_note": "Tracé fourni ; position précise des anciennes plateformes non vérifiée.",
@@ -3253,7 +3363,8 @@
           "sources": [
             "comte"
           ],
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -3268,7 +3379,8 @@
           "description": "Début : Pully – Lutry : 9, puis 11 et 9/19.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Ouverture : Pully – Lutry : 9, puis 11 et 9/19."
         },
         {
           "date_label": "1913",
@@ -3281,7 +3393,8 @@
           "description": "Fusion des services de Lutry et Renens sous le numéro 11.",
           "sources": [
             "wiki"
-          ]
+          ],
+          "interface_description": "Fusion des services de Lutry et Renens sous le numéro 11."
         },
         {
           "date_label": "juin 1930",
@@ -3295,7 +3408,8 @@
           "sources": [
             "wiki",
             "tundria1938"
-          ]
+          ],
+          "interface_description": "Double numérotation 9/19 selon le sens de circulation."
         },
         {
           "date_label": "17 janvier 1961",
@@ -3308,7 +3422,8 @@
           "description": "Fin ou changement : Pully – Lutry : 9, puis 11 et 9/19.",
           "sources": [
             "comte"
-          ]
+          ],
+          "interface_description": "Changement de desserte : Pully – Lutry : 9, puis 11 et 9/19."
         }
       ],
       "geometry_note": "Tracé fourni, sans modification inventée ; la précision géographique historique est inconnue.",
@@ -3353,7 +3468,8 @@
             "modern_m1_commercial"
           ],
           "status": "actual",
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -3368,7 +3484,8 @@
           "description": "Inauguration officielle, distincte de l’ouverture commerciale.",
           "sources": [
             "modern_m1_inauguration"
-          ]
+          ],
+          "interface_description": "Inauguration."
         },
         {
           "date_label": "2 juin 1991",
@@ -3381,7 +3498,8 @@
           "description": "Début du service commercial.",
           "sources": [
             "modern_m1_commercial"
-          ]
+          ],
+          "interface_description": "Ouverture du service commercial."
         },
         {
           "date_label": "octobre 2000",
@@ -3394,7 +3512,8 @@
           "description": "Le TSOL prend le nom m1.",
           "sources": [
             "modern_m1_inauguration"
-          ]
+          ],
+          "interface_description": "Le TSOL prend le nom m1."
         }
       ],
       "geometry_matching_confidence": "actual mapped track vertices; absolute accuracy unknown",
@@ -3523,7 +3642,8 @@
             "modern_m2_commercial"
           ],
           "status": "actual",
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -3538,7 +3658,8 @@
           "description": "Inauguration officielle, distincte de l’ouverture commerciale.",
           "sources": [
             "modern_m2_inauguration"
-          ]
+          ],
+          "interface_description": "Inauguration."
         },
         {
           "date_label": "27 octobre 2008",
@@ -3551,7 +3672,8 @@
           "description": "Début du service commercial.",
           "sources": [
             "modern_m2_commercial"
-          ]
+          ],
+          "interface_description": "Ouverture du service commercial."
         }
       ],
       "geometry_matching_confidence": "actual mapped track vertices; absolute accuracy unknown",
@@ -3673,7 +3795,8 @@
             "modern_t1_launch"
           ],
           "status": "planned",
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -3688,7 +3811,8 @@
           "description": "Approbation du prolongement vers Villars-Sainte-Croix ; aucune mise en service établie, extension non dessinée.",
           "sources": [
             "modern_t1_extension"
-          ]
+          ],
+          "interface_description": "Approbation du prolongement vers Villars-Sainte-Croix."
         },
         {
           "date_label": "5 décembre 2026",
@@ -3701,7 +3825,8 @@
           "description": "Inauguration et parcours de découverte annoncés, de 13 h à 17 h.",
           "sources": [
             "modern_t1_launch"
-          ]
+          ],
+          "interface_description": "Inauguration et voyages de découverte annoncés de 13 h à 17 h."
         },
         {
           "date_label": "13 décembre 2026",
@@ -3714,7 +3839,8 @@
           "description": "Mise en service commerciale prévue ; date encore future au 5 décembre 2026.",
           "sources": [
             "modern_t1_launch"
-          ]
+          ],
+          "interface_description": "Ouverture commerciale prévue."
         }
       ],
       "geometry_matching_confidence": "actual mapped track vertices; absolute accuracy unknown",
@@ -3838,7 +3964,8 @@
             "funic_lo_statistics"
           ],
           "status": "actual",
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         },
         {
           "id": "lo_historic_corridor-1958-05-05",
@@ -3867,7 +3994,8 @@
             "funic_press_2006"
           ],
           "status": "actual",
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -3883,7 +4011,8 @@
           "sources": [
             "funic_lo_specialist",
             "funic_lo_statistics"
-          ]
+          ],
+          "interface_description": "Ouverture du funiculaire Lausanne–Ouchy."
         },
         {
           "date_label": "13 avril 1958",
@@ -3896,7 +4025,8 @@
           "description": "Dernier jour du funiculaire ; interruption pour conversion dès le lendemain.",
           "sources": [
             "funic_lo_specialist"
-          ]
+          ],
+          "interface_description": "Dernier jour du funiculaire ; interruption pour conversion dès le lendemain."
         },
         {
           "date_label": "5 mai 1958",
@@ -3909,7 +4039,8 @@
           "description": "Reprise du service à crémaillère. La presse du 9 mai indique une ouverture le lundi précédent.",
           "sources": [
             "funic_press_1958"
-          ]
+          ],
+          "interface_description": "Reprise du service à crémaillère."
         },
         {
           "date_label": "24 février 1959",
@@ -3922,7 +4053,8 @@
           "description": "Inauguration du « métro » reconstruit, distincte de la reprise du service en mai 1958.",
           "sources": [
             "funic_m2_context"
-          ]
+          ],
+          "interface_description": "Inauguration du métro reconstruit."
         },
         {
           "date_label": "21 janvier 2006",
@@ -3935,7 +4067,8 @@
           "description": "Dernier service commercial ; circulations d’adieu le 22 janvier, puis fermeture pour le m2.",
           "sources": [
             "funic_press_2006"
-          ]
+          ],
+          "interface_description": "Dernier service commercial ; circulations d’adieu le 22 janvier, puis fermeture pour le m2."
         }
       ],
       "numbering": {
@@ -4058,7 +4191,8 @@
             "funic_ls_funimag"
           ],
           "status": "actual",
-          "uncertain": false
+          "uncertain": false,
+          "interface_note": ""
         }
       ],
       "events": [
@@ -4074,7 +4208,8 @@
           "sources": [
             "funic_ls_history",
             "funic_ls_funimag"
-          ]
+          ],
+          "interface_description": "Ouverture du funiculaire Vallon–Signal."
         },
         {
           "date_label": "31 octobre 1948",
@@ -4088,7 +4223,8 @@
           "sources": [
             "funic_ls_history",
             "funic_ls_funimag"
-          ]
+          ],
+          "interface_description": "Dernier jour de circulation ; la ligne est supprimée."
         }
       ],
       "numbering": {
@@ -4191,7 +4327,8 @@
           "geometry_snapshot_date": "2021-09-24",
           "historical_geometry_limit": [
             "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
-          ]
+          ],
+          "interface_note": ""
         },
         {
           "id": "leb_1874_1889-1874-06-02",
@@ -4225,7 +4362,8 @@
           "geometry_snapshot_date": "2021-09-24",
           "historical_geometry_limit": [
             "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
-          ]
+          ],
+          "interface_note": ""
         },
         {
           "id": "leb_1889_1908-1889-11-24",
@@ -4259,7 +4397,8 @@
           "geometry_snapshot_date": "2021-09-24",
           "historical_geometry_limit": [
             "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
-          ]
+          ],
+          "interface_note": ""
         },
         {
           "id": "leb_1908_1995-1908-10-10",
@@ -4293,7 +4432,8 @@
           "geometry_snapshot_date": "2021-09-24",
           "historical_geometry_limit": [
             "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
-          ]
+          ],
+          "interface_note": ""
         },
         {
           "id": "leb_1995_2000-1995-05-28",
@@ -4327,7 +4467,8 @@
           "geometry_snapshot_date": "2021-09-24",
           "historical_geometry_limit": [
             "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
-          ]
+          ],
+          "interface_note": ""
         },
         {
           "id": "leb_2000_2001-2000-05-27",
@@ -4362,7 +4503,8 @@
           "geometry_snapshot_date": "2021-09-24",
           "historical_geometry_limit": [
             "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
-          ]
+          ],
+          "interface_note": ""
         },
         {
           "id": "leb_2001_2021-2001-05-28",
@@ -4396,7 +4538,8 @@
           "geometry_snapshot_date": "2021-09-24",
           "historical_geometry_limit": [
             "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
-          ]
+          ],
+          "interface_note": ""
         },
         {
           "id": "leb_suspension_2021_2022-2021-09-25",
@@ -4432,7 +4575,8 @@
           "geometry_snapshot_date": "2021-09-24",
           "historical_geometry_limit": [
             "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
-          ]
+          ],
+          "interface_note": ""
         },
         {
           "id": "leb_2022_current-2022-05-15",
@@ -4462,7 +4606,8 @@
           "geometry_snapshot_date": "2026-12-05",
           "historical_geometry_limit": [
             "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
-          ]
+          ],
+          "interface_note": ""
         }
       ],
       "events": [
@@ -4477,7 +4622,8 @@
           "description": "Ouverture commerciale de Chauderon à Cheseaux.",
           "sources": [
             "leb_operator_history"
-          ]
+          ],
+          "interface_description": "Ouverture commerciale de Chauderon à Cheseaux."
         },
         {
           "date_label": "2 juin 1874",
@@ -4490,7 +4636,8 @@
           "description": "Prolongement commercial jusqu’à Échallens, après l’inauguration du 1er juin.",
           "sources": [
             "leb_operator_history"
-          ]
+          ],
+          "interface_description": "Prolongement commercial jusqu’à Échallens, après l’inauguration du 1er juin."
         },
         {
           "date_label": "24 novembre 1889",
@@ -4503,7 +4650,8 @@
           "description": "Prolongement commercial d’Échallens à Bercher, après l’inauguration du 23 novembre.",
           "sources": [
             "leb_operator_history"
-          ]
+          ],
+          "interface_description": "Prolongement commercial d’Échallens à Bercher, après l’inauguration du 23 novembre."
         },
         {
           "date_label": "10 octobre 1908",
@@ -4516,7 +4664,8 @@
           "description": "Nouveau tracé en site propre entre Assens et Échallens ; suppression de l’ancien accès routier et du rebroussement.",
           "sources": [
             "leb_operator_history"
-          ]
+          ],
+          "interface_description": "Nouveau tracé en site propre entre Assens et Échallens ; suppression de l’ancien accès routier et du rebroussement."
         },
         {
           "date_label": "28 mai 1995",
@@ -4529,7 +4678,8 @@
           "description": "Ouverture de la gare souterraine de Chauderon. Le 27 mai apparaît aussi dans une source secondaire ; la date de l’exploitant, le 28, est retenue.",
           "sources": [
             "leb_operator_history"
-          ]
+          ],
+          "interface_description": "Ouverture de Chauderon souterrain, datée du 27 ou du 28 mai selon les sources."
         },
         {
           "date_label": "27 mai 2000",
@@ -4542,7 +4692,8 @@
           "description": "Mise en service du prolongement au Flon le 27 mai, selon le communiqué contemporain du canton. Inauguration le 25 ; une rétrospective donne le 28.",
           "sources": [
             "leb_flon_contemporary"
-          ]
+          ],
+          "interface_description": "Ouverture du Flon après l’inauguration du 25 mai. Une rétrospective indique le 28 mai."
         },
         {
           "date_label": "28 mai 2001",
@@ -4555,7 +4706,8 @@
           "description": "Nouveau tracé au sud de Cheseaux et nouvelle gare.",
           "sources": [
             "leb_operator_history"
-          ]
+          ],
+          "interface_description": "Nouveau tracé au sud de Cheseaux et nouvelle gare."
         },
         {
           "date_label": "13 décembre 2020",
@@ -4568,7 +4720,8 @@
           "description": "Le Lussex n’est plus desservi ; une réouverture future n’est pas exclue.",
           "sources": [
             "leb_lussex_suspension"
-          ]
+          ],
+          "interface_description": "Fin de la desserte du Lussex."
         },
         {
           "date_label": "25 septembre 2021",
@@ -4581,7 +4734,8 @@
           "description": "Interruption des trains Flon–Prilly-Chasseur, remplacés par des bus. Fermeture de Montétan ; les trains continuent au nord.",
           "sources": [
             "leb_suspension_tl"
-          ]
+          ],
+          "interface_description": "Interruption des trains Flon–Prilly-Chasseur, remplacés par des bus. Fermeture de Montétan ; les trains continuent au nord."
         },
         {
           "date_label": "15 mai 2022",
@@ -4594,7 +4748,8 @@
           "description": "Reprise des trains par le nouveau tunnel Chauderon–Union-Prilly, inauguré la veille.",
           "sources": [
             "leb_new_tunnel_vd"
-          ]
+          ],
+          "interface_description": "Reprise des trains par le nouveau tunnel Chauderon–Union-Prilly, inauguré la veille."
         },
         {
           "date_label": "15 décembre 2024",
@@ -4607,7 +4762,8 @@
           "description": "Déplacement de la gare d’Étagnières d’environ 230 m vers le nord, sur un quai provisoire.",
           "sources": [
             "leb_etagnieres_move"
-          ]
+          ],
+          "interface_description": "Déplacement de la gare d’Étagnières d’environ 230 m vers le nord, sur un quai provisoire."
         },
         {
           "date_label": "1 mai 2026",
@@ -4620,7 +4776,8 @@
           "description": "Inauguration des travaux Jouxtens–Lussex–Romanel ; date précise d’activation du pont non établie.",
           "sources": [
             "leb_jlr_2026"
-          ]
+          ],
+          "interface_description": "Inauguration des travaux Jouxtens–Lussex–Romanel."
         }
       ],
       "numbering": {
@@ -5752,5 +5909,21 @@
     "modern_rail.json": "96c641e9bb493bada751bc46300cdbc57b9107c6bef6bfa7aee3ff5cb82c0991",
     "leb.json": "82a3d83ae029e7ecf0332e74a62fe1d6b50c7de4f8be0b62062ab226d63dccfd",
     "funiculars/old_funiculars.json": "754ed28cbdf7ec3e48fcc925fea10f7114b37e75183a397302a7a286805d2156"
+  },
+  "historical_map_period": {
+    "start": "1912-01-31",
+    "end": "1930-06-01",
+    "start_route": 8,
+    "end_route": 4,
+    "sources": [
+      "comte"
+    ]
+  },
+  "route_color_pairs": {
+    "11": 1,
+    "12": 2,
+    "16": 6,
+    "19": 9,
+    "14": 4
   }
 }

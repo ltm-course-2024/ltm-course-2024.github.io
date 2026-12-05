@@ -14,7 +14,6 @@
   <script defer src="data/tram_routes.js"></script>
   <script defer src="data/tram_history.js"></script>
   <script defer src="data/rail_routes.js"></script>
-  <script defer src="data/rail_stops.js"></script>
   <script defer src="assets/bilinear-tiles.js"></script>
   <script defer src="assets/timeline.js"></script>
   <script defer src="assets/map.js"></script>
@@ -23,14 +22,14 @@
   <main id="map" aria-label="Carte interactive des transports sur rails à Lausanne"></main>
   <aside class="map-panel" id="map-panel" aria-label="Carte et lignes">
     <header class="panel-header">
-      <div class="atlas-name">LAUSANNE <span class="year" title="Date du catalogue ; datation du plan incertaine">1925*</span></div>
+      <div class="atlas-name">LAUSANNE <span class="year">1925</span></div>
       <h1>Transports sur rails</h1>
       <button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-content" aria-label="Réduire les contrôles">−</button>
     </header>
     <div id="panel-content" class="panel-content">
       <section class="layer-section" aria-label="Opacité du plan de 1925">
-        <div class="opacity-control">
-          <label for="history-opacity">Opacité du plan <output id="opacity-value" for="history-opacity">70 %</output></label>
+        <div class="opacity-control" title="Le plan s’affiche du 31 janvier 1912 au 31 mai 1930, entre l’ouverture des lignes 8 et 4.">
+          <label for="history-opacity"><span id="opacity-label">Opacité du plan</span><output id="opacity-value" for="history-opacity">70 %</output></label>
           <input type="range" id="history-opacity" min="0" max="100" step="1" value="70" aria-label="Opacité du plan historique">
         </div>
       </section>
@@ -39,7 +38,7 @@
         <div id="route-buttons" class="route-grid" role="group" aria-label="Visibilité des lignes"></div>
         <div class="route-actions"><button id="all-routes" type="button">Toutes</button><span aria-hidden="true">/</span><button id="no-routes" type="button">Aucune</button><span id="route-count" aria-live="polite"></span></div>
       </section>
-      <details class="about"><summary>Sources et précision</summary><p>Données : Rémi Petitpierre / EPFL.</p><p><cite>Lausanne-Ouchy Plage</cite>, Société des transports de Lausanne. Lithographie « Simplon ». <a href="https://gallica.bnf.fr/ark:/12148/btv1b8460221k">BnF, Cartes et plans, GE D-9918 — Gallica</a>.</p><p>*Le catalogue indique 1925 ; les numéros visibles correspondent à 1930. Le plan reste fixe pendant l’animation.</p><p>Cliquez sur une ligne pour consulter ses dates et ses sources. Les pointillés indiquent une incertitude, un service restreint ou annoncé. Le tram 5 / T1 est annoncé pour le 13 décembre 2026.</p><p>Arrêts : relevés complets de 2026 pour M1, M2 et LEB ; du 24 septembre 2021 pour le LEB ; horaire de 1949 pour le LO ; deux terminus pour Vallon–Signal. Ils s’affichent aux dates documentées. Les anciens trams et le tram 5 restent sans arrêts géolocalisés exhaustifs.</p><p>Les anciens funiculaires suivent des tracés numérisés, d’une incertitude indicative de 30 m. Les prolongements anciens non vectorisés, dont la ligne 22 vers Moudon, restent absents.</p><ul id="history-source-links"></ul><a href="RAIL_RESEARCH.md">Enquête sur les lignes ferroviaires ↗</a><br><a href="data/tram_history.json" download>Chronologie et sources ↗</a></details>
+      <details class="about"><summary>Sources</summary><p>Données : Rémi Petitpierre / EPFL.</p><p><cite>Lausanne-Ouchy Plage</cite>, Société des transports de Lausanne, 1925 (date du catalogue). Lithographie « Simplon ». <a href="https://gallica.bnf.fr/ark:/12148/btv1b8460221k">BnF, Cartes et plans, GE D-9918 — Gallica</a>.</p><p>Le plan s’affiche entre l’ouverture de la ligne 8, le 31 janvier 1912, et celle de la ligne 4, le 1er juin 1930. Cliquez sur une ligne pour consulter son histoire.</p><ul id="history-source-links"></ul><a href="RAIL_RESEARCH.md">Histoire des lignes ↗</a><br><a href="data/tram_history.json" download>Chronologie et sources ↗</a></details>
     </div>
   </aside>
   <section id="timeline" class="timeline" aria-label="Évolution des transports sur rails de 1873 à 2026">

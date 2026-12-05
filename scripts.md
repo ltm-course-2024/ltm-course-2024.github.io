@@ -11,10 +11,7 @@
 - `badgeCandidates` finds badge positions inside the viewport and clear of the control panel.
 - `refreshBadges` places route numbers without overlapping nearby badges.
 - `refreshGeometry` redraws only the historical portions active on the selected date and then refreshes their badges.
-- `stationAttachment` locates a dated station on its active geometry variant and applies the same screen offsets as the line.
-- `stationPopup` displays station names, source dates and geographic uncertainty.
-- `drawStationGroup` draws white station circles and connects confirmed interchanges between their actual rendered track positions.
-- `refreshStations` groups dated station attachments and limits low-zoom symbols to terminals and interchanges.
+- `updateHistoricalVisibility` shows the historical raster between the openings of routes 8 and 4, disables its opacity control outside that interval and preserves the chosen opacity.
 - `fitRoute` frames the entire active route while keeping it clear of the controls and timeline.
 - `queueRefresh` batches map redraws into an animation frame.
 - `resetView` fits the initial extent when the map starts.
