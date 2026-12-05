@@ -10,7 +10,7 @@ Les lignes qui suivent le même corridor partagent un axe commun, puis se déplo
 
 Chaque axe commun est généralisé **une seule fois, avec une tolérance de 1 pixel à chaque niveau de zoom**, avant le calcul des voies parallèles. Les petites ondulations disparaissent et les lignes conservent les mêmes coudes. Les extrémités et raccordements restent ancrés dans les parcours datés.
 
-Le curseur gradué **1873–2026** affiche les tronçons de l’année choisie. La lecture avance de **9,75 ans par seconde** ; déplacer le curseur la met en pause. Cliquez sur un tracé ou son numéro pour consulter les ouvertures, changements, fermetures et sources. La fiche permet aussi de cadrer un parcours entier, notamment le LEB jusqu’à Bercher.
+Le curseur gradué **1873–2026** affiche les tronçons de l’année choisie. La lecture avance de **huit ans par seconde** ; déplacer le curseur la met en pause. Cliquez sur un tracé ou son numéro pour consulter les ouvertures, changements, fermetures et sources. La fiche permet aussi de cadrer un parcours entier, notamment le LEB jusqu’à Bercher.
 
 La carte s’ouvre au **1er janvier 1925**. Le plan historique apparaît automatiquement du **31 janvier 1912**, ouverture de la ligne 8, au **31 mai 1930**, veille de l’ouverture de la ligne 4. En dehors de cette période, le plan est masqué et son curseur d’opacité est désactivé. Le réglage choisi est conservé lorsqu’on revient dans cette période.
 
