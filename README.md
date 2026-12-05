@@ -6,9 +6,9 @@ Les anciens tramways, les funiculaires Lausanne–Ouchy et Vallon–Signal, le M
 
 Réglez l'opacité du plan et choisissez les lignes à afficher. Le fond Esri Light Gray Canvas donne des repères sans surcharger la carte.
 
-Les lignes qui suivent le même corridor occupent des voies parallèles, espacées selon les services visibles. Les raccordements sont lissés ; les numéros se placent à l’écart des autres lignes, avec un petit trait de rappel si nécessaire. Cliquer près d’un faisceau sélectionne la ligne la plus proche.
+Les lignes qui suivent le même corridor partagent un axe commun, puis se déploient en voies parallèles, espacées selon les services visibles. Leurs angles sont synchronisés et les décalages s’adaptent aux raccordements. Les numéros se placent à l’écart des autres lignes, avec un petit trait de rappel si nécessaire. Cliquer près d’un faisceau sélectionne la ligne la plus proche.
 
-Une généralisation de **1 pixel à chaque niveau de zoom** atténue les petites ondulations des tracés, en conservant leurs extrémités et leurs raccordements.
+Chaque axe commun est généralisé **une seule fois, avec une tolérance de 1 pixel à chaque niveau de zoom**, avant le calcul des voies parallèles. Les petites ondulations disparaissent et les lignes conservent les mêmes coudes. Les extrémités et raccordements restent ancrés dans les parcours datés.
 
 Le curseur gradué **1873–2026** affiche les tronçons de l’année choisie. La lecture avance de **quinze ans par seconde** ; déplacer le curseur la met en pause. Cliquez sur un tracé ou son numéro pour consulter les ouvertures, changements, fermetures et sources. La fiche permet aussi de cadrer un parcours entier, notamment le LEB jusqu’à Bercher.
 

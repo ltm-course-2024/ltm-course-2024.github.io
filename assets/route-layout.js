@@ -1,4 +1,4 @@
-/* Display-only lane packing; source coordinates and operating-date ranges stay unchanged. */
+/* Shared spines are simplified once before parallel lanes are derived; source data stay unchanged. */
 (() => {
   'use strict';
   const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -20,25 +20,26 @@
     return low;
   }
 
-  function smoothOffsets(points, offsets, length) {
-    if (offsets.length < 2) return offsets;
-    const forward = [offsets[0].slice()], backward = new Array(offsets.length);
-    backward[offsets.length - 1] = offsets.at(-1).slice();
+  function smoothSlots(points, slots, length) {
+    if (slots.length < 2) return slots;
+    const forward = [slots[0]], backward = new Array(slots.length);
+    backward[slots.length - 1] = slots.at(-1);
     for (let index = 1; index < points.length; index++) {
       const amount = 1 - Math.exp(-distance(points[index], points[index - 1]) / length);
-      forward[index] = [0, 1].map(axis => forward[index - 1][axis] * (1 - amount) + offsets[index][axis] * amount);
+      forward[index] = forward[index - 1] * (1 - amount) + slots[index] * amount;
     }
     for (let index = points.length - 2; index >= 0; index--) {
       const amount = 1 - Math.exp(-distance(points[index], points[index + 1]) / length);
-      backward[index] = [0, 1].map(axis => backward[index + 1][axis] * (1 - amount) + offsets[index][axis] * amount);
+      backward[index] = backward[index + 1] * (1 - amount) + slots[index] * amount;
     }
-    return forward.map((point, index) => [(point[0] + backward[index][0]) / 2, (point[1] + backward[index][1]) / 2]);
+    return forward.map((value, index) => (value + backward[index]) / 2);
   }
 
-  function simplifyIndices(points, tolerance, memberships) {
+  function simplifyIndices(points, tolerance, memberships = [], protectedIndices = []) {
     if (tolerance <= 0 || points.length < 3) return points.map((_, index) => index);
     const keep = new Uint8Array(points.length), anchors = [0];
     keep[0] = keep[points.length - 1] = 1;
+    for (const index of protectedIndices) if (!keep[index]) {keep[index] = 1; anchors.push(index);}
     for (let index = 1; index < points.length; index++) {
       if (memberships[index] !== memberships[index - 1]) {
         for (const anchor of [index - 1, index]) if (!keep[anchor]) {keep[anchor] = 1; anchors.push(anchor);}
@@ -59,11 +60,45 @@
     return points.map((_, index) => index).filter(index => keep[index]);
   }
 
+  function joinedNormals(points) {
+    const edges = points.slice(1).map((point, index) => {
+      const length = distance(point, points[index]) || 1;
+      return [-(point[1] - points[index][1]) / length, (point[0] - points[index][0]) / length];
+    });
+    return points.map((_, index) => {
+      const before = edges[Math.max(0, index - 1)], after = edges[Math.min(edges.length - 1, index)];
+      const sum = [before[0] + after[0], before[1] + after[1]], square = sum[0] ** 2 + sum[1] ** 2;
+      return square > .25 ? sum.map(value => value * 2 / square) : after;
+    });
+  }
+
+  function interpolate(values, positions, position) {
+    const right = Math.min(positions.length - 1, lowerBound(positions, position)), left = Math.max(0, right - 1);
+    const fraction = positions[right] > positions[left] ? (position - positions[left]) / (positions[right] - positions[left]) : 0;
+    return values[left] + (values[right] - values[left]) * Math.max(0, Math.min(1, fraction));
+  }
+
+  function refineSpine(points, positions, anchors, transition) {
+    const measures = [0];
+    for (let index = 1; index < points.length; index++) measures.push(measures.at(-1) + distance(points[index - 1], points[index]));
+    const stops = new Set(measures);
+    for (const anchor of anchors) {
+      const measure = interpolate(measures, positions, anchor);
+      for (const amount of [-3, -2, -1, -.5, .5, 1, 2, 3]) stops.add(Math.max(0, Math.min(measures.at(-1), measure + amount * transition)));
+    }
+    const refined = [...stops].sort((a, b) => a - b).map(measure => {
+      const right = Math.max(1, Math.min(points.length - 1, lowerBound(measures, measure))), left = right - 1;
+      const fraction = (measure - measures[left]) / (measures[right] - measures[left] || 1);
+      return {point: points[left].map((value, axis) => value + (points[right][axis] - value) * fraction),
+        position: positions[left] + (positions[right] - positions[left]) * fraction};
+    });
+    return {points: refined.map(row => row.point), positions: refined.map(row => row.position)};
+  }
+
   function create(model, inputFeatures) {
     const originals = new Map(inputFeatures.map(feature => [feature.properties.variant_id ? `rail:${feature.id}` : `tram:${feature.id}`,
       feature.geometry.coordinates.map(project)]));
-    const prepared = model.features.map(record => ({...record, original: originals.get(record.key),
-      base: record.positions.map(position => pointAt(originals.get(record.key), position))}));
+    const prepared = model.features.map(record => ({...record, original: originals.get(record.key)}));
     const lookup = new Map(prepared.map((record, index) => [record.key, index]));
     const order = new Map(model.route_order.map((number, index) => [number, index]));
     let previousKey = null, previous = null;
@@ -78,51 +113,112 @@
         if (!live.has(index)) live.set(index, []);
         live.get(index).push(part.range);
       }
-      let linkedVertices = 0, maximumBundle = 1;
-      const paths = parts.map(part => {
-        const source = prepared[lookup.get(part.key)];
-        const first = lowerBound(source.positions, part.range[0] - 1e-7);
-        const last = lowerBound(source.positions, part.range[1] + 1e-7);
-        const positions = source.positions.slice(first, last);
-        const base = source.base.slice(first, last).map(point => [point[0] * scale, point[1] * scale]);
-        const memberships = [];
-        const offsets = base.map((point, local) => {
-          const index = first + local, ownRank = order.get(source.number);
-          let centerX = point[0], centerY = point[1], total = 1, slot = 0, count = 1;
-          let reference = source.number, referenceRank = ownRank, referenceDirection = 1;
-          for (const [targetIndex, targetPosition, alignment] of source.links[index]) {
-            const ranges = live.get(targetIndex);
-            if (!ranges || !ranges.some(range => targetPosition >= range[0] - 1e-6 && targetPosition <= range[1] + 1e-6)) continue;
-            const target = prepared[targetIndex], original = pointAt(target.original, targetPosition);
-            const other = [original[0] * scale, original[1] * scale], separation = distance(point, other);
-            let weight = Math.max(0, Math.min(1, (model.settings.capture_px - separation) /
-              (model.settings.capture_px - model.settings.release_start_px)));
-            weight = weight * weight * (3 - 2 * weight);
-            if (!weight) continue;
-            const rank = order.get(target.number);
-            centerX += other[0] * weight; centerY += other[1] * weight; total += weight;
-            slot += (rank < ownRank ? 1 : -1) * weight / 2;
-            if (rank < referenceRank && weight > .1) {reference = target.number; referenceRank = rank; referenceDirection = alignment;}
-            if (weight > .9) count++;
+      const rank = index => order.get(prepared[index].number) * prepared.length + index;
+      const projectPosition = (index, position) => pointAt(prepared[index].original, position).map(value => value * scale);
+      const inService = (index, position) => live.get(index)?.some(range => position >= range[0] - 1e-6 && position <= range[1] + 1e-6);
+
+      function reference(index, position) {
+        const source = prepared[index], point = projectPosition(index, position);
+        const right = Math.min(source.positions.length - 1, lowerBound(source.positions, position)), left = Math.max(0, right - 1);
+        const vertex = Math.abs(source.positions[left] - position) < Math.abs(source.positions[right] - position) ? left : right;
+        let best = {owner: index, position}, bestRank = rank(index);
+        for (const [targetIndex, targetPosition] of source.links[vertex]) {
+          if (rank(targetIndex) >= rank(index) || !inService(targetIndex, targetPosition)) continue;
+          const target = prepared[targetIndex].original;
+          let nearest = {distance: Infinity};
+          for (let segment = Math.max(0, Math.floor(targetPosition) - 8); segment <= Math.min(target.length - 2, Math.floor(targetPosition) + 8); segment++) {
+            const result = pointSegment(point, target[segment].map(value => value * scale), target[segment + 1].map(value => value * scale));
+            if (result.distance < nearest.distance) nearest = {...result, position: segment + result.fraction};
           }
-          if (count > 1) linkedVertices++;
-          maximumBundle = Math.max(maximumBundle, count);
-          memberships.push(count);
-          const direction = model.direction_signs[reference] * referenceDirection;
-          const displacement = slot * model.settings.lane_spacing_px * direction;
-          return [centerX / total - point[0] + source.normals[index][0] * displacement,
-            centerY / total - point[1] + source.normals[index][1] * displacement];
-        });
-        const smoothed = smoothOffsets(base, offsets, model.settings.transition_px);
-        const packed = base.map((point, index) => [point[0] + smoothed[index][0], point[1] + smoothed[index][1]]);
-        const indices = simplifyIndices(packed, tolerance, memberships);
-        return {...part, inputVertexCount: packed.length, simplificationPx: tolerance,
-          positions: indices.map(index => positions[index]), base: indices.map(index => base[index]),
-          offsets: indices.map(index => smoothed[index]), memberships: indices.map(index => memberships[index]),
-          points: indices.map(index => packed[index])};
+          if (nearest.distance > model.settings.capture_px || !inService(targetIndex, nearest.position)) continue;
+          // References always decrease in rank, so transitive bundles have one
+          // canonical owner and cannot form cycles.
+          const resolved = reference(targetIndex, nearest.position);
+          if (rank(resolved.owner) >= bestRank) continue;
+          if (distance(point, projectPosition(resolved.owner, resolved.position)) > model.settings.capture_px) continue;
+          best = resolved; bestRank = rank(resolved.owner);
+        }
+        return best;
+      }
+
+      const masters = new Map(), routes = parts.map(part => {
+        const index = lookup.get(part.key), source = prepared[index];
+        const first = lowerBound(source.positions, part.range[0] - 1e-7), last = lowerBound(source.positions, part.range[1] + 1e-7);
+        const positions = source.positions.slice(first, last), references = positions.map(position => reference(index, position));
+        const spans = [];
+        for (let first = 0; first < positions.length;) {
+          let last = first;
+          while (last + 1 < positions.length && references[last + 1].owner === references[first].owner) last++;
+          const selected = references.slice(first, last + 1), sourcePositions = positions.slice(first, last + 1);
+          const direction = selected.at(-1).position >= selected[0].position ? 1 : -1;
+          const masterPositions = selected.map(row => row.position);
+          for (let vertex = 1; vertex < masterPositions.length; vertex++) {
+            masterPositions[vertex] = direction > 0 ? Math.max(masterPositions[vertex], masterPositions[vertex - 1]) : Math.min(masterPositions[vertex], masterPositions[vertex - 1]);
+          }
+          const span = {owner: selected[0].owner, number: part.number, sourcePositions, masterPositions, direction,
+            lower: Math.min(...masterPositions), upper: Math.max(...masterPositions)};
+          spans.push(span);
+          if (!masters.has(span.owner)) masters.set(span.owner, {spans: []});
+          masters.get(span.owner).spans.push(span);
+          first = last + 1;
+        }
+        return {...part, sourceIndex: index, inputVertexCount: positions.length, spans};
+      });
+
+      let linkedVertices = 0, maximumBundle = 1;
+      for (const [owner, master] of masters) {
+        // All joins are anchors on the common spine. Individual lanes never
+        // simplify or smooth their centerline independently after this step.
+        const anchors = [...new Set(master.spans.flatMap(span => [span.lower, span.upper]))].sort((a, b) => a - b);
+        const lower = anchors[0], upper = anchors.at(-1);
+        if (lower === upper) {master.positions = [lower]; master.points = [projectPosition(owner, lower)]; master.normals = [[0, 0]];}
+        else {
+          const positions = [...new Set([...anchors, ...Array.from({length: Math.max(0, Math.ceil(upper) - Math.floor(lower) - 1)}, (_, index) => Math.floor(lower) + index + 1)])].sort((a, b) => a - b);
+          const points = positions.map(position => projectPosition(owner, position));
+          const indices = simplifyIndices(points, tolerance, [], anchors.map(anchor => lowerBound(positions, anchor)));
+          Object.assign(master, refineSpine(indices.map(index => points[index]), indices.map(index => positions[index]), anchors, model.settings.transition_px));
+          master.normals = joinedNormals(master.points);
+        }
+        master.members = master.positions.map(position => [...new Set(master.spans.filter(span => position >= span.lower - 1e-7 && position <= span.upper + 1e-7).map(span => span.number))].sort((a, b) => order.get(a) - order.get(b)));
+        master.lanes = new Map();
+        for (const number of new Set(master.spans.map(span => span.number))) {
+          const slots = master.members.map(members => {
+            const all = members.includes(number) ? members : [...members, number].sort((a, b) => order.get(a) - order.get(b));
+            return (all.indexOf(number) - (all.length - 1) / 2) * model.settings.lane_spacing_px * model.direction_signs[prepared[owner].number];
+          });
+          const offsets = smoothSlots(master.points, slots, model.settings.transition_px);
+          master.lanes.set(number, master.points.map((point, index) => point.map((value, axis) => value + master.normals[index][axis] * offsets[index])));
+        }
+        linkedVertices += master.members.filter(members => members.length > 1).length;
+        maximumBundle = Math.max(maximumBundle, ...master.members.map(members => members.length));
+      }
+
+      const paths = routes.map(route => {
+        const points = [], positions = [], memberships = [], corridorSpans = [];
+        for (const span of route.spans) {
+          const master = masters.get(span.owner), lane = master.lanes.get(route.number);
+          let indices = master.positions.map((_, index) => index).filter(index => master.positions[index] >= span.lower - 1e-7 && master.positions[index] <= span.upper + 1e-7);
+          if (span.direction < 0) indices.reverse();
+          const mapping = span.direction > 0 ? span.masterPositions : span.masterPositions.slice().reverse();
+          const sources = span.direction > 0 ? span.sourcePositions : span.sourcePositions.slice().reverse();
+          const first = points.length;
+          for (const index of indices) {
+            points.push(lane[index]); positions.push(interpolate(sources, mapping, master.positions[index]));
+            memberships.push(master.members[index].length);
+          }
+          // A one-point interval still carries its exact source endpoint.
+          if (points.length > first) {positions[first] = span.sourcePositions[0]; positions[positions.length - 1] = span.sourcePositions.at(-1);}
+          corridorSpans.push({owner: prepared[span.owner].key, first, last: points.length - 1, lower: span.lower, upper: span.upper});
+        }
+        positions[0] = route.range[0]; positions[positions.length - 1] = route.range[1];
+        const base = positions.map(position => projectPosition(route.sourceIndex, position));
+        return {...route, spans: corridorSpans, simplificationPx: tolerance, positions, base, memberships, points,
+          offsets: points.map((point, index) => point.map((value, axis) => value - base[index][axis]))};
       });
       previousKey = key;
-      previous = {paths, linkedVertices, maximumBundle, durationMs: performance.now() - started};
+      previous = {paths, linkedVertices, maximumBundle, sharedSpines: [...masters].map(([owner, master]) => ({key: prepared[owner].key,
+        points: master.points, positions: master.positions, members: master.members, normals: master.normals,
+        lanes: [...master.lanes].map(([number, points]) => ({number, points}))})), durationMs: performance.now() - started};
       return previous;
     }
     return {layout, settings: model.settings, sourceHashes: model.source_sha256};

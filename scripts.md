@@ -11,7 +11,7 @@
 - `badgeCandidates` finds badge positions inside the viewport and clear of the control panel.
 - `refreshBadges` places route numbers clear of neighboring lines, other badges and controls, with short leaders where needed.
 - `place` tests a badge position and adds its optional leader without obscuring another route.
-- `refreshGeometry` packs active source corridors into smooth parallel lanes and rebuilds the label and interaction index.
+- `refreshGeometry` derives active parallel lanes from shared generalized spines and rebuilds the label and interaction index.
 - `nearestRoute` finds the closest visible rendered line for unambiguous click selection.
 - `updateHistoricalVisibility` shows the historical raster between the openings of routes 8 and 4, disables its opacity control outside that interval and preserves the chosen opacity.
 - `fitRoute` frames the entire active route while keeping it clear of the controls and timeline.
@@ -24,10 +24,14 @@
 - `project` converts an original geographic coordinate into a normalized Web Mercator display point.
 - `pointAt` interpolates a display point at an original source-index position.
 - `lowerBound` finds the first display-mesh vertex within an operating range.
-- `smoothOffsets` smooths lane transitions in screen distance while retaining the source path.
-- `simplifyIndices` removes subpixel wiggles with a bounded Douglas–Peucker tolerance while retaining endpoints and lane-join anchors.
+- `smoothSlots` softens changes in lane spacing along the shared spine without moving its bends.
+- `simplifyIndices` generalizes a shared spine by a bounded Douglas–Peucker tolerance while retaining endpoints and every protected join.
+- `joinedNormals` calculates common miter directions so adjacent lanes keep parallel segments through bends.
+- `interpolate` maps a position between ordered source or shared-spine measures.
+- `refineSpine` adds collinear points near joins so changes in lane spacing remain gradual.
 - `create` prepares the shared-corridor model and caches source-coordinate projections.
-- `layout` packs active routes into ordered lanes, generalizes them by the configured pixel tolerance and caches the current zoom and ranges.
+- `reference` resolves linked active tracks to one canonical corridor while preserving source-range validity and a bounded capture distance.
+- `layout` generalizes each shared spine once, derives every lane from its common vertices and caches the current zoom and ranges.
 - `pointSegment` returns the nearest point and distance on one displayed segment.
 - `createIndex` indexes visible rendered segments for route hits and label clearance.
 - `nearest` returns the closest indexed segment within a screen-space search radius.
