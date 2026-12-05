@@ -29,7 +29,7 @@
     6390
   ],
   "historical_native_pixel_m": 0.8175197705158542,
-  "historical_attribution": "Plan historique de Lausanne, 1925",
+  "historical_attribution": "<a href=\"https://gallica.bnf.fr/ark:/12148/btv1b8460221k\">Plan de 1925 · BnF / Gallica</a>",
   "source_project": "exercise.qgz",
   "raster_source_name": "1925_SocieteDesTransports_modified.tif",
   "source_positional_accuracy_m": null,
@@ -59,5 +59,16 @@
     "historical_resampling": "bilinear"
   },
   "route_count": 16,
-  "raster_alpha_preparation": "Only edge-connected scan padding with all RGB channels <= 4 is transparent; interior map pixels and original raster unchanged."
+  "raster_alpha_preparation": "Only edge-connected scan padding with all RGB channels <= 4 is transparent; interior map pixels and original raster unchanged.",
+  "historical_source": {
+    "title": "Lausanne-Ouchy Plage",
+    "creator": "Société des transports de Lausanne",
+    "year": 1925,
+    "publisher_as_catalogued": "S. de Transports, Ste des Hôteliers... (Lausanne)",
+    "printer": "Lithographie « Simplon », Lausanne",
+    "repository": "Bibliothèque nationale de France, département Cartes et plans",
+    "call_number": "GE D-9918",
+    "url": "https://gallica.bnf.fr/ark:/12148/btv1b8460221k",
+    "metadata_reference": "https://commons.wikimedia.org/wiki/File:Lausanne-Ouchy_Plage_-_btv1b8460221k.jpg"
+  }
 }
