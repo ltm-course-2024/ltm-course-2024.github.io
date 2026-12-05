@@ -29,7 +29,7 @@
     6390
   ],
   "historical_native_pixel_m": 0.8175197705158542,
-  "historical_attribution": "<a href=\"https://gallica.bnf.fr/ark:/12148/btv1b8460221k\">Plan (catalogue 1925) · BnF / Gallica</a>",
+  "historical_attribution": "<a href=\"https://gallica.bnf.fr/ark:/12148/btv1b8460221k\" title=\"Lausanne-Ouchy Plage — BnF / Gallica\">BnF</a>",
   "source_project": "exercise.qgz",
   "raster_source_name": "1925_SocieteDesTransports_modified.tif",
   "source_positional_accuracy_m": null,
@@ -55,7 +55,7 @@
     "port": 8765,
     "basemap_url": "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
     "basemap_max_native_zoom": 16,
-    "basemap_attribution": "Tiles &copy; <a href=\"https://www.esri.com/\">Esri</a>, HERE, Garmin, <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, GIS user community",
+    "basemap_attribution": "&copy; <a href=\"https://www.esri.com/\">Esri</a>, HERE, Garmin, &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, GIS user community",
     "historical_resampling": "bilinear"
   },
   "route_count": 16,
