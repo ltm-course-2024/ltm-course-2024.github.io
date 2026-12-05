@@ -1,0 +1,25 @@
+{
+  "tilejson": "3.0.0",
+  "name": "Lausanne — plan historique de 1925",
+  "description": "Historical raster exported from the captured QGIS viewport; edge-connected black scan padding is transparent.",
+  "scheme": "xyz",
+  "tiles": [
+    "{z}/{x}/{y}.png"
+  ],
+  "minzoom": 12,
+  "maxzoom": 17,
+  "bounds": [
+    6.592746346758349,
+    46.50351863275525,
+    6.694043904531483,
+    46.54968779265513
+  ],
+  "center": [
+    6.643395125644917,
+    46.52660321270519,
+    14
+  ],
+  "attribution": "Plan historique de Lausanne, 1925",
+  "format": "png",
+  "source_positional_accuracy_m": null
+}

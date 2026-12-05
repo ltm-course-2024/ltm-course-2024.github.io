@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explorez les tramways historiques de Lausanne avec le plan de 1925 et le fond OpenStreetMap actuel.">
+  <meta name="theme-color" content="#f7f3e8">
+  <title>Lausanne — Tramways historiques</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/map.css">
+  <script defer src="assets/leaflet/leaflet.js"></script>
+  <script defer src="data/map_config.js"></script>
+  <script defer src="data/tram_routes.js"></script>
+  <script defer src="assets/map.js"></script>
+</head>
+<body>
+  <main id="map" aria-label="Carte interactive des tramways historiques de Lausanne"></main>
+  <aside class="map-panel" id="map-panel" aria-label="Calques et lignes de tramway">
+    <header class="panel-header">
+      <div class="atlas-name">LAUSANNE <span class="year">1925</span></div>
+      <h1>Tramways historiques</h1>
+      <p>Le réseau d’hier, la ville d’aujourd’hui.</p>
+      <button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-content" aria-label="Réduire les contrôles">−</button>
+    </header>
+    <div id="panel-content" class="panel-content">
+      <section class="layer-section" aria-labelledby="layers-heading">
+        <h2 id="layers-heading">COMPARER LES CARTES</h2>
+        <label class="layer-row"><span><strong>OpenStreetMap</strong><small>Fond de carte actuel</small></span><input id="osm-toggle" type="checkbox" checked aria-label="Afficher OpenStreetMap"></label>
+        <label class="layer-row"><span><strong>Plan de 1925</strong><small>Carte historique de Lausanne</small></span><input id="history-toggle" type="checkbox" checked aria-label="Afficher le plan de 1925"></label>
+        <div class="opacity-control">
+          <label for="history-opacity">Opacité du plan <output id="opacity-value" for="history-opacity">70 %</output></label>
+          <input type="range" id="history-opacity" min="0" max="100" step="1" value="70" aria-label="Opacité du plan historique">
+          <div class="range-captions" aria-hidden="true"><span>Aujourd’hui</span><span>1925</span></div>
+        </div>
+      </section>
+      <section class="routes-section" aria-labelledby="routes-heading">
+        <div class="section-title"><h2 id="routes-heading">LES LIGNES</h2><label class="route-master"><input id="routes-toggle" type="checkbox" checked aria-label="Afficher les tramways"><span>Afficher</span></label></div>
+        <p class="section-hint">Choisissez les lignes à afficher.</p>
+        <div id="route-buttons" class="route-grid" role="group" aria-label="Visibilité des lignes de tramway"></div>
+        <div class="route-actions"><button id="all-routes" type="button">Toutes</button><span aria-hidden="true">/</span><button id="no-routes" type="button">Aucune</button><span id="route-count" aria-live="polite">16 lignes</span></div>
+      </section>
+      <button class="reset-view" id="reset-view" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4M7 10h6m-3-3v6"/></svg>Revenir à la vue initiale</button>
+      <details class="about"><summary>Sources et précision</summary><p>Plan historique de Lausanne, 1925, et tracés fournis dans le projet QGIS. La précision du géoréférencement et des tracés n’est pas documentée. Les lignes sont légèrement décalées pour rester lisibles.</p><p>Le plan de 1925 est disponible dans la zone exportée. Le fond OpenStreetMap nécessite une connexion Internet.</p><a href="data/tram_routes_original.geojson" download>Télécharger les tracés GeoJSON <span aria-hidden="true">↗</span></a></details>
+    </div>
+  </aside>
+  <noscript><p class="no-script">Activez JavaScript pour explorer la carte.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "title": "Lausanne — Tramways historiques",
+  "year": 1925,
+  "view_bbox": [
+    6.592746346758349,
+    46.50351863275525,
+    6.694043904531483,
+    46.54968779265513
+  ],
+  "view_bbox_project": [
+    2535124.5453645783,
+    1150595.8676620254,
+    2542845.9592703283,
+    1155650.1385957983
+  ],
+  "view_crs": "EPSG:2056",
+  "raster_bbox": [
+    6.599161097689985,
+    46.49545435886355,
+    6.667197473709148,
+    46.542922546159154
+  ],
+  "view_pixel_size": [
+    1105,
+    724
+  ],
+  "historical_raster_size": [
+    6321,
+    6390
+  ],
+  "historical_native_pixel_m": 0.8175197705158542,
+  "historical_attribution": "Plan historique de Lausanne, 1925",
+  "source_project": "exercise.qgz",
+  "raster_source_name": "1925_SocieteDesTransports_modified.tif",
+  "source_positional_accuracy_m": null,
+  "accuracy_note": "Historical georeferencing and digitized-route positional accuracy are unspecified. The 5 m corridor-matching tolerance is a cartographic parameter, not positional accuracy.",
+  "config": {
+    "historical_layer_name": "1925_SocieteDesTransports_modified",
+    "route_layer_name": "tram_4326",
+    "display_layer_name": "Tramways historiques — lignes parallèles",
+    "export_crs": "EPSG:3857",
+    "vector_crs": "EPSG:4326",
+    "tile_min_zoom": 12,
+    "tile_max_zoom": 17,
+    "map_max_zoom": 20,
+    "tile_size": 256,
+    "tile_dpi": 96,
+    "render_threads": 2,
+    "historical_opacity": 0.7,
+    "route_width_px": 3.55,
+    "route_casing_px": 4.23,
+    "badge_diameter_px": 24,
+    "badge_repeat_px": 280,
+    "osm_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "leaflet_version": "1.9.4",
+    "port": 8765
+  },
+  "route_count": 16,
+  "raster_alpha_preparation": "Only edge-connected scan padding with all RGB channels <= 4 is transparent; interior map pixels and original raster unchanged."
+}
