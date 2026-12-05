@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Les tramways de Lausanne sur le plan de 1925.">
+  <meta name="description" content="L’évolution des tramways, métros, funiculaires et du LEB à Lausanne, de 1873 à 2026.">
   <meta name="theme-color" content="#f7f3e8">
-  <title>Lausanne — Tramways historiques</title>
+  <title>Lausanne — Transports sur rails</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/map.css">
@@ -13,16 +13,18 @@
   <script defer src="data/map_config.js"></script>
   <script defer src="data/tram_routes.js"></script>
   <script defer src="data/tram_history.js"></script>
+  <script defer src="data/rail_routes.js"></script>
+  <script defer src="data/rail_stops.js"></script>
   <script defer src="assets/bilinear-tiles.js"></script>
   <script defer src="assets/timeline.js"></script>
   <script defer src="assets/map.js"></script>
 </head>
 <body>
-  <main id="map" aria-label="Carte interactive des tramways historiques de Lausanne"></main>
-  <aside class="map-panel" id="map-panel" aria-label="Calques et lignes de tramway">
+  <main id="map" aria-label="Carte interactive des transports sur rails à Lausanne"></main>
+  <aside class="map-panel" id="map-panel" aria-label="Carte et lignes">
     <header class="panel-header">
       <div class="atlas-name">LAUSANNE <span class="year" title="Date du catalogue ; datation du plan incertaine">1925*</span></div>
-      <h1>Tramways</h1>
+      <h1>Transports sur rails</h1>
       <button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-content" aria-label="Réduire les contrôles">−</button>
     </header>
     <div id="panel-content" class="panel-content">
@@ -34,13 +36,13 @@
       </section>
       <section class="routes-section" aria-labelledby="routes-heading">
         <h2 id="routes-heading">Tracés</h2>
-        <div id="route-buttons" class="route-grid" role="group" aria-label="Visibilité des lignes de tramway"></div>
+        <div id="route-buttons" class="route-grid" role="group" aria-label="Visibilité des lignes"></div>
         <div class="route-actions"><button id="all-routes" type="button">Toutes</button><span aria-hidden="true">/</span><button id="no-routes" type="button">Aucune</button><span id="route-count" aria-live="polite"></span></div>
       </section>
-      <details class="about"><summary>Sources et précision</summary><p><cite>Lausanne-Ouchy Plage</cite>, Société des transports de Lausanne. Lithographie « Simplon ». <a href="https://gallica.bnf.fr/ark:/12148/btv1b8460221k">BnF, Cartes et plans, GE D-9918 — Gallica</a>.</p><p>*Le catalogue indique 1925, mais la numérotation visible correspond à celle introduite en 1930. La datation du plan reste à vérifier.</p><p>Le curseur filtre les tronçons vectorisés ; le fond historique reste fixe. Les numéros servent de repères stables ; leur histoire figure dans les fiches. Les prolongements non vectorisés et la ligne 22 vers Moudon ne sont pas dessinés. Les limites de certains anciens tronçons sont approximatives. Les pointillés signalent une incertitude ou un service restreint.</p><p>Pas d’arrêts intermédiaires ajoutés : les inventaires consultés ne constituent pas un relevé exhaustif, daté et géolocalisé.</p><p>Précision du géoréférencement et des tracés non documentée. Lignes décalées pour la lisibilité.</p><ul id="history-source-links"></ul><a href="data/tram_history.json" download>Chronologie et sources <span aria-hidden="true">↗</span></a><br><a href="data/tram_routes_original.geojson" download>Tracés GeoJSON <span aria-hidden="true">↗</span></a></details>
+      <details class="about"><summary>Sources et précision</summary><p><cite>Lausanne-Ouchy Plage</cite>, Société des transports de Lausanne. Lithographie « Simplon ». <a href="https://gallica.bnf.fr/ark:/12148/btv1b8460221k">BnF, Cartes et plans, GE D-9918 — Gallica</a>.</p><p>*Le catalogue indique 1925 ; les numéros visibles correspondent à 1930. Le plan reste fixe pendant l’animation.</p><p>Cliquez sur une ligne pour consulter ses dates et ses sources. Les pointillés indiquent une incertitude, un service restreint ou annoncé. Le tram 5 / T1 est annoncé pour le 13 décembre 2026.</p><p>Arrêts : relevés complets de 2026 pour M1, M2 et LEB ; du 24 septembre 2021 pour le LEB ; horaire de 1949 pour le LO ; deux terminus pour Vallon–Signal. Ils s’affichent aux dates documentées. Les anciens trams et le tram 5 restent sans arrêts géolocalisés exhaustifs.</p><p>Les anciens funiculaires suivent des tracés numérisés, d’une incertitude indicative de 30 m. La précision des autres tracés et du plan n’est pas connue. Les prolongements anciens non vectorisés, dont la ligne 22 vers Moudon, restent absents.</p><ul id="history-source-links"></ul><a href="RAIL_RESEARCH.md">Enquête sur les lignes ferroviaires ↗</a><br><a href="data/tram_history.json" download>Chronologie et sources ↗</a><br><a href="data/tram_routes_original.geojson" download>Anciens trams — GeoJSON ↗</a><br><a href="data/rail_routes.geojson" download>Autres lignes — GeoJSON ↗</a></details>
     </div>
   </aside>
-  <section id="timeline" class="timeline" aria-label="Évolution des tramways de 1896 à 1964">
+  <section id="timeline" class="timeline" aria-label="Évolution des transports sur rails de 1873 à 2026">
     <div class="timeline-toolbar">
       <button id="timeline-play" class="timeline-play" type="button" aria-label="Lancer l’animation" aria-pressed="false" data-playing="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="play-symbol" d="M6 3L17 10 6 17Z"/><path class="pause-symbol" d="M5 3H8V17H5ZM12 3H15V17H12Z"/></svg></button>
       <time id="timeline-date" class="timeline-date"></time>

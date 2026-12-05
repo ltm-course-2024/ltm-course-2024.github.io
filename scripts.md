@@ -11,6 +11,11 @@
 - `badgeCandidates` finds badge positions inside the viewport and clear of the control panel.
 - `refreshBadges` places route numbers without overlapping nearby badges.
 - `refreshGeometry` redraws only the historical portions active on the selected date and then refreshes their badges.
+- `stationAttachment` locates a dated station on its active geometry variant and applies the same screen offsets as the line.
+- `stationPopup` displays station names, source dates and geographic uncertainty.
+- `drawStationGroup` draws white station circles and connects confirmed interchanges between their actual rendered track positions.
+- `refreshStations` groups dated station attachments and limits low-zoom symbols to terminals and interchanges.
+- `fitRoute` frames the entire active route while keeping it clear of the controls and timeline.
 - `queueRefresh` batches map redraws into an animation frame.
 - `resetView` fits the initial extent when the map starts.
 - `setPanelExpanded` updates the panel's visible state and accessible label.
@@ -19,7 +24,7 @@
 
 - `dayNumber` converts an ISO calendar date to a UTC day index.
 - `isoDate` converts a UTC day index to an ISO calendar date.
-- `periodState` evaluates possible operation, uncertain boundaries and restricted service for one dated period.
+- `periodState` evaluates possible operation, open-ended phases, uncertain boundaries, restricted service and planned status for one dated period.
 - `routeState` combines a mapped corridor's active periods without treating its reference number as an immutable service identity.
 - `createTimeline` initializes the graduated date slider, accessible date label and playback controls.
 - `setDate` clamps the selected day and updates the map when the date changes.

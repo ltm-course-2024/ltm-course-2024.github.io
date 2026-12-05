@@ -1,14 +1,16 @@
-# Lausanne — Tramways historiques
+# Lausanne — Transports sur rails
 
-Les 16 lignes de tramway de Lausanne sur le plan de 1925.
+Les anciens tramways, les funiculaires Lausanne–Ouchy et Vallon–Signal, le M1, le M2, le LEB et le tram 5 / T1, sur un plan historique de Lausanne.
 
 **Carte en ligne : <https://ltm-course-2024.github.io/>**
 
 Réglez l'opacité du plan et choisissez les lignes à afficher. Le fond Esri Light Gray Canvas donne des repères sans surcharger la carte.
 
-Le curseur gradué **1896–1964** affiche les tronçons disponibles à la date choisie. Le bouton de lecture anime leur évolution ; déplacer le curseur met la lecture en pause. Cliquez sur un tracé ou son numéro pour consulter les ouvertures, changements, fermetures et sources.
+Le curseur gradué **1873–2026** affiche les tronçons disponibles à la date choisie. Le bouton de lecture anime leur évolution ; déplacer le curseur met la lecture en pause. Cliquez sur un tracé ou son numéro pour consulter les ouvertures, changements, fermetures et sources. La fiche permet aussi de cadrer un parcours entier, notamment le LEB jusqu’à Bercher.
 
-Les numéros servent de repères stables pour les géométries fournies. Les fiches distinguent ces repères des numéros de service, qui ont changé. Les pointillés signalent une incertitude de date, de correspondance géographique ou de calendrier de circulation.
+La vue initiale montre le **13 décembre 2026**, date annoncée pour l’ouverture commerciale du **tram 5** (projet T1). Cette ligne reste en pointillés avec le statut « annoncé » : au 5 décembre, sa mise en service régulière est encore future. L’inauguration et les parcours de découverte sont annoncés pour le 5 décembre. [Communiqué officiel canton / tl](https://www.vd.ch/fileadmin/user_upload/accueil/Communique_presse/com-261113-Mise_en_exploitation_tram.pdf).
+
+Les numéros des anciens trams servent de repères stables pour les géométries fournies. Les fiches distinguent ces repères des numéros de service, qui ont changé. Les pointillés signalent une incertitude de date, de correspondance géographique, de calendrier de circulation ou un service annoncé.
 
 ## Publication
 
@@ -23,6 +25,8 @@ La version de l'interface provient de `lausanne_tram_leaflet_v2`, ouverte locale
 - `data/tram_routes_original.geojson` : géométries géographiques sans déplacement visuel, téléchargeables depuis l'interface.
 - `data/map_config.json` : vue initiale, emprise et paramètres de la carte.
 - `data/tram_history.json` : périodes d'exploitation, découpes des tracés, conflits de dates et sources.
+- `data/rail_routes.geojson` : 14 géométries pour les six ajouts ferroviaires, dont neuf états successifs du LEB ; les coordonnées et identifiants de voie sources sont conservés.
+- `data/rail_stops.json` : 75 positions d’arrêts dans des inventaires datés, avec coordonnées sources, rattachement au tracé, sources et incertitudes ; 48 sont visibles dans l’état de décembre 2026.
 - `data/stop_inventory_candidates.json` : inventaire de recherche des arrêts, sans coordonnées ni dates de validité inventées ; ces candidats ne sont pas dessinés.
 - `assets/leaflet` : Leaflet 1.9.4 et sa licence, distribués localement.
 
@@ -48,4 +52,18 @@ Les extensions au Parc des Sports, à Bois-de-Vaux et à Vennes sont documentée
 
 **Date du document :** le catalogue donne 1925, alors que les numéros visibles correspondent à l'organisation située en 1930 par la chronologie. La référence bibliographique est conservée avec cette incertitude ; le plan n'est pas présenté comme une preuve de l'état exact du réseau en 1925.
 
-**Arrêts :** aucun relevé exhaustif, daté et géographiquement vérifié n'a été établi. L'horaire primaire de 1949 renvoie à une affiche TL complète non retrouvée ; les listes secondaires mêlent plusieurs années et des entrées douteuses. Les arrêts intermédiaires n'ont donc pas été ajoutés. [Audit des sources d'arrêts](data/stop_source_audit.md).
+**Arrêts des anciens trams :** aucun relevé exhaustif, daté et géographiquement vérifié n’a été établi. L’horaire primaire de 1949 renvoie à une affiche TL complète non retrouvée ; les listes secondaires mêlent plusieurs années et des entrées douteuses. Ces arrêts restent absents. [Audit des sources d’arrêts](data/stop_source_audit.md).
+
+## Les six ajouts ferroviaires
+
+Les dates commerciales et inaugurales sont séparées. Le LO fonctionne comme funiculaire du 16 mars 1877 au 13 avril 1958, puis comme crémaillère du 5 mai 1958 au 22 janvier 2006, journée d’adieu après la fin du service commercial le 21. Le Vallon–Signal va du 18 octobre 1899 au 31 octobre 1948. Le M1 entre en service le 2 juin 1991, le M2 le 27 octobre 2008. Le LEB commence le 5 novembre 1873 avec Chauderon–Cheseaux. Les périodes ouvertes n’ont pas de fin inventée : `end: null`. [Enquête et sources détaillées](RAIL_RESEARCH.md).
+
+Les neuf tracés du LEB distinguent ses extensions à Échallens et Bercher, les changements d’Assens en 1908, de Chauderon en 1995, du Flon en 2000, de Cheseaux en 2001, la suspension ferroviaire au sud de Prilly-Chasseur en 2021–2022 et le tunnel ouvert le 15 mai 2022. Les divergences d’un jour sur certaines ouvertures sont conservées dans les données et les fiches.
+
+Les lignes modernes suivent les voies OSM réelles, avec leurs courbes et tunnels. Les alignements anciens du LEB combinent les versions de voies OSM de 2021 et les cartes historiques swisstopo ; leurs sections communes ne prétendent pas restituer tous les petits déplacements depuis le XIXe siècle. Les modifications anciennes ont une tolérance de lecture indicative de 20 m. Le tracé depuis 2022 utilise les voies de 2026, dont les remaniements locaux de 2024–2026 ne sont pas datés artificiellement. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL ; [swisstopo, cartes historiques](https://api3.geo.admin.ch/rest/services/api/MapServer/ch.swisstopo.zeitreihen?lang=fr).
+
+Le LO et le LS sont numérisés indépendamment sur les plans anciens. Ils ne reprennent pas le tracé du M2 ni une droite entre terminus. Leur incertitude horizontale indicative est d’environ 30 m, celle de leurs stations d’environ 40 m ; ces valeurs ne sont pas des intervalles de confiance statistiques. Le corridor généralisé du LO représente aussi sa phase à crémaillère, sans prétendre résoudre les remaniements de voies et de quais. Le Lausanne–Gare parallèle est documenté, sans tracé séparé fabriqué.
+
+Les inventaires complets ajoutés comptent **15 arrêts M1, 14 M2 et 19 LEB en 2026**, **20 arrêts LEB au 24 septembre 2021**, **cinq arrêts LO pendant la validité de l’horaire de 1949** et **deux terminus LS pendant son exploitation**. Les positions de 2026 ne sont pas projetées automatiquement dans les années antérieures ; le quai provisoire d’Étagnières n’apparaît donc pas en 1873. Pour le tram 5, les dix noms sont établis, mais seules six positions sur voie ont été vérifiées : l’inventaire géographique incomplet n’est pas affiché.
+
+Les stations apparaissent en cercles clairs bordés de noir ; les correspondances vérifiées relient les positions des différentes voies. Chaque symbole est attaché au tracé dessiné, y compris lorsqu’il est décalé pour la lisibilité. Cette coïncidence visuelle ne mesure pas l’exactitude géographique des sources.

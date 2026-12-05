@@ -2,20 +2,21 @@
   "schema_version": 1,
   "research_date": "2026-12-05",
   "timeline": {
-    "min": "1896-01-01",
-    "max": "1964-12-31",
-    "initial": "1930-06-01",
-    "days_per_second": 365.25,
+    "min": "1873-01-01",
+    "max": "2026-12-13",
+    "initial": "2026-12-13",
+    "days_per_second": 730.5,
     "ticks": [
-      1896,
+      1873,
+      1880,
       1900,
-      1910,
       1920,
-      1930,
       1940,
-      1950,
       1960,
-      1964
+      1980,
+      2000,
+      2020,
+      2026
     ]
   },
   "scope": "Operating intervals of the supplied mapped fragments, not an exhaustive reconstruction of all network geometries.",
@@ -130,6 +131,290 @@
       "title": "Lausanne-Ouchy Plage, BnF GE D-9918",
       "short_title": "BnF / Gallica",
       "url": "https://gallica.bnf.fr/ark:/12148/btv1b8460221k"
+    },
+    "modern_m1_inauguration": {
+      "url": "https://www.vd.ch/actualites/communiques-de-presse-de-letat-de-vaud/detail/communique/avec-les-nouveaux-horaires-du-metro-m1-les-nuits-de-louest-lausannois-vont-se-raccourcir-le-week-end-1537513372",
+      "publisher": "État de Vaud",
+      "published": "2018-09-21",
+      "local_file": "modern_rail/m1_canton_inauguration.html",
+      "evidence": "Inauguration 24 May 1991; TSOL renamed m1 October 2000; Flon–Renens, 15 stations.",
+      "title": "État de Vaud",
+      "short_title": "État de Vaud"
+    },
+    "modern_m1_commercial": {
+      "url": "https://actualites.t-l.ch/reseau/travaux-sur-la-ligne-du-m1-pour-mieux-vous-conduire/",
+      "publisher": "TL",
+      "published": "2020-07-09",
+      "local_file": "modern_rail/m1_official_commercial.html",
+      "evidence": "Service began 2 June 1991.",
+      "title": "TL",
+      "short_title": "tl — ouverture du m1"
+    },
+    "modern_m2_inauguration": {
+      "url": "https://actualites.t-l.ch/entreprise/le-m2-fete-ses-10-ans-soyez-les-bienvenus/",
+      "publisher": "TL",
+      "published": "2018-09-11",
+      "local_file": "modern_rail/m2_official_inauguration.html",
+      "evidence": "Inauguration 18 September 2008; 14-station Ouchy–Croisettes line.",
+      "title": "TL",
+      "short_title": "TL"
+    },
+    "modern_m2_commercial": {
+      "url": "https://www.lausanne.ch/apps/agir/goeland/56/431356.pdf",
+      "publisher": "Ville de Lausanne, Municipalité",
+      "published": null,
+      "local_file": "modern_rail/m2_municipal_history.pdf",
+      "locator": "PDF page 2, Préambule; reply to interpellation dated 28 September 2010",
+      "evidence": "Commercial service began 27 October 2008.",
+      "title": "Ville de Lausanne, Municipalité",
+      "short_title": "Ville de Lausanne — m2"
+    },
+    "modern_t1_launch": {
+      "url": "https://www.vd.ch/fileadmin/user_upload/accueil/Communique_presse/com-261113-Mise_en_exploitation_tram.pdf",
+      "publisher": "Canton de Vaud / TL / partner communes",
+      "published": "2026-11-13",
+      "local_file": "modern_rail/t1_official_launch.pdf",
+      "locator": "PDF pages 1–2",
+      "evidence": "Line 5; regular service scheduled 13 December 2026; inauguration and public preview scheduled 5 December, rides 13:00–17:00; ten stations.",
+      "title": "Canton de Vaud / TL / partner communes",
+      "short_title": "Vaud / tl — tram 5"
+    },
+    "modern_t1_branding": {
+      "url": "https://ouest-lausannois.ch/projet/tramway-t1/",
+      "publisher": "SDOL",
+      "published": null,
+      "evidence": "Project name T1, Lausanne-Flon–Renens first stage, approximately 4.6 km.",
+      "title": "SDOL",
+      "short_title": "SDOL"
+    },
+    "modern_t1_extension": {
+      "url": "https://www.vd.ch/actualites/communiques-de-presse-de-letat-de-vaud/detail/communique/decision-dapprobation-des-plans-du-prolongement-du-tramway-lausannois-jusqua-villars-sainte-croix",
+      "publisher": "État de Vaud",
+      "published": "2026-08-27",
+      "local_file": "modern_rail/extension_canton_approval.html",
+      "evidence": "Plan approval issued 26 August 2026; 3.1 km and six stations to Villars-Sainte-Croix; construction could start 2027 subject to appeals; no actual opening established.",
+      "title": "État de Vaud",
+      "short_title": "État de Vaud"
+    },
+    "modern_m2_current_plan": {
+      "url": "https://www.vd.ch/actualites/communiques-de-presse-de-letat-de-vaud/detail/communique/metros-lausannois-la-commission-soutient-a-lunanimite-les-nouvelles-etapes-de-modernisation-et-de-developpement-du-reseau",
+      "publisher": "État de Vaud",
+      "published": "2026-03-13",
+      "local_file": "modern_rail/m2_canton_current_plan.html",
+      "evidence": "M2 retains current alignment; tunnel under station to be doubled. The former westward diversion proposal is not an actual route change.",
+      "title": "État de Vaud",
+      "short_title": "État de Vaud"
+    },
+    "modern_m1_roster": {
+      "url": "https://www.t-l.ch/images/pdf/horaire/courant/m1_A_EPNEX_F.pdf#page=1",
+      "publisher": "TL",
+      "valid_from": "2026-03-02",
+      "valid_to": "2026-12-12",
+      "evidence": "All 15 current station names verified against the full indexed official timetable text.",
+      "access_note": "Direct downloads returned Request Rejected HTML; indexed PDF text was inspected instead. Local rejected response is m1_operator_station_roster.html.",
+      "title": "TL",
+      "short_title": "Horaire officiel m1"
+    },
+    "modern_m2_roster": {
+      "url": "https://www.t-l.ch/images/pdf/horaire/courant/m2_A.pdf#page=2",
+      "publisher": "TL",
+      "evidence": "All 14 current station names and Ouchy→Croisettes order verified against the full indexed official timetable text.",
+      "access_note": "Direct downloads returned Request Rejected HTML; indexed PDF text was inspected instead.",
+      "title": "TL",
+      "short_title": "Horaire officiel m2"
+    },
+    "modern_osm": {
+      "url": "https://overpass.osm.ch/api/interpreter",
+      "publisher": "OpenStreetMap contributors",
+      "license": "ODbL",
+      "retrieved_at": "2026-12-05T12:33:31.858779",
+      "local_file": "modern_rail/modern_rail_osm_raw.json",
+      "request_log": "modern_rail/osm_track_fetch_20261205_123331.txt",
+      "source_database_date": null,
+      "source_timestamp_raw": "118963",
+      "access_note": "Non-ISO sequence-like timestamp returned by Swiss endpoint; database date is unknown.",
+      "title": "OpenStreetMap contributors",
+      "short_title": "OpenStreetMap"
+    },
+    "funic_bnf": {
+      "url": "https://gallica.bnf.fr/ark:/12148/btv1b8460221k",
+      "title": "BnF / Gallica",
+      "short_title": "BnF / Gallica"
+    },
+    "funic_lo_specialist": {
+      "url": "https://www.standseilbahn.ch/lausanne-ouchy-flon",
+      "title": "Catalogue des funiculaires — LO",
+      "short_title": "Catalogue des funiculaires — LO"
+    },
+    "funic_lg_specialist": {
+      "url": "https://www.standseilbahn.ch/lausanne-gare-flon",
+      "title": "Catalogue — Lausanne–Gare",
+      "short_title": "Catalogue — Lausanne–Gare"
+    },
+    "funic_lo_statistics": {
+      "url": "https://www.bahndaten.ch/content/bahnen-detail/3019/lausanne-flon-ouchy",
+      "title": "Statistiques ferroviaires — LO",
+      "short_title": "Statistiques ferroviaires — LO"
+    },
+    "funic_press_1958": {
+      "url": "https://disco-legacy-data.s3.eu-central-1.amazonaws.com/public/upload/8/0/80978.pdf",
+      "title": "Presse du 9 mai 1958",
+      "short_title": "Presse du 9 mai 1958"
+    },
+    "funic_press_2006": {
+      "url": "https://www.letemps.ch/suisse/ficelle-coupee",
+      "title": "Le Temps, 2006",
+      "short_title": "Le Temps, 2006"
+    },
+    "funic_municipal_stop_history": {
+      "url": "https://museris.lausanne.ch/SGCM/Consultation.aspx?Source=search_result.aspx&id=136456",
+      "title": "Musée historique de Lausanne",
+      "short_title": "Musée historique de Lausanne"
+    },
+    "funic_lo_timetable_1949": {
+      "url": "https://www.sjk.se/wp-content/uploads/bibl/at/CH_1949/INL.pdf#page=9",
+      "title": "Horaire de 1949",
+      "short_title": "Horaire de 1949"
+    },
+    "funic_ls_history": {
+      "url": "https://www.jsansonnens.ch/publications/LS_V1_2.pdf#page=11",
+      "title": "Sansonnens — Vallon–Signal",
+      "short_title": "Sansonnens — Vallon–Signal"
+    },
+    "funic_ls_funimag": {
+      "url": "https://www.funimag.com/suisse/LausanneSignal01.htm",
+      "title": "Funimag — Vallon–Signal",
+      "short_title": "Funimag — Vallon–Signal"
+    },
+    "funic_ls_preserved_portal": {
+      "url": "https://www.fdelaitre.org/wp2/2011/04/vestiges-du-funiculaire-de-sauvabelin/",
+      "title": "ls_preserved_portal",
+      "short_title": "ls_preserved_portal"
+    },
+    "funic_m2_context": {
+      "url": "https://fr.wikipedia.org/wiki/Ligne_M2_du_m%C3%A9tro_de_Lausanne",
+      "title": "m2_context",
+      "short_title": "m2_context"
+    },
+    "funic_rack_map_2000": {
+      "url": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG%3A2056&BBOX=2537300%2C1150800%2C2538300%2C1152700&WIDTH=1000&HEIGHT=1900&FORMAT=image%2Fpng&LAYERS=ch.swisstopo.pixelkarte-farbe-pk25.noscale&TIME=2000",
+      "title": "rack_map_2000",
+      "short_title": "rack_map_2000"
+    },
+    "funic_ls_qa_map_2000": {
+      "url": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG%3A2056&BBOX=2538302.583868281%2C1152890.0921357141%2C2539302.583868281%2C1153890.0921357141&WIDTH=1600&HEIGHT=1600&FORMAT=image%2Fpng&LAYERS=ch.swisstopo.pixelkarte-farbe-pk25.noscale&TIME=2000",
+      "title": "ls_qa_map_2000",
+      "short_title": "ls_qa_map_2000"
+    },
+    "funic_siegfried_1940": {
+      "url": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG%3A2056&BBOX=2537300%2C1150800%2C2538300%2C1152700&WIDTH=1000&HEIGHT=1900&FORMAT=image%2Fpng&LAYERS=ch.swisstopo.hiks-siegfried&TIME=1940",
+      "title": "siegfried_1940",
+      "short_title": "siegfried_1940"
+    },
+    "funic_national_map_1953": {
+      "url": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG%3A2056&BBOX=2537300%2C1150800%2C2538300%2C1152700&WIDTH=1000&HEIGHT=1900&FORMAT=image%2Fpng&LAYERS=ch.swisstopo.pixelkarte-farbe-pk25.noscale&TIME=1953",
+      "title": "national_map_1953",
+      "short_title": "national_map_1953"
+    },
+    "funic_national_map_1965": {
+      "url": "https://wms.geo.admin.ch/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG%3A2056&BBOX=2537300%2C1150800%2C2538300%2C1152700&WIDTH=1000&HEIGHT=1900&FORMAT=image%2Fpng&LAYERS=ch.swisstopo.pixelkarte-farbe-pk25.noscale&TIME=1965",
+      "title": "national_map_1965",
+      "short_title": "national_map_1965"
+    },
+    "leb_operator_history": {
+      "url": "https://leb.ch/150-ans-histoire/",
+      "title": "LEB — 150 ans d’histoire",
+      "short_title": "LEB — 150 ans d’histoire"
+    },
+    "leb_flon_contemporary": {
+      "url": "https://www.vd.ch/actualites/communiques-de-presse-de-letat-de-vaud/detail/communique/inauguration-du-prolongement-en-ville-de-lausannedu-chemin-de-fer-lausanne-echallens-bercher-959273655",
+      "title": "Vaud — ouverture du Flon, 2000",
+      "short_title": "Vaud — ouverture du Flon, 2000"
+    },
+    "leb_suspension_tl": {
+      "url": "https://actualites.t-l.ch/reseau/leb-interruption-partielle-des-25-septembre-2021/",
+      "title": "tl — interruption de 2021",
+      "short_title": "tl — interruption de 2021"
+    },
+    "leb_new_tunnel_vd": {
+      "url": "https://www.vd.ch/actualites/communiques-de-presse-de-letat-de-vaud/detail/communique/le-leb-circulera-dans-son-nouveau-tunnel-des-le-15-mai-1646301090",
+      "title": "Vaud — tunnel de 2022",
+      "short_title": "Vaud — tunnel de 2022"
+    },
+    "leb_current_roster": {
+      "url": "https://leb.ch/voyages/plans/",
+      "title": "LEB — plan des arrêts",
+      "short_title": "LEB — plan des arrêts"
+    },
+    "leb_osm_current": {
+      "url": "https://www.openstreetmap.org/relation/391342",
+      "title": "OpenStreetMap — LEB",
+      "short_title": "OpenStreetMap — LEB"
+    },
+    "leb_osm_historic": {
+      "url": "https://api.openstreetmap.org/api/0.6/relation/391342/history.json",
+      "title": "OpenStreetMap — historique",
+      "short_title": "OpenStreetMap — historique"
+    },
+    "leb_old_chauderon": {
+      "url": "https://fr.wikipedia.org/wiki/Gare_de_Lausanne-Chauderon",
+      "title": "old_chauderon",
+      "short_title": "old_chauderon"
+    },
+    "leb_old_echallens": {
+      "url": "https://fr.wikipedia.org/wiki/Gare_d%27%C3%89challens",
+      "title": "old_echallens",
+      "short_title": "old_echallens"
+    },
+    "leb_line_history": {
+      "url": "https://fr.wikipedia.org/wiki/Ligne_Lausanne_%E2%80%93_Bercher",
+      "title": "line_history",
+      "short_title": "line_history"
+    },
+    "leb_etagnieres_move": {
+      "url": "https://www.etagnieres.ch/N4436/avis-ouverture-du-quai-provisoire.html",
+      "title": "Étagnières — déplacement du quai",
+      "short_title": "Étagnières — déplacement du quai"
+    },
+    "leb_etagnieres_distance": {
+      "url": "https://medias-iv.t-l.ch/c5cf97de-dff2-4dbb-9308-845d8129f4a6.pdf",
+      "title": "etagnieres_distance",
+      "short_title": "etagnieres_distance"
+    },
+    "leb_lussex_suspension": {
+      "url": "https://www.vd.ch/gc/seances-du-grand-conseil/point-seance/point/3b893c05-0c5e-45f7-a247-a41c0d052a3b/meeting/1000545",
+      "title": "Vaud — Le Lussex",
+      "short_title": "Vaud — Le Lussex"
+    },
+    "leb_jlr_2026": {
+      "url": "https://leb.ch/wp-content/uploads/LEB_Communique_Inauguration_JLR.pdf",
+      "title": "LEB — travaux de 2026",
+      "short_title": "LEB — travaux de 2026"
+    },
+    "leb_lussex_bridge": {
+      "url": "https://leb-travaux-jlr.ch/chantier/le-lussex/",
+      "title": "lussex_bridge",
+      "short_title": "lussex_bridge"
+    },
+    "leb_swisstopo_metadata": {
+      "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/ch.swisstopo.zeitreihen?lang=fr",
+      "title": "swisstopo — cartes historiques",
+      "short_title": "swisstopo — cartes historiques"
+    },
+    "leb_wmts": {
+      "url": "https://docs.geo.admin.ch/visualize-data/wmts.html",
+      "title": "wmts",
+      "short_title": "wmts"
+    },
+    "leb_les_ripes": {
+      "url": "https://fr.wikipedia.org/wiki/Gare_Les_Ripes",
+      "title": "les_ripes",
+      "short_title": "les_ripes"
+    },
+    "leb_montetan": {
+      "url": "https://fr.wikipedia.org/wiki/Gare_de_Mont%C3%A9tan",
+      "title": "montetan",
+      "short_title": "montetan"
     }
   },
   "featured_sources": [
@@ -137,7 +422,10 @@
     "comte",
     "tundria1938",
     "tundria1964",
-    "timetable1949"
+    "timetable1949",
+    "modern_t1_launch",
+    "leb_operator_history",
+    "funic_ls_history"
   ],
   "routes": {
     "1": {
@@ -3039,6 +3327,2043 @@
           "tundria1938"
         ]
       }
+    },
+    "103": {
+      "id": 103,
+      "name": "M1 — Lausanne-Flon–Renens",
+      "periods": [
+        {
+          "id": "m1_current-1991-06-02",
+          "variant": "m1_current",
+          "start": {
+            "earliest": "1991-06-02",
+            "latest": "1991-06-02",
+            "precision": "day",
+            "label": "2 juin 1991"
+          },
+          "end": null,
+          "service": "M1 : service commercial",
+          "ranges": [
+            [
+              0,
+              373
+            ]
+          ],
+          "sources": [
+            "modern_m1_commercial"
+          ],
+          "status": "actual",
+          "uncertain": false
+        }
+      ],
+      "events": [
+        {
+          "date_label": "24 mai 1991",
+          "date": {
+            "earliest": "1991-05-24",
+            "latest": "1991-05-24",
+            "precision": "day",
+            "label": "24 mai 1991"
+          },
+          "description": "Inauguration officielle, distincte de l’ouverture commerciale.",
+          "sources": [
+            "modern_m1_inauguration"
+          ]
+        },
+        {
+          "date_label": "2 juin 1991",
+          "date": {
+            "earliest": "1991-06-02",
+            "latest": "1991-06-02",
+            "precision": "day",
+            "label": "2 juin 1991"
+          },
+          "description": "Début du service commercial.",
+          "sources": [
+            "modern_m1_commercial"
+          ]
+        },
+        {
+          "date_label": "octobre 2000",
+          "date": {
+            "earliest": "2000-10-01",
+            "latest": "2000-10-31",
+            "precision": "month",
+            "label": "octobre 2000"
+          },
+          "description": "Le TSOL prend le nom m1.",
+          "sources": [
+            "modern_m1_inauguration"
+          ]
+        }
+      ],
+      "geometry_matching_confidence": "actual mapped track vertices; absolute accuracy unknown",
+      "numbering": {
+        "text": "TSOL à l’origine, puis m1 à partir de 2000.",
+        "sources": [
+          "modern_m1_inauguration"
+        ]
+      },
+      "geometry_note": "Une voie réelle issue des données OSM est représentée, avec ses courbes et tunnels. Les petits déplacements anciens de voie ou de quai ne sont pas reconstitués ; précision absolue inconnue.",
+      "research_record": {
+        "id": "m1",
+        "name": "M1 — Lausanne-Flon–Renens",
+        "mode": "light_rail",
+        "endpoints": [
+          "Lausanne-Flon",
+          "Renens VD, gare"
+        ],
+        "aliases": [
+          "TSOL",
+          "m1",
+          "M1"
+        ],
+        "inauguration": {
+          "date": "1991-05-24",
+          "date_precision": "day",
+          "status": "actual",
+          "sources": [
+            "m1_inauguration"
+          ]
+        },
+        "phases": [
+          {
+            "start": "1991-06-02",
+            "end": null,
+            "date_precision": "day",
+            "status": "actual",
+            "service": "regular_commercial",
+            "sources": [
+              "m1_commercial"
+            ],
+            "geometry_feature_id": "m1_track"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2000-10",
+            "date_precision": "month",
+            "type": "renaming",
+            "from": "TSOL",
+            "to": "m1",
+            "sources": [
+              "m1_inauguration"
+            ],
+            "uncertainty": {
+              "earliest": "2000-10-01",
+              "latest": "2000-10-31"
+            }
+          }
+        ],
+        "geometry": {
+          "file": "modern_rail/modern_rail_routes.geojson",
+          "feature_id": "m1_track",
+          "relation_id": 79742,
+          "reverse_relation_id": 7664061,
+          "length_m": 7721.609812855495,
+          "vertex_count": 374,
+          "way_count": 42
+        },
+        "stations": {
+          "file": "modern_rail/modern_metro_stops.geojson",
+          "route_id": "m1",
+          "count": 15,
+          "source_refs": [
+            "m1_roster",
+            "osm"
+          ],
+          "labels": "current",
+          "names": [
+            "Lausanne-Flon",
+            "Vigie",
+            "Montelly",
+            "Provence",
+            "Malley",
+            "Bourdonnette",
+            "UNIL-Chamberonne",
+            "UNIL-Mouline",
+            "UNIL-Sorge",
+            "EPFL",
+            "Bassenges",
+            "Cerisaie",
+            "Crochy",
+            "Epenex",
+            "Renens VD, gare"
+          ]
+        },
+        "uncertainty": {
+          "opening_date": "day, primary operator evidence",
+          "historical_geometry": "Current track vertices reused for the documented corridor; past minor track displacements not independently surveyed."
+        }
+      },
+      "end_note": "Aucune date de fermeture annoncée au 5 décembre 2026."
+    },
+    "104": {
+      "id": 104,
+      "name": "M2 — Ouchy–Croisettes",
+      "periods": [
+        {
+          "id": "m2_current-2008-10-27",
+          "variant": "m2_current",
+          "start": {
+            "earliest": "2008-10-27",
+            "latest": "2008-10-27",
+            "precision": "day",
+            "label": "27 octobre 2008"
+          },
+          "end": null,
+          "service": "M2 : service commercial",
+          "ranges": [
+            [
+              0,
+              169
+            ]
+          ],
+          "sources": [
+            "modern_m2_commercial"
+          ],
+          "status": "actual",
+          "uncertain": false
+        }
+      ],
+      "events": [
+        {
+          "date_label": "18 septembre 2008",
+          "date": {
+            "earliest": "2008-09-18",
+            "latest": "2008-09-18",
+            "precision": "day",
+            "label": "18 septembre 2008"
+          },
+          "description": "Inauguration officielle, distincte de l’ouverture commerciale.",
+          "sources": [
+            "modern_m2_inauguration"
+          ]
+        },
+        {
+          "date_label": "27 octobre 2008",
+          "date": {
+            "earliest": "2008-10-27",
+            "latest": "2008-10-27",
+            "precision": "day",
+            "label": "27 octobre 2008"
+          },
+          "description": "Début du service commercial.",
+          "sources": [
+            "modern_m2_commercial"
+          ]
+        }
+      ],
+      "geometry_matching_confidence": "actual mapped track vertices; absolute accuracy unknown",
+      "numbering": {
+        "text": "Ligne m2.",
+        "sources": [
+          "modern_m2_inauguration"
+        ]
+      },
+      "geometry_note": "Une voie réelle issue des données OSM est représentée, avec ses courbes et tunnels. Les petits déplacements anciens de voie ou de quai ne sont pas reconstitués ; précision absolue inconnue.",
+      "research_record": {
+        "id": "m2",
+        "name": "M2 — Ouchy–Croisettes",
+        "mode": "subway",
+        "endpoints": [
+          "Ouchy-Olympique",
+          "Croisettes"
+        ],
+        "aliases": [
+          "m2",
+          "M2"
+        ],
+        "inauguration": {
+          "date": "2008-09-18",
+          "date_precision": "day",
+          "status": "actual",
+          "sources": [
+            "m2_inauguration"
+          ]
+        },
+        "phases": [
+          {
+            "start": "2008-10-27",
+            "end": null,
+            "date_precision": "day",
+            "status": "actual",
+            "service": "regular_commercial",
+            "sources": [
+              "m2_commercial"
+            ],
+            "geometry_feature_id": "m2_track"
+          }
+        ],
+        "changes": [
+          {
+            "date": null,
+            "date_precision": null,
+            "type": "no_actual_permanent_rerouting_established",
+            "description": "The 2026 official project retains the existing alignment. Planned tunnel doubling is not encoded as an opened alignment.",
+            "sources": [
+              "m2_current_plan"
+            ]
+          }
+        ],
+        "geometry": {
+          "file": "modern_rail/modern_rail_routes.geojson",
+          "feature_id": "m2_track",
+          "relation_id": 79743,
+          "reverse_relation_id": 4250695,
+          "length_m": 5883.980400213867,
+          "vertex_count": 170,
+          "way_count": 27
+        },
+        "stations": {
+          "file": "modern_rail/modern_metro_stops.geojson",
+          "route_id": "m2",
+          "count": 14,
+          "source_refs": [
+            "m2_roster",
+            "osm"
+          ],
+          "labels": "current",
+          "names": [
+            "Ouchy-Olympique",
+            "Jordils",
+            "Délices",
+            "Grancy",
+            "Lausanne-Gare",
+            "Lausanne-Flon",
+            "Riponne - Maurice Béjart",
+            "Bessières",
+            "Ours",
+            "CHUV",
+            "Sallaz",
+            "Fourmi",
+            "Vennes",
+            "Croisettes"
+          ]
+        },
+        "uncertainty": {
+          "opening_date": "day, primary municipal evidence",
+          "historical_geometry": "Current OSM track/tunnel geometry; exact historical track displacement and underground positional accuracy unquantified."
+        }
+      },
+      "end_note": "Aucune date de fermeture annoncée au 5 décembre 2026."
+    },
+    "106": {
+      "id": 106,
+      "name": "Tram 5 / T1 — Lausanne-Flon–Renens",
+      "periods": [
+        {
+          "id": "t1_current-2026-12-13",
+          "variant": "t1_current",
+          "start": {
+            "earliest": "2026-12-13",
+            "latest": "2026-12-13",
+            "precision": "day",
+            "label": "13 décembre 2026"
+          },
+          "end": null,
+          "service": "Tram 5 : service commercial annoncé",
+          "ranges": [
+            [
+              0,
+              213
+            ]
+          ],
+          "sources": [
+            "modern_t1_launch"
+          ],
+          "status": "planned",
+          "uncertain": false
+        }
+      ],
+      "events": [
+        {
+          "date_label": "26 août 2026",
+          "date": {
+            "earliest": "2026-08-26",
+            "latest": "2026-08-26",
+            "precision": "day",
+            "label": "26 août 2026"
+          },
+          "description": "Approbation du prolongement vers Villars-Sainte-Croix ; aucune mise en service établie, extension non dessinée.",
+          "sources": [
+            "modern_t1_extension"
+          ]
+        },
+        {
+          "date_label": "5 décembre 2026",
+          "date": {
+            "earliest": "2026-12-05",
+            "latest": "2026-12-05",
+            "precision": "day",
+            "label": "5 décembre 2026"
+          },
+          "description": "Inauguration et parcours de découverte annoncés, de 13 h à 17 h.",
+          "sources": [
+            "modern_t1_launch"
+          ]
+        },
+        {
+          "date_label": "13 décembre 2026",
+          "date": {
+            "earliest": "2026-12-13",
+            "latest": "2026-12-13",
+            "precision": "day",
+            "label": "13 décembre 2026"
+          },
+          "description": "Mise en service commerciale prévue ; date encore future au 5 décembre 2026.",
+          "sources": [
+            "modern_t1_launch"
+          ]
+        }
+      ],
+      "geometry_matching_confidence": "actual mapped track vertices; absolute accuracy unknown",
+      "numbering": {
+        "text": "Projet T1, numéroté 5 pour la mise en service.",
+        "sources": [
+          "modern_t1_launch"
+        ]
+      },
+      "geometry_note": "Une voie réelle issue des données OSM est représentée, avec ses courbes et tunnels. Les petits déplacements anciens de voie ou de quai ne sont pas reconstitués ; précision absolue inconnue.",
+      "research_record": {
+        "id": "t1",
+        "name": "T1 / 5 — Lausanne-Flon–Renens",
+        "mode": "tram",
+        "endpoints": [
+          "Lausanne-Flon",
+          "Renens, gare"
+        ],
+        "aliases": [
+          "T1",
+          "5",
+          "tramway lausannois"
+        ],
+        "inauguration": {
+          "date": "2026-12-05",
+          "date_precision": "day",
+          "status": "scheduled_not_independently_observed",
+          "public_preview_start_local": "13:00",
+          "public_preview_end_local": "17:00",
+          "timezone": "Europe/Zurich",
+          "sources": [
+            "t1_launch"
+          ]
+        },
+        "phases": [
+          {
+            "start": "2026-12-13",
+            "end": null,
+            "date_precision": "day",
+            "status": "planned",
+            "schedule_confirmed": true,
+            "service": "regular_commercial",
+            "sources": [
+              "t1_launch"
+            ],
+            "geometry_feature_id": "t1_track",
+            "future_as_of": "2026-12-05"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-08-26",
+            "date_precision": "day",
+            "type": "extension_plan_approval",
+            "status": "approved_not_operational",
+            "route": "Renens–Villars-Sainte-Croix–Croix-du-Péage",
+            "additional_length_km": 3.1,
+            "additional_station_count": 6,
+            "operating_start": null,
+            "geometry_file": null,
+            "sources": [
+              "t1_extension"
+            ]
+          }
+        ],
+        "geometry": {
+          "file": "modern_rail/modern_rail_routes.geojson",
+          "feature_id": "t1_track",
+          "relation_id": null,
+          "selected_way_id": 1265864958,
+          "opposite_track_way_id": 1265864957,
+          "length_m": 4550.467979191743,
+          "vertex_count": 214,
+          "way_count": 1,
+          "extent": "Full passenger main track, including short terminal tails; depot, yard and crossover branches excluded."
+        },
+        "stations": {
+          "file": null,
+          "count_official": 10,
+          "count_exact_axis_verified": 6,
+          "exported": false,
+          "reason": "Complete current official first-stage roster with all ten exact source axis positions not available; platform centroids not substituted.",
+          "partial_source_file": "modern_rail/tram_stops_osm_raw.json"
+        },
+        "uncertainty": {
+          "opening_date": "Confirmed schedule; regular service remains future as of 5 December 2026.",
+          "inauguration": "Announced for 5 December; event occurrence not independently observed.",
+          "geometry": "OSM main-track geometry, not an engineering as-built survey; absolute positional accuracy unknown."
+        }
+      },
+      "end_note": "Aucune date de fermeture annoncée au 5 décembre 2026."
+    },
+    "101": {
+      "id": 101,
+      "name": "Lausanne–Ouchy : funiculaire puis crémaillère",
+      "periods": [
+        {
+          "id": "lo_historic_corridor-1877-03-16",
+          "variant": "lo_historic_corridor",
+          "start": {
+            "earliest": "1877-03-16",
+            "latest": "1877-03-16",
+            "precision": "day",
+            "label": "16 mars 1877"
+          },
+          "end": {
+            "earliest": "1958-04-14",
+            "latest": "1958-04-14",
+            "precision": "day",
+            "label": "14 avril 1958"
+          },
+          "service": "Lausanne–Ouchy : funiculaire",
+          "ranges": [
+            [
+              0,
+              39
+            ]
+          ],
+          "sources": [
+            "funic_lo_specialist",
+            "funic_lo_statistics"
+          ],
+          "status": "actual",
+          "uncertain": false
+        },
+        {
+          "id": "lo_historic_corridor-1958-05-05",
+          "variant": "lo_historic_corridor",
+          "start": {
+            "earliest": "1958-05-05",
+            "latest": "1958-05-05",
+            "precision": "day",
+            "label": "5 mai 1958"
+          },
+          "end": {
+            "earliest": "2006-01-23",
+            "latest": "2006-01-23",
+            "precision": "day",
+            "label": "23 janvier 2006"
+          },
+          "service": "Lausanne–Ouchy : chemin de fer à crémaillère",
+          "ranges": [
+            [
+              0,
+              39
+            ]
+          ],
+          "sources": [
+            "funic_press_1958",
+            "funic_press_2006"
+          ],
+          "status": "actual",
+          "uncertain": false
+        }
+      ],
+      "events": [
+        {
+          "date_label": "16 mars 1877",
+          "date": {
+            "earliest": "1877-03-16",
+            "latest": "1877-03-16",
+            "precision": "day",
+            "label": "16 mars 1877"
+          },
+          "description": "Ouverture du funiculaire Lausanne–Ouchy.",
+          "sources": [
+            "funic_lo_specialist",
+            "funic_lo_statistics"
+          ]
+        },
+        {
+          "date_label": "13 avril 1958",
+          "date": {
+            "earliest": "1958-04-13",
+            "latest": "1958-04-13",
+            "precision": "day",
+            "label": "13 avril 1958"
+          },
+          "description": "Dernier jour du funiculaire ; interruption pour conversion dès le lendemain.",
+          "sources": [
+            "funic_lo_specialist"
+          ]
+        },
+        {
+          "date_label": "5 mai 1958",
+          "date": {
+            "earliest": "1958-05-05",
+            "latest": "1958-05-05",
+            "precision": "day",
+            "label": "5 mai 1958"
+          },
+          "description": "Reprise du service à crémaillère. La presse du 9 mai indique une ouverture le lundi précédent.",
+          "sources": [
+            "funic_press_1958"
+          ]
+        },
+        {
+          "date_label": "24 février 1959",
+          "date": {
+            "earliest": "1959-02-24",
+            "latest": "1959-02-24",
+            "precision": "day",
+            "label": "24 février 1959"
+          },
+          "description": "Inauguration du « métro » reconstruit, distincte de la reprise du service en mai 1958.",
+          "sources": [
+            "funic_m2_context"
+          ]
+        },
+        {
+          "date_label": "21 janvier 2006",
+          "date": {
+            "earliest": "2006-01-21",
+            "latest": "2006-01-21",
+            "precision": "day",
+            "label": "21 janvier 2006"
+          },
+          "description": "Dernier service commercial ; circulations d’adieu le 22 janvier, puis fermeture pour le m2.",
+          "sources": [
+            "funic_press_2006"
+          ]
+        }
+      ],
+      "numbering": {
+        "text": "LO : Lausanne–Ouchy, surnommé « la Ficelle ».",
+        "sources": [
+          "funic_lo_specialist",
+          "funic_press_1958",
+          "funic_press_2006"
+        ]
+      },
+      "geometry_matching_confidence": "independently digitized historical corridor",
+      "geometry_note": "Tracé ancien numérisé sur les cartes, avec ses courbes. Incertitude horizontale indicative d’environ 30 m, sans niveau de confiance statistique ; ce tracé n’est pas une voie levée sur le terrain. Le même corridor généralisé représente le funiculaire puis la crémaillère ; les remaniements fins des voies et des quais ne sont pas restitués. Le Lausanne–Gare parallèle est documenté, sans voie distincte inventée.",
+      "research_record": {
+        "id": "LO",
+        "name": "Lausanne–Ouchy",
+        "geometry_id": "lo_historic_corridor",
+        "independent_rack_snapshot_geometry_id": "lo_rack_2000",
+        "opening": "1877-03-16",
+        "phases": [
+          {
+            "id": "lo_funicular",
+            "start": "1877-03-16",
+            "end": "1958-04-14",
+            "mode": "funicular",
+            "geometry_id": "lo_historic_corridor",
+            "last_operation": "1958-04-13",
+            "sources": [
+              "https://www.standseilbahn.ch/lausanne-ouchy-flon",
+              "https://www.bahndaten.ch/content/bahnen-detail/3019/lausanne-flon-ouchy"
+            ]
+          },
+          {
+            "id": "lo_conversion_works",
+            "start": "1958-04-14",
+            "end": "1958-05-05",
+            "mode": "works",
+            "visible": false,
+            "geometry_id": null,
+            "sources": [
+              "https://www.standseilbahn.ch/lausanne-ouchy-flon",
+              "https://disco-legacy-data.s3.eu-central-1.amazonaws.com/public/upload/8/0/80978.pdf"
+            ]
+          },
+          {
+            "id": "lo_rack",
+            "start": "1958-05-05",
+            "end": "2006-01-23",
+            "mode": "rack_railway",
+            "geometry_id": "lo_historic_corridor",
+            "last_commercial_operation": "2006-01-21",
+            "farewell_operation": "2006-01-22",
+            "sources": [
+              "https://disco-legacy-data.s3.eu-central-1.amazonaws.com/public/upload/8/0/80978.pdf",
+              "https://www.letemps.ch/suisse/ficelle-coupee"
+            ]
+          }
+        ],
+        "other_events": [
+          {
+            "date": "1959-02-24",
+            "event": "Inauguration/name milestone of rebuilt metro; not first rack-service date.",
+            "source": "https://fr.wikipedia.org/wiki/Ligne_M2_du_m%C3%A9tro_de_Lausanne"
+          }
+        ],
+        "station_roster": [
+          "lo_flon",
+          "lo_gare",
+          "lo_montriond",
+          "lo_jordils",
+          "lo_ouchy"
+        ],
+        "roster_snapshot": {
+          "year": 1949,
+          "complete": true,
+          "source": "https://www.sjk.se/wp-content/uploads/bibl/at/CH_1949/INL.pdf#page=9"
+        },
+        "geometry_change_assessment": {
+          "status": "corridor continuity supported; exact track and platform invariance NOT proved",
+          "evidence": "Historic BnF and official pre/post-conversion topographic map corridor comparison. Primary9May1958press reports new Montriond station dueJuly and Flon station dueend1958. It does not provide surveyed before/after centrelines.",
+          "inference": "Reuse of the generalized corridor for funicular and rack phases; station buildings/platforms were rebuilt. Passing-loop and Flon track-layout differences are below this product's supported geometric precision.",
+          "not_m2_substitution": true
+        },
+        "spatial_uncertainty": {
+          "estimated_horizontal_m": 30,
+          "confidence_level": null,
+          "basis": "Approximate visualization envelope, not a statistical confidence interval; GCP fit, map generalization and manual digitization are distinct error sources."
+        }
+      },
+      "end_note": "Dernière circulation : 22 janvier 2006, après la fin du service commercial le 21 janvier."
+    },
+    "102": {
+      "id": 102,
+      "name": "Funiculaire Vallon–Signal",
+      "periods": [
+        {
+          "id": "ls_historic_corridor-1899-10-18",
+          "variant": "ls_historic_corridor",
+          "start": {
+            "earliest": "1899-10-18",
+            "latest": "1899-10-18",
+            "precision": "day",
+            "label": "18 octobre 1899"
+          },
+          "end": {
+            "earliest": "1948-11-01",
+            "latest": "1948-11-01",
+            "precision": "day",
+            "label": "1 novembre 1948"
+          },
+          "service": "Funiculaire Vallon–Signal",
+          "ranges": [
+            [
+              0,
+              20
+            ]
+          ],
+          "sources": [
+            "funic_bnf",
+            "funic_ls_history",
+            "funic_ls_funimag"
+          ],
+          "status": "actual",
+          "uncertain": false
+        }
+      ],
+      "events": [
+        {
+          "date_label": "18 octobre 1899",
+          "date": {
+            "earliest": "1899-10-18",
+            "latest": "1899-10-18",
+            "precision": "day",
+            "label": "18 octobre 1899"
+          },
+          "description": "Ouverture du funiculaire Vallon–Signal.",
+          "sources": [
+            "funic_ls_history",
+            "funic_ls_funimag"
+          ]
+        },
+        {
+          "date_label": "31 octobre 1948",
+          "date": {
+            "earliest": "1948-10-31",
+            "latest": "1948-10-31",
+            "precision": "day",
+            "label": "31 octobre 1948"
+          },
+          "description": "Dernier jour de circulation ; la ligne est supprimée.",
+          "sources": [
+            "funic_ls_history",
+            "funic_ls_funimag"
+          ]
+        }
+      ],
+      "numbering": {
+        "text": "LS : Lausanne–Signal, du Vallon à Sauvabelin.",
+        "sources": [
+          "funic_ls_history",
+          "funic_ls_funimag"
+        ]
+      },
+      "geometry_matching_confidence": "independently digitized historical corridor",
+      "geometry_note": "Tracé ancien numérisé sur les cartes, avec ses courbes. Incertitude horizontale indicative d’environ 30 m, sans niveau de confiance statistique ; ce tracé n’est pas une voie levée sur le terrain. Deux terminus, sans arrêt intermédiaire attesté.",
+      "research_record": {
+        "id": "LS",
+        "name": "Vallon–Signal",
+        "geometry_id": "ls_historic_corridor",
+        "opening": "1899-10-18",
+        "last_operation": "1948-10-31",
+        "phases": [
+          {
+            "id": "ls_funicular",
+            "start": "1899-10-18",
+            "end": "1948-11-01",
+            "mode": "funicular",
+            "geometry_id": "ls_historic_corridor"
+          }
+        ],
+        "station_roster": [
+          "ls_vallon",
+          "ls_signal"
+        ],
+        "roster_complete": true,
+        "source_urls": [
+          "https://www.jsansonnens.ch/publications/LS_V1_2.pdf#page=11",
+          "https://www.funimag.com/suisse/LausanneSignal01.htm",
+          "https://gallica.bnf.fr/ark:/12148/btv1b8460221k"
+        ],
+        "spatial_uncertainty": {
+          "estimated_horizontal_m": 30,
+          "confidence_level": null,
+          "basis": "Approximate visualization envelope, not a statistical confidence interval; GCP fit, map generalization and manual digitization are distinct error sources."
+        },
+        "shape_evidence": "21 manually digitized historic map anchors preserve the lower curve, tunnel corridor and upper approach. Sansonnens2005Fig5 (afterGrandguillaume1982) independently depicts the route. Existing OSM fragments validate the corridor but do not form the whole line.",
+        "osm_validation": {
+          "vertex_distance_to_historic_corridor_m": [
+            9.85,
+            5.41,
+            0.68,
+            1.91,
+            1.91,
+            5.5,
+            5.41,
+            3.67,
+            10.18,
+            10.74
+          ],
+          "median_m": 5.41,
+          "max_m": 10.74
+        },
+        "caveats": [
+          "Funimag map is undated.1901 labels an adjacent photograph, not the map; its red upper marker is not used for geometry.",
+          "No intermediate stop is supported; only the two terminals are rendered.",
+          "Published altitude figures conflict with each other; no altitude field is supplied."
+        ]
+      },
+      "end_note": "Dernière circulation : 31 octobre 1948."
+    },
+    "105": {
+      "id": 105,
+      "name": "LEB — Lausanne–Échallens–Bercher",
+      "periods": [
+        {
+          "id": "leb_1873_1874-1873-11-05",
+          "variant": "leb_1873_1874",
+          "start": {
+            "earliest": "1873-11-05",
+            "latest": "1873-11-05",
+            "precision": "day",
+            "label": "5 novembre 1873"
+          },
+          "end": {
+            "earliest": "1874-06-02",
+            "latest": "1874-06-02",
+            "precision": "day",
+            "label": "2 juin 1874"
+          },
+          "service": "LEB : service ferroviaire",
+          "ranges": [
+            [
+              0,
+              138
+            ]
+          ],
+          "sources": [
+            "leb_operator_history",
+            "leb_osm_historic",
+            "leb_swisstopo_metadata"
+          ],
+          "status": "actual",
+          "uncertain": false,
+          "geometry_snapshot_date": "2021-09-24",
+          "historical_geometry_limit": [
+            "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+          ]
+        },
+        {
+          "id": "leb_1874_1889-1874-06-02",
+          "variant": "leb_1874_1889",
+          "start": {
+            "earliest": "1874-06-02",
+            "latest": "1874-06-02",
+            "precision": "day",
+            "label": "2 juin 1874"
+          },
+          "end": {
+            "earliest": "1889-11-24",
+            "latest": "1889-11-24",
+            "precision": "day",
+            "label": "24 novembre 1889"
+          },
+          "service": "LEB : service ferroviaire",
+          "ranges": [
+            [
+              0,
+              211
+            ]
+          ],
+          "sources": [
+            "leb_operator_history",
+            "leb_osm_historic",
+            "leb_swisstopo_metadata"
+          ],
+          "status": "actual",
+          "uncertain": false,
+          "geometry_snapshot_date": "2021-09-24",
+          "historical_geometry_limit": [
+            "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+          ]
+        },
+        {
+          "id": "leb_1889_1908-1889-11-24",
+          "variant": "leb_1889_1908",
+          "start": {
+            "earliest": "1889-11-24",
+            "latest": "1889-11-24",
+            "precision": "day",
+            "label": "24 novembre 1889"
+          },
+          "end": {
+            "earliest": "1908-10-10",
+            "latest": "1908-10-10",
+            "precision": "day",
+            "label": "10 octobre 1908"
+          },
+          "service": "LEB : service ferroviaire",
+          "ranges": [
+            [
+              0,
+              350
+            ]
+          ],
+          "sources": [
+            "leb_operator_history",
+            "leb_osm_historic",
+            "leb_swisstopo_metadata"
+          ],
+          "status": "actual",
+          "uncertain": false,
+          "geometry_snapshot_date": "2021-09-24",
+          "historical_geometry_limit": [
+            "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+          ]
+        },
+        {
+          "id": "leb_1908_1995-1908-10-10",
+          "variant": "leb_1908_1995",
+          "start": {
+            "earliest": "1908-10-10",
+            "latest": "1908-10-10",
+            "precision": "day",
+            "label": "10 octobre 1908"
+          },
+          "end": {
+            "earliest": "1995-05-28",
+            "latest": "1995-05-28",
+            "precision": "day",
+            "label": "28 mai 1995"
+          },
+          "service": "LEB : service ferroviaire",
+          "ranges": [
+            [
+              0,
+              357
+            ]
+          ],
+          "sources": [
+            "leb_operator_history",
+            "leb_osm_historic",
+            "leb_swisstopo_metadata"
+          ],
+          "status": "actual",
+          "uncertain": false,
+          "geometry_snapshot_date": "2021-09-24",
+          "historical_geometry_limit": [
+            "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+          ]
+        },
+        {
+          "id": "leb_1995_2000-1995-05-28",
+          "variant": "leb_1995_2000",
+          "start": {
+            "earliest": "1995-05-28",
+            "latest": "1995-05-28",
+            "precision": "day",
+            "label": "28 mai 1995"
+          },
+          "end": {
+            "earliest": "2000-05-27",
+            "latest": "2000-05-27",
+            "precision": "day",
+            "label": "27 mai 2000"
+          },
+          "service": "LEB : service ferroviaire",
+          "ranges": [
+            [
+              0,
+              370
+            ]
+          ],
+          "sources": [
+            "leb_operator_history",
+            "leb_osm_historic",
+            "leb_swisstopo_metadata"
+          ],
+          "status": "actual",
+          "uncertain": false,
+          "geometry_snapshot_date": "2021-09-24",
+          "historical_geometry_limit": [
+            "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+          ]
+        },
+        {
+          "id": "leb_2000_2001-2000-05-27",
+          "variant": "leb_2000_2001",
+          "start": {
+            "earliest": "2000-05-27",
+            "latest": "2000-05-27",
+            "precision": "day",
+            "label": "27 mai 2000"
+          },
+          "end": {
+            "earliest": "2001-05-28",
+            "latest": "2001-05-28",
+            "precision": "day",
+            "label": "28 mai 2001"
+          },
+          "service": "LEB : service ferroviaire",
+          "ranges": [
+            [
+              0,
+              382
+            ]
+          ],
+          "sources": [
+            "leb_operator_history",
+            "leb_osm_historic",
+            "leb_swisstopo_metadata",
+            "leb_flon_contemporary"
+          ],
+          "status": "actual",
+          "uncertain": false,
+          "geometry_snapshot_date": "2021-09-24",
+          "historical_geometry_limit": [
+            "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+          ]
+        },
+        {
+          "id": "leb_2001_2021-2001-05-28",
+          "variant": "leb_2001_2021",
+          "start": {
+            "earliest": "2001-05-28",
+            "latest": "2001-05-28",
+            "precision": "day",
+            "label": "28 mai 2001"
+          },
+          "end": {
+            "earliest": "2021-09-25",
+            "latest": "2021-09-25",
+            "precision": "day",
+            "label": "25 septembre 2021"
+          },
+          "service": "LEB : service ferroviaire",
+          "ranges": [
+            [
+              0,
+              377
+            ]
+          ],
+          "sources": [
+            "leb_operator_history",
+            "leb_osm_historic",
+            "leb_swisstopo_metadata"
+          ],
+          "status": "actual",
+          "uncertain": false,
+          "geometry_snapshot_date": "2021-09-24",
+          "historical_geometry_limit": [
+            "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+          ]
+        },
+        {
+          "id": "leb_suspension_2021_2022-2021-09-25",
+          "variant": "leb_suspension_2021_2022",
+          "start": {
+            "earliest": "2021-09-25",
+            "latest": "2021-09-25",
+            "precision": "day",
+            "label": "25 septembre 2021"
+          },
+          "end": {
+            "earliest": "2022-05-15",
+            "latest": "2022-05-15",
+            "precision": "day",
+            "label": "15 mai 2022"
+          },
+          "service": "LEB : Prilly-Chasseur–Bercher ; trains suspendus entre le Flon et Prilly-Chasseur",
+          "ranges": [
+            [
+              0,
+              296
+            ]
+          ],
+          "sources": [
+            "leb_operator_history",
+            "leb_osm_historic",
+            "leb_swisstopo_metadata",
+            "leb_suspension_tl",
+            "leb_new_tunnel_vd"
+          ],
+          "status": "actual",
+          "uncertain": false,
+          "geometry_snapshot_date": "2021-09-24",
+          "historical_geometry_limit": [
+            "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+          ]
+        },
+        {
+          "id": "leb_2022_current-2022-05-15",
+          "variant": "leb_2022_current",
+          "start": {
+            "earliest": "2022-05-15",
+            "latest": "2022-05-15",
+            "precision": "day",
+            "label": "15 mai 2022"
+          },
+          "end": null,
+          "service": "LEB : service ferroviaire",
+          "ranges": [
+            [
+              0,
+              918
+            ]
+          ],
+          "sources": [
+            "leb_new_tunnel_vd",
+            "leb_osm_current",
+            "leb_jlr_2026",
+            "leb_lussex_bridge"
+          ],
+          "status": "actual",
+          "uncertain": false,
+          "geometry_snapshot_date": "2026-12-05",
+          "historical_geometry_limit": [
+            "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+          ]
+        }
+      ],
+      "events": [
+        {
+          "date_label": "5 novembre 1873",
+          "date": {
+            "earliest": "1873-11-05",
+            "latest": "1873-11-05",
+            "precision": "day",
+            "label": "5 novembre 1873"
+          },
+          "description": "Ouverture commerciale de Chauderon à Cheseaux.",
+          "sources": [
+            "leb_operator_history"
+          ]
+        },
+        {
+          "date_label": "2 juin 1874",
+          "date": {
+            "earliest": "1874-06-02",
+            "latest": "1874-06-02",
+            "precision": "day",
+            "label": "2 juin 1874"
+          },
+          "description": "Prolongement commercial jusqu’à Échallens, après l’inauguration du 1er juin.",
+          "sources": [
+            "leb_operator_history"
+          ]
+        },
+        {
+          "date_label": "24 novembre 1889",
+          "date": {
+            "earliest": "1889-11-24",
+            "latest": "1889-11-24",
+            "precision": "day",
+            "label": "24 novembre 1889"
+          },
+          "description": "Prolongement commercial d’Échallens à Bercher, après l’inauguration du 23 novembre.",
+          "sources": [
+            "leb_operator_history"
+          ]
+        },
+        {
+          "date_label": "10 octobre 1908",
+          "date": {
+            "earliest": "1908-10-10",
+            "latest": "1908-10-10",
+            "precision": "day",
+            "label": "10 octobre 1908"
+          },
+          "description": "Nouveau tracé en site propre entre Assens et Échallens ; suppression de l’ancien accès routier et du rebroussement.",
+          "sources": [
+            "leb_operator_history"
+          ]
+        },
+        {
+          "date_label": "28 mai 1995",
+          "date": {
+            "earliest": "1995-05-28",
+            "latest": "1995-05-28",
+            "precision": "day",
+            "label": "28 mai 1995"
+          },
+          "description": "Ouverture de la gare souterraine de Chauderon. Le 27 mai apparaît aussi dans une source secondaire ; la date de l’exploitant, le 28, est retenue.",
+          "sources": [
+            "leb_operator_history"
+          ]
+        },
+        {
+          "date_label": "27 mai 2000",
+          "date": {
+            "earliest": "2000-05-27",
+            "latest": "2000-05-27",
+            "precision": "day",
+            "label": "27 mai 2000"
+          },
+          "description": "Mise en service du prolongement au Flon le 27 mai, selon le communiqué contemporain du canton. Inauguration le 25 ; une rétrospective donne le 28.",
+          "sources": [
+            "leb_flon_contemporary"
+          ]
+        },
+        {
+          "date_label": "28 mai 2001",
+          "date": {
+            "earliest": "2001-05-28",
+            "latest": "2001-05-28",
+            "precision": "day",
+            "label": "28 mai 2001"
+          },
+          "description": "Nouveau tracé au sud de Cheseaux et nouvelle gare.",
+          "sources": [
+            "leb_operator_history"
+          ]
+        },
+        {
+          "date_label": "13 décembre 2020",
+          "date": {
+            "earliest": "2020-12-13",
+            "latest": "2020-12-13",
+            "precision": "day",
+            "label": "13 décembre 2020"
+          },
+          "description": "Le Lussex n’est plus desservi ; une réouverture future n’est pas exclue.",
+          "sources": [
+            "leb_lussex_suspension"
+          ]
+        },
+        {
+          "date_label": "25 septembre 2021",
+          "date": {
+            "earliest": "2021-09-25",
+            "latest": "2021-09-25",
+            "precision": "day",
+            "label": "25 septembre 2021"
+          },
+          "description": "Interruption des trains Flon–Prilly-Chasseur, remplacés par des bus. Fermeture de Montétan ; les trains continuent au nord.",
+          "sources": [
+            "leb_suspension_tl"
+          ]
+        },
+        {
+          "date_label": "15 mai 2022",
+          "date": {
+            "earliest": "2022-05-15",
+            "latest": "2022-05-15",
+            "precision": "day",
+            "label": "15 mai 2022"
+          },
+          "description": "Reprise des trains par le nouveau tunnel Chauderon–Union-Prilly, inauguré la veille.",
+          "sources": [
+            "leb_new_tunnel_vd"
+          ]
+        },
+        {
+          "date_label": "15 décembre 2024",
+          "date": {
+            "earliest": "2024-12-15",
+            "latest": "2024-12-15",
+            "precision": "day",
+            "label": "15 décembre 2024"
+          },
+          "description": "Déplacement de la gare d’Étagnières d’environ 230 m vers le nord, sur un quai provisoire.",
+          "sources": [
+            "leb_etagnieres_move"
+          ]
+        },
+        {
+          "date_label": "1 mai 2026",
+          "date": {
+            "earliest": "2026-05-01",
+            "latest": "2026-05-01",
+            "precision": "day",
+            "label": "1 mai 2026"
+          },
+          "description": "Inauguration des travaux Jouxtens–Lussex–Romanel ; date précise d’activation du pont non établie.",
+          "sources": [
+            "leb_jlr_2026"
+          ]
+        }
+      ],
+      "numbering": {
+        "text": "Lausanne–Échallens dès 1873, prolongé à Bercher en 1889.",
+        "sources": [
+          "leb_operator_history"
+        ]
+      },
+      "geometry_matching_confidence": "dated mapped-track variants with independently traced historic changes",
+      "geometry_note": "Neuf états distinguent les extensions, l’ancien terminus de Chauderon, les tracés d’Assens et de Cheseaux, ainsi que le tunnel de 2022. Les sections communes anciennes reprennent les voies cartographiées en 2021 ; les changements anciens sont numérisés sur les cartes swisstopo (tolérance de lecture indicative : 20 m, précision absolue inconnue). L’état depuis 2022 utilise la géométrie de 2026, sans dater artificiellement les petits remaniements de 2024–2026.",
+      "research_record": {
+        "network": "LEB",
+        "research_date": "2026-12-05",
+        "end_exclusive": true,
+        "ongoing_end": null,
+        "sources": {
+          "operator_history": {
+            "url": "https://leb.ch/150-ans-histoire/"
+          },
+          "flon_contemporary": {
+            "url": "https://www.vd.ch/actualites/communiques-de-presse-de-letat-de-vaud/detail/communique/inauguration-du-prolongement-en-ville-de-lausannedu-chemin-de-fer-lausanne-echallens-bercher-959273655"
+          },
+          "suspension_tl": {
+            "url": "https://actualites.t-l.ch/reseau/leb-interruption-partielle-des-25-septembre-2021/"
+          },
+          "new_tunnel_vd": {
+            "url": "https://www.vd.ch/actualites/communiques-de-presse-de-letat-de-vaud/detail/communique/le-leb-circulera-dans-son-nouveau-tunnel-des-le-15-mai-1646301090"
+          },
+          "current_roster": {
+            "url": "https://leb.ch/voyages/plans/"
+          },
+          "osm_current": {
+            "url": "https://www.openstreetmap.org/relation/391342"
+          },
+          "osm_historic": {
+            "url": "https://api.openstreetmap.org/api/0.6/relation/391342/history.json"
+          },
+          "old_chauderon": {
+            "url": "https://fr.wikipedia.org/wiki/Gare_de_Lausanne-Chauderon"
+          },
+          "old_echallens": {
+            "url": "https://fr.wikipedia.org/wiki/Gare_d%27%C3%89challens"
+          },
+          "line_history": {
+            "url": "https://fr.wikipedia.org/wiki/Ligne_Lausanne_%E2%80%93_Bercher"
+          },
+          "etagnieres_move": {
+            "url": "https://www.etagnieres.ch/N4436/avis-ouverture-du-quai-provisoire.html"
+          },
+          "etagnieres_distance": {
+            "url": "https://medias-iv.t-l.ch/c5cf97de-dff2-4dbb-9308-845d8129f4a6.pdf"
+          },
+          "lussex_suspension": {
+            "url": "https://www.vd.ch/gc/seances-du-grand-conseil/point-seance/point/3b893c05-0c5e-45f7-a247-a41c0d052a3b/meeting/1000545"
+          },
+          "jlr_2026": {
+            "url": "https://leb.ch/wp-content/uploads/LEB_Communique_Inauguration_JLR.pdf"
+          },
+          "lussex_bridge": {
+            "url": "https://leb-travaux-jlr.ch/chantier/le-lussex/"
+          },
+          "swisstopo_metadata": {
+            "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/ch.swisstopo.zeitreihen?lang=fr"
+          },
+          "wmts": {
+            "url": "https://docs.geo.admin.ch/visualize-data/wmts.html"
+          },
+          "les_ripes": {
+            "url": "https://fr.wikipedia.org/wiki/Gare_Les_Ripes"
+          },
+          "montetan": {
+            "url": "https://fr.wikipedia.org/wiki/Gare_de_Mont%C3%A9tan"
+          }
+        },
+        "events": [
+          {
+            "date": "1873-11-05",
+            "date_precision": "day",
+            "type": "opening",
+            "description": "Commercial Chauderon–Cheseaux opening",
+            "source_ids": [
+              "operator_history"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "1874-06-02",
+            "date_precision": "day",
+            "type": "extension",
+            "description": "Commercial Cheseaux–Echallens opening",
+            "source_ids": [
+              "operator_history"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "1889-11-24",
+            "date_precision": "day",
+            "type": "extension",
+            "description": "Commercial Echallens–Bercher opening",
+            "source_ids": [
+              "operator_history"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "1908-10-10",
+            "date_precision": "day",
+            "type": "realignment",
+            "description": "Independent Assens–Echallens formation replaces road-side route and east approach",
+            "source_ids": [
+              "operator_history"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "1995-05-28",
+            "date_precision": "day",
+            "type": "realignment",
+            "description": "Underground Chauderon opens; old surface terminus closes",
+            "source_ids": [
+              "operator_history"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "2000-05-27",
+            "date_precision": "day",
+            "type": "extension",
+            "description": "Flon extension enters operation; inauguration 25 May",
+            "source_ids": [
+              "flon_contemporary"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "2001-05-28",
+            "date_precision": "day",
+            "type": "realignment",
+            "description": "South Cheseaux new alignment and rebuilt station open",
+            "source_ids": [
+              "operator_history"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "2020-12-13",
+            "date_precision": "day",
+            "type": "stop_suspension",
+            "description": "Le Lussex no longer served; future reopening not ruled out",
+            "source_ids": [
+              "lussex_suspension"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "2021-09-25",
+            "date_precision": "day",
+            "type": "rail_suspension",
+            "description": "No trains Flon–Prilly-Chasseur; Montétan permanently withdrawn",
+            "source_ids": [
+              "suspension_tl"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "2022-05-15",
+            "date_precision": "day",
+            "type": "realignment",
+            "description": "Regular rail service through new urban tunnel; inauguration 14 May",
+            "source_ids": [
+              "new_tunnel_vd"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "2024-12-15",
+            "date_precision": "day",
+            "type": "station_relocation",
+            "description": "Etagnières moves 230 m north to temporary platform; old site ceases service",
+            "source_ids": [
+              "etagnieres_move"
+            ],
+            "date_uncertainty": null
+          },
+          {
+            "date": "2026-05-01",
+            "date_precision": "day",
+            "type": "inauguration",
+            "description": "Jouxtens–Lussex–Romanel works inaugurated; bridge activation day unestablished",
+            "source_ids": [
+              "jlr_2026"
+            ],
+            "date_uncertainty": null
+          }
+        ],
+        "date_conflicts": [
+          {
+            "event": "1995 underground Chauderon opening",
+            "chosen_date": "1995-05-28",
+            "chosen_source": "operator_history",
+            "alternative_date": "1995-05-27",
+            "alternative_source": "old_chauderon",
+            "date_interval": [
+              "1995-05-27",
+              "1995-05-28"
+            ],
+            "reason": "Operator explicitly says 28 May operation; station article claims first regular train 27 May without an equally strong verified contemporary source."
+          },
+          {
+            "event": "2000 Flon opening",
+            "chosen_date": "2000-05-27",
+            "chosen_source": "flon_contemporary",
+            "alternative_date": "2000-05-28",
+            "alternative_source": "operator_history",
+            "date_interval": [
+              "2000-05-27",
+              "2000-05-28"
+            ],
+            "reason": "Contemporaneous 25 May cantonal release explicitly gives 27 May operation and distinguishes 25 May inauguration; later operator timeline labels 28 May inauguration."
+          },
+          {
+            "event": "1874 Echallens extension",
+            "chosen_date": "1874-06-02",
+            "alternative_date": "1874-06-01",
+            "reason": "Commercial service versus inauguration distinction."
+          },
+          {
+            "event": "1889 Bercher extension",
+            "chosen_date": "1889-11-24",
+            "alternative_date": "1889-11-23",
+            "reason": "Commercial service versus inauguration distinction."
+          }
+        ],
+        "variants": [
+          {
+            "id": "leb_1873_1874",
+            "geometry_file": "leb/leb_temporal_variants.geojson",
+            "feature_id": "leb_1873_1874",
+            "start": "1873-11-05",
+            "end": "1874-06-02",
+            "end_exclusive": true,
+            "operation_periods": [
+              {
+                "start": "1873-11-05",
+                "end": "1874-06-02",
+                "mode": "rail"
+              }
+            ],
+            "label": "Chauderon surface–Cheseaux",
+            "partial": false,
+            "partial_range": null,
+            "excluded_range": null,
+            "length_m": 7360.0980744580975,
+            "source_ids": [
+              "operator_history",
+              "osm_historic",
+              "swisstopo_metadata"
+            ],
+            "date_precision": "day",
+            "source_positional_accuracy_m": null,
+            "manual_map_reading_tolerance_m": 20,
+            "geometry_snapshot_date": "2021-09-24",
+            "historic_geometry_inferred_from_later_same_corridor": true,
+            "notes": [
+              "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+            ]
+          },
+          {
+            "id": "leb_1874_1889",
+            "geometry_file": "leb/leb_temporal_variants.geojson",
+            "feature_id": "leb_1874_1889",
+            "start": "1874-06-02",
+            "end": "1889-11-24",
+            "end_exclusive": true,
+            "operation_periods": [
+              {
+                "start": "1874-06-02",
+                "end": "1889-11-24",
+                "mode": "rail"
+              }
+            ],
+            "label": "Chauderon surface–Echallens; road-side approach",
+            "partial": false,
+            "partial_range": null,
+            "excluded_range": null,
+            "length_m": 14135.07253973377,
+            "source_ids": [
+              "operator_history",
+              "osm_historic",
+              "swisstopo_metadata"
+            ],
+            "date_precision": "day",
+            "source_positional_accuracy_m": null,
+            "manual_map_reading_tolerance_m": 20,
+            "geometry_snapshot_date": "2021-09-24",
+            "historic_geometry_inferred_from_later_same_corridor": true,
+            "notes": [
+              "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+            ]
+          },
+          {
+            "id": "leb_1889_1908",
+            "geometry_file": "leb/leb_temporal_variants.geojson",
+            "feature_id": "leb_1889_1908",
+            "start": "1889-11-24",
+            "end": "1908-10-10",
+            "end_exclusive": true,
+            "operation_periods": [
+              {
+                "start": "1889-11-24",
+                "end": "1908-10-10",
+                "mode": "rail"
+              }
+            ],
+            "label": "Chauderon surface–Bercher; reversal at Echallens",
+            "partial": false,
+            "partial_range": null,
+            "excluded_range": null,
+            "length_m": 22775.262949120934,
+            "source_ids": [
+              "operator_history",
+              "osm_historic",
+              "swisstopo_metadata"
+            ],
+            "date_precision": "day",
+            "source_positional_accuracy_m": null,
+            "manual_map_reading_tolerance_m": 20,
+            "geometry_snapshot_date": "2021-09-24",
+            "historic_geometry_inferred_from_later_same_corridor": true,
+            "notes": [
+              "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+            ]
+          },
+          {
+            "id": "leb_1908_1995",
+            "geometry_file": "leb/leb_temporal_variants.geojson",
+            "feature_id": "leb_1908_1995",
+            "start": "1908-10-10",
+            "end": "1995-05-28",
+            "end_exclusive": true,
+            "operation_periods": [
+              {
+                "start": "1908-10-10",
+                "end": "1995-05-28",
+                "mode": "rail"
+              }
+            ],
+            "label": "Chauderon surface–Bercher; independent Assens–Echallens alignment",
+            "partial": false,
+            "partial_range": null,
+            "excluded_range": null,
+            "length_m": 22786.766064424704,
+            "source_ids": [
+              "operator_history",
+              "osm_historic",
+              "swisstopo_metadata"
+            ],
+            "date_precision": "day",
+            "source_positional_accuracy_m": null,
+            "manual_map_reading_tolerance_m": 20,
+            "geometry_snapshot_date": "2021-09-24",
+            "historic_geometry_inferred_from_later_same_corridor": true,
+            "notes": [
+              "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+            ]
+          },
+          {
+            "id": "leb_1995_2000",
+            "geometry_file": "leb/leb_temporal_variants.geojson",
+            "feature_id": "leb_1995_2000",
+            "start": "1995-05-28",
+            "end": "2000-05-27",
+            "end_exclusive": true,
+            "operation_periods": [
+              {
+                "start": "1995-05-28",
+                "end": "2000-05-27",
+                "mode": "rail"
+              }
+            ],
+            "label": "Chauderon underground–Bercher",
+            "partial": false,
+            "partial_range": null,
+            "excluded_range": null,
+            "length_m": 23125.695523616178,
+            "source_ids": [
+              "operator_history",
+              "osm_historic",
+              "swisstopo_metadata"
+            ],
+            "date_precision": "day",
+            "source_positional_accuracy_m": null,
+            "manual_map_reading_tolerance_m": 20,
+            "geometry_snapshot_date": "2021-09-24",
+            "historic_geometry_inferred_from_later_same_corridor": true,
+            "notes": [
+              "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+            ]
+          },
+          {
+            "id": "leb_2000_2001",
+            "geometry_file": "leb/leb_temporal_variants.geojson",
+            "feature_id": "leb_2000_2001",
+            "start": "2000-05-27",
+            "end": "2001-05-28",
+            "end_exclusive": true,
+            "operation_periods": [
+              {
+                "start": "2000-05-27",
+                "end": "2001-05-28",
+                "mode": "rail"
+              }
+            ],
+            "label": "Flon–Bercher before Cheseaux realignment",
+            "partial": false,
+            "partial_range": null,
+            "excluded_range": null,
+            "length_m": 23578.662042851545,
+            "source_ids": [
+              "operator_history",
+              "osm_historic",
+              "swisstopo_metadata",
+              "flon_contemporary"
+            ],
+            "date_precision": "day",
+            "source_positional_accuracy_m": null,
+            "manual_map_reading_tolerance_m": 20,
+            "geometry_snapshot_date": "2021-09-24",
+            "historic_geometry_inferred_from_later_same_corridor": true,
+            "notes": [
+              "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+            ]
+          },
+          {
+            "id": "leb_2001_2021",
+            "geometry_file": "leb/leb_temporal_variants.geojson",
+            "feature_id": "leb_2001_2021",
+            "start": "2001-05-28",
+            "end": "2021-09-25",
+            "end_exclusive": true,
+            "operation_periods": [
+              {
+                "start": "2001-05-28",
+                "end": "2021-09-25",
+                "mode": "rail"
+              }
+            ],
+            "label": "Flon–Bercher via avenue d’Echallens",
+            "partial": false,
+            "partial_range": null,
+            "excluded_range": null,
+            "length_m": 23575.485230898772,
+            "source_ids": [
+              "operator_history",
+              "osm_historic",
+              "swisstopo_metadata"
+            ],
+            "date_precision": "day",
+            "source_positional_accuracy_m": null,
+            "manual_map_reading_tolerance_m": null,
+            "geometry_snapshot_date": "2021-09-24",
+            "historic_geometry_inferred_from_later_same_corridor": true,
+            "notes": [
+              "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+            ]
+          },
+          {
+            "id": "leb_suspension_2021_2022",
+            "geometry_file": "leb/leb_temporal_variants.geojson",
+            "feature_id": "leb_suspension_2021_2022",
+            "start": "2021-09-25",
+            "end": "2022-05-15",
+            "end_exclusive": true,
+            "operation_periods": [
+              {
+                "start": "2021-09-25",
+                "end": "2022-05-15",
+                "mode": "rail"
+              }
+            ],
+            "label": "Prilly-Chasseur–Bercher; southern rail suspension",
+            "partial": true,
+            "partial_range": "Prilly-Chasseur–Bercher",
+            "excluded_range": "Lausanne-Flon–Prilly-Chasseur",
+            "length_m": 20703.93713810567,
+            "source_ids": [
+              "operator_history",
+              "osm_historic",
+              "swisstopo_metadata",
+              "suspension_tl",
+              "new_tunnel_vd"
+            ],
+            "date_precision": "day",
+            "source_positional_accuracy_m": null,
+            "manual_map_reading_tolerance_m": null,
+            "geometry_snapshot_date": "2021-09-24",
+            "historic_geometry_inferred_from_later_same_corridor": true,
+            "notes": [
+              "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+            ]
+          },
+          {
+            "id": "leb_2022_current",
+            "geometry_file": "leb/leb_temporal_variants.geojson",
+            "feature_id": "leb_2022_current",
+            "start": "2022-05-15",
+            "end": null,
+            "end_exclusive": true,
+            "operation_periods": [
+              {
+                "start": "2022-05-15",
+                "end": null,
+                "mode": "rail"
+              }
+            ],
+            "label": "Flon–Bercher via new urban tunnel",
+            "partial": false,
+            "partial_range": null,
+            "excluded_range": null,
+            "length_m": 23563.343088876856,
+            "source_ids": [
+              "new_tunnel_vd",
+              "osm_current",
+              "jlr_2026",
+              "lussex_bridge"
+            ],
+            "date_precision": "day",
+            "source_positional_accuracy_m": null,
+            "manual_map_reading_tolerance_m": null,
+            "geometry_snapshot_date": "2026-12-05",
+            "historic_geometry_inferred_from_later_same_corridor": false,
+            "notes": [
+              "Operating dates are independently sourced; untouched historic corridor sections use recovered 2021 rail way nodes and are not survey-accurate historic coordinates. Map-traced changes use 1905 or 1994 maps. Current variant is the 2026 snapshot, including later local rebuilds not dated to 2022."
+            ]
+          }
+        ],
+        "bus_suspensions": [
+          {
+            "start": "2021-09-25",
+            "end": "2022-05-15",
+            "rail_absent_between": [
+              "Lausanne-Flon",
+              "Prilly-Chasseur"
+            ],
+            "rail_continues_between": [
+              "Prilly-Chasseur",
+              "Bercher"
+            ],
+            "substitute": "bus",
+            "source_ids": [
+              "suspension_tl",
+              "new_tunnel_vd"
+            ]
+          }
+        ],
+        "station_snapshots": [
+          {
+            "file": "leb/leb_current_stations.geojson",
+            "snapshot_date": "2026-12-05",
+            "count": 19,
+            "complete_for_snapshot": true,
+            "operation_start_dates_implied": false,
+            "source_ids": [
+              "current_roster",
+              "osm_current"
+            ]
+          },
+          {
+            "file": "leb/leb_2021_stations.geojson",
+            "snapshot_date": "2021-09-24",
+            "count": 20,
+            "complete_for_snapshot": true,
+            "operation_start_dates_implied": false,
+            "source_ids": [
+              "osm_historic"
+            ]
+          }
+        ],
+        "station_openings_partial": [
+          {
+            "name": "Union-Prilly",
+            "opening": "1935",
+            "date_precision": "year",
+            "opening_interval": [
+              "1935-01-01",
+              "1935-12-31"
+            ],
+            "source_ids": [
+              "operator_history"
+            ],
+            "historical_position_verified": false
+          },
+          {
+            "name": "Cery-Fleur-de-Lys",
+            "opening": "1935",
+            "date_precision": "year",
+            "opening_interval": [
+              "1935-01-01",
+              "1935-12-31"
+            ],
+            "source_ids": [
+              "operator_history"
+            ],
+            "historical_position_verified": false
+          },
+          {
+            "name": "Vernand-Camarès",
+            "opening": "1936",
+            "date_precision": "year",
+            "opening_interval": [
+              "1936-01-01",
+              "1936-12-31"
+            ],
+            "source_ids": [
+              "operator_history"
+            ],
+            "historical_position_verified": false
+          },
+          {
+            "name": "Sur Roche",
+            "opening": "1946",
+            "date_precision": "year",
+            "opening_interval": [
+              "1946-01-01",
+              "1946-12-31"
+            ],
+            "source_ids": [
+              "operator_history"
+            ],
+            "historical_position_verified": false
+          },
+          {
+            "name": "Le Lussex",
+            "opening": "1964",
+            "date_precision": "year",
+            "opening_interval": [
+              "1964-01-01",
+              "1964-12-31"
+            ],
+            "source_ids": [
+              "operator_history"
+            ],
+            "historical_position_verified": false
+          },
+          {
+            "name": "Grésaley",
+            "opening": "1977",
+            "date_precision": "year",
+            "opening_interval": [
+              "1977-01-01",
+              "1977-12-31"
+            ],
+            "source_ids": [
+              "operator_history"
+            ],
+            "historical_position_verified": false
+          },
+          {
+            "name": "Montétan",
+            "opening": "1912",
+            "date_precision": "year",
+            "opening_interval": [
+              "1912-01-01",
+              "1912-12-31"
+            ],
+            "end": "2021-09-25",
+            "end_exclusive": true,
+            "source_ids": [
+              "montetan",
+              "suspension_tl"
+            ],
+            "historical_position_verified": false
+          },
+          {
+            "name": "Les Ripes",
+            "opening": "1999-05-31",
+            "date_precision": "day",
+            "source_ids": [
+              "les_ripes"
+            ],
+            "historical_position_verified": false
+          }
+        ],
+        "special_station_sites_file": "leb/leb_special_station_sites.geojson",
+        "geometry_qa_file": "leb/temporal_geometry_qa.json",
+        "current_geometry_qa_file": "leb/geometry_qa.json",
+        "historic_trace_file": "leb/leb_historic_traces.geojson",
+        "source_positional_accuracy_m": null,
+        "manual_digitization_tolerance_m": 20,
+        "digitization_tolerance_definition": "Declared working map-reading estimate, not a surveyed accuracy or statistical confidence interval.",
+        "limitations": [
+          "Current 2026 route reused for the post-2022 phase; local 2024–26 rebuilds are documented separately and their exact activation dates are not assumed.",
+          "Historic common corridors are represented by source rail nodes from 2021; small earlier track displacements and platform changes are not exhaustively reconstructed.",
+          "Current station snapshots are not an exhaustive historical stop inventory; unknown opening dates and original coordinates must remain unknown.",
+          "Bel-Air first service date unresolved; original Jouxtens-Cery stop was not at the current Jouxtens-Mézery point.",
+          "An inauguration day is not automatically the first commercial operating day."
+        ],
+        "credits": [
+          "Rail geometries and station positions: OpenStreetMap contributors, ODbL.",
+          "Removed sections: digitized from historical swisstopo maps, ch.swisstopo.zeitreihen; requested map times 1905 and1994.",
+          "Dates: LEB/tl, Etat de Vaud and cited station histories."
+        ]
+      },
+      "date_conflicts": [
+        {
+          "event": "1995 underground Chauderon opening",
+          "chosen_date": "1995-05-28",
+          "chosen_source": "operator_history",
+          "alternative_date": "1995-05-27",
+          "alternative_source": "old_chauderon",
+          "date_interval": [
+            "1995-05-27",
+            "1995-05-28"
+          ],
+          "reason": "Operator explicitly says 28 May operation; station article claims first regular train 27 May without an equally strong verified contemporary source."
+        },
+        {
+          "event": "2000 Flon opening",
+          "chosen_date": "2000-05-27",
+          "chosen_source": "flon_contemporary",
+          "alternative_date": "2000-05-28",
+          "alternative_source": "operator_history",
+          "date_interval": [
+            "2000-05-27",
+            "2000-05-28"
+          ],
+          "reason": "Contemporaneous 25 May cantonal release explicitly gives 27 May operation and distinguishes 25 May inauguration; later operator timeline labels 28 May inauguration."
+        },
+        {
+          "event": "1874 Echallens extension",
+          "chosen_date": "1874-06-02",
+          "alternative_date": "1874-06-01",
+          "reason": "Commercial service versus inauguration distinction."
+        },
+        {
+          "event": "1889 Bercher extension",
+          "chosen_date": "1889-11-24",
+          "alternative_date": "1889-11-23",
+          "reason": "Commercial service versus inauguration distinction."
+        }
+      ],
+      "end_note": "En service ; aucune date de fermeture annoncée au 5 décembre 2026."
     }
   },
   "unmapped_routes": [
@@ -3372,5 +5697,60 @@
     ],
     "positional_accuracy_m": null,
     "uncertainty_note": "Repères de découpe interprétés sur le document, et non positions d’arrêts ; erreur de localisation inconnue. Les résidus de l’ajustement des points de contrôle ne sont pas une estimation de précision historique."
+  },
+  "viewer_bbox": [
+    6.55,
+    46.499,
+    6.704,
+    46.562
+  ],
+  "as_of": "2026-12-05",
+  "rail_geometry_policy": "Current mapped track nodes and separately digitized historical alignments; no artificial station-to-station chords.",
+  "rail_station_policy": "Current exhaustive M1, M2 and LEB inventories are shown from their verified 2026 snapshot; they are not silently projected back into unverified historical years.",
+  "rail_extensions_incomplete": false,
+  "lo_parallel_lg_note": {
+    "id": "LG",
+    "name": "Lausanne–Gare",
+    "geometry_id": null,
+    "draw_separate_line": false,
+    "inauguration": "1879-12-04",
+    "public_service_opening": "1879-12-05",
+    "opening_day_discrepancy": "Specialist catalogue4December; NotreHistoire/Wikipedia5December. Interpreted as inauguration vs service, not independently proved by original timetable.",
+    "funicular_last_operation": "1954-09-30",
+    "rack_opening": "1954-10-25",
+    "phases": [
+      {
+        "start": "1879-12-05",
+        "end": "1954-10-01",
+        "mode": "funicular"
+      },
+      {
+        "start": "1954-10-01",
+        "end": "1954-10-25",
+        "mode": "works",
+        "visible": false
+      },
+      {
+        "start": "1954-10-25",
+        "end": "2006-01-23",
+        "mode": "rack_railway"
+      }
+    ],
+    "station_roster": [
+      "Lausanne-Flon",
+      "Gare CFF"
+    ],
+    "source_urls": [
+      "https://www.standseilbahn.ch/lausanne-gare-flon",
+      "https://www.sjk.se/wp-content/uploads/bibl/at/CH_1949/INL.pdf#page=9",
+      "https://notrehistoire.ch/documents/01k819zey2dv0azn8015qc628w",
+      "https://fr.wikipedia.org/wiki/Ligne_M2_du_m%C3%A9tro_de_Lausanne"
+    ],
+    "geometry_caveat": "Parallel northern track, left when viewed uphill according to specialist catalogue; BnF map scale cannot resolve a surveyed individual track centreline. Do not manufacture an offset geographic line."
+  },
+  "rail_research_input_sha256": {
+    "modern_rail.json": "96c641e9bb493bada751bc46300cdbc57b9107c6bef6bfa7aee3ff5cb82c0991",
+    "leb.json": "82a3d83ae029e7ecf0332e74a62fe1d6b50c7de4f8be0b62062ab226d63dccfd",
+    "funiculars/old_funiculars.json": "754ed28cbdf7ec3e48fcc925fea10f7114b37e75183a397302a7a286805d2156"
   }
 }

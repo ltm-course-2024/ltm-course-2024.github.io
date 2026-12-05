@@ -9,13 +9,14 @@
   function periodState(period, day) {
     const start = period.start;
     const end = period.end;
-    const possible = day >= dayNumber(start.earliest) && day < dayNumber(end.latest);
+    const possible = day >= dayNumber(start.earliest) && (!end || day < dayNumber(end.latest));
     const date = new Date(day * DAY);
     const serviceDay = !period.weekdays || period.weekdays.includes(date.getUTCDay());
     return {
       active: possible && serviceDay,
-      uncertain: possible && (day < dayNumber(start.latest) || day >= dayNumber(end.earliest) || Boolean(period.uncertain)),
-      restricted: Boolean(period.service_note)
+      uncertain: possible && (day < dayNumber(start.latest) || (end && day >= dayNumber(end.earliest)) || Boolean(period.uncertain)),
+      restricted: Boolean(period.service_note),
+      planned: period.status === 'planned'
     };
   }
 
@@ -26,6 +27,7 @@
       active: periods.length > 0,
       uncertain: periods.some(period => periodState(period, day).uncertain),
       restricted: periods.some(period => periodState(period, day).restricted),
+      planned: periods.some(period => periodState(period, day).planned),
       key: periods.map(period => `${period.id}:${Number(periodState(period, day).uncertain)}`).join('|')
     };
   }
@@ -48,8 +50,10 @@
     slider.value = String(current);
     for (const year of history.timeline.ticks) {
       const tick = document.createElement('span');
-      tick.className = `timeline-tick${year === 1900 || year === 1960 ? ' narrow-tick' : ''}`;
-      const date = year === 1964 ? maximum : Math.max(minimum, dayNumber(`${year}-01-01`));
+      const nearEnd = year !== history.timeline.ticks.at(-1) && (Number(isoDate(maximum).slice(0, 4)) - year < 8);
+      const nearStart = year !== history.timeline.ticks[0] && (year - Number(isoDate(minimum).slice(0, 4)) < 8);
+      tick.className = `timeline-tick${nearEnd || nearStart ? ' narrow-tick' : ''}`;
+      const date = year === history.timeline.ticks.at(-1) ? maximum : Math.max(minimum, dayNumber(`${year}-01-01`));
       tick.style.left = `${100 * (date - minimum) / (maximum - minimum)}%`;
       tick.innerHTML = `<span>${year}</span>`;
       ticks.appendChild(tick);
